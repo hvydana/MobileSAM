@@ -1,0 +1,27 @@
+# Virtual environment
+venv/
+
+# Dataset (too large, download separately)
+dataset/
+
+# Temporary files
+tmp/
+
+# Python cache
+__pycache__/
+*.pyc
+*.pyo
+*.egg-info/
+
+# Generated files
+*.onnx
+evaluation_results/
+benchmark_results.json
+
+# IDE
+.vscode/
+.idea/
+
+# OS files
+.DS_Store
+Thumbs.db

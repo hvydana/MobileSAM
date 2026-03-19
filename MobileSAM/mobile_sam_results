@@ -1,0 +1,17 @@
+/Foundational_models/mobile_sam/MobileSAM/mobile_sam/modeling/tiny_vit_sam.py:656: UserWarning: Overwriting tiny_vit_21m_384 in registry with mobile_sam.modeling.tiny_vit_sam.tiny_vit_21m_384. This is because the name being registered conflicts with an existing name. Please check if this is not expected.
+  return register_model(fn_wrapper)
+/Foundational_models/mobile_sam/MobileSAM/mobile_sam/modeling/tiny_vit_sam.py:656: UserWarning: Overwriting tiny_vit_21m_512 in registry with mobile_sam.modeling.tiny_vit_sam.tiny_vit_21m_512. This is because the name being registered conflicts with an existing name. Please check if this is not expected.
+  return register_model(fn_wrapper)
+['dataset/sa1b_1-10/sa_1.json', 'dataset/sa1b_1-10/sa_10.json', 'dataset/sa1b_1-10/sa_2.json', 'dataset/sa1b_1-10/sa_3.json', 'dataset/sa1b_1-10/sa_4.json', 'dataset/sa1b_1-10/sa_5.json', 'dataset/sa1b_1-10/sa_6.json', 'dataset/sa1b_1-10/sa_7.json', 'dataset/sa1b_1-10/sa_8.json', 'dataset/sa1b_1-10/sa_9.json']
+PROCESSING IMAGE  sa_1.jpg
+PROCESSING IMAGE  sa_10.jpg
+PROCESSING IMAGE  sa_2.jpg
+PROCESSING IMAGE  sa_3.jpg
+PROCESSING IMAGE  sa_4.jpg
+PROCESSING IMAGE  sa_5.jpg
+PROCESSING IMAGE  sa_6.jpg
+PROCESSING IMAGE  sa_7.jpg
+PROCESSING IMAGE  sa_8.jpg
+PROCESSING IMAGE  sa_9.jpg
+IMAGE WISE RESULTS: {'sa_1.jpg': np.float64(0.6235042518233369), 'sa_10.jpg': np.float64(0.6064546990092213), 'sa_2.jpg': np.float64(0.6703956010662325), 'sa_3.jpg': np.float64(0.5427134835068954), 'sa_4.jpg': np.float64(0.5491890923864191), 'sa_5.jpg': np.float64(0.6884647202132358), 'sa_6.jpg': np.float64(0.4825851199915121), 'sa_7.jpg': np.float64(0.5090292458500786), 'sa_8.jpg': np.float64(0.5187603259702878), 'sa_9.jpg': np.float64(0.5120876379444206)}
+OVERALL mIoU :  0.570318417776164
