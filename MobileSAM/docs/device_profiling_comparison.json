@@ -1,0 +1,358 @@
+{
+  "fp32": {
+    "benchmark": {
+      "iterations": 100,
+      "mean_latency_ms": 21.811246207216755,
+      "std_latency_ms": 5.20724452876177,
+      "min_latency_ms": 18.8920859945938,
+      "max_latency_ms": 61.14138301927596,
+      "median_latency_ms": 19.880138395819813,
+      "p95_latency_ms": 30.028342804871496,
+      "p99_latency_ms": 36.46285208989879,
+      "throughput_infs_per_sec": 45.84790756564505
+    },
+    "profiling": {
+      "device_breakdown": {
+        "gpu_time_ms": 0.0,
+        "cpu_time_ms": 2301.946,
+        "total_time_ms": 2301.946,
+        "gpu_percentage": 0.0,
+        "cpu_percentage": 100.0
+      },
+      "operator_breakdown": [
+        {
+          "operator": "/sam",
+          "device": "CPU",
+          "count": 21525,
+          "total_time_ms": 2102.712,
+          "avg_time_ms": 0.09768696864111498,
+          "percentage": 91.34497507760825
+        },
+        {
+          "operator": "Gelu",
+          "device": "CPU",
+          "count": 420,
+          "total_time_ms": 56.424,
+          "avg_time_ms": 0.13434285714285715,
+          "percentage": 2.451143510751338
+        },
+        {
+          "operator": "gemm",
+          "device": "CPU",
+          "count": 5985,
+          "total_time_ms": 43.45,
+          "avg_time_ms": 0.0072598162071846285,
+          "percentage": 1.887533417378166
+        },
+        {
+          "operator": "ReorderOutput",
+          "device": "CPU",
+          "count": 315,
+          "total_time_ms": 39.234,
+          "avg_time_ms": 0.12455238095238096,
+          "percentage": 1.704384029859953
+        },
+        {
+          "operator": "SkipLayerNormalization",
+          "device": "CPU",
+          "count": 840,
+          "total_time_ms": 35.122,
+          "avg_time_ms": 0.04181190476190476,
+          "percentage": 1.525752558921886
+        },
+        {
+          "operator": "fused /sam",
+          "device": "CPU",
+          "count": 1050,
+          "total_time_ms": 18.387,
+          "avg_time_ms": 0.01751142857142857,
+          "percentage": 0.7987589630686385
+        },
+        {
+          "operator": "Squeeze",
+          "device": "CPU",
+          "count": 420,
+          "total_time_ms": 3.343,
+          "avg_time_ms": 0.007959523809523809,
+          "percentage": 0.14522495314833625
+        },
+        {
+          "operator": "ReorderInput",
+          "device": "CPU",
+          "count": 105,
+          "total_time_ms": 3.274,
+          "avg_time_ms": 0.031180952380952382,
+          "percentage": 0.1422274892634319
+        }
+      ],
+      "profile_file": "profiling_results/ort_profile_2026-03-20_06-57-42.json"
+    }
+  },
+  "fp16": {
+    "benchmark": {
+      "iterations": 100,
+      "mean_latency_ms": 26.93784839240834,
+      "std_latency_ms": 7.051352834403397,
+      "min_latency_ms": 22.78473600745201,
+      "max_latency_ms": 68.6421359423548,
+      "median_latency_ms": 24.460953020025045,
+      "p95_latency_ms": 42.43309216690249,
+      "p99_latency_ms": 53.32965650013656,
+      "throughput_infs_per_sec": 37.12248971903121
+    },
+    "profiling": {
+      "device_breakdown": {
+        "gpu_time_ms": 0.0,
+        "cpu_time_ms": 2664.789,
+        "total_time_ms": 2664.789,
+        "gpu_percentage": 0.0,
+        "cpu_percentage": 100.0
+      },
+      "operator_breakdown": [
+        {
+          "operator": "/sam",
+          "device": "CPU",
+          "count": 21525,
+          "total_time_ms": 2467.335,
+          "avg_time_ms": 0.11462648083623693,
+          "percentage": 92.59025761514327
+        },
+        {
+          "operator": "Gelu",
+          "device": "CPU",
+          "count": 420,
+          "total_time_ms": 66.197,
+          "avg_time_ms": 0.15761190476190476,
+          "percentage": 2.4841366427135507
+        },
+        {
+          "operator": "gemm",
+          "device": "CPU",
+          "count": 5985,
+          "total_time_ms": 41.703,
+          "avg_time_ms": 0.006967919799498747,
+          "percentage": 1.564964430579682
+        },
+        {
+          "operator": "ReorderOutput",
+          "device": "CPU",
+          "count": 315,
+          "total_time_ms": 34.099,
+          "avg_time_ms": 0.10825079365079364,
+          "percentage": 1.2796135078612227
+        },
+        {
+          "operator": "SkipLayerNormalization",
+          "device": "CPU",
+          "count": 840,
+          "total_time_ms": 30.591,
+          "avg_time_ms": 0.03641785714285714,
+          "percentage": 1.1479708149500767
+        },
+        {
+          "operator": "fused /sam",
+          "device": "CPU",
+          "count": 1050,
+          "total_time_ms": 18.517,
+          "avg_time_ms": 0.017635238095238096,
+          "percentage": 0.694876780112797
+        },
+        {
+          "operator": "Squeeze",
+          "device": "CPU",
+          "count": 420,
+          "total_time_ms": 3.242,
+          "avg_time_ms": 0.007719047619047619,
+          "percentage": 0.12166066431526099
+        },
+        {
+          "operator": "ReorderInput",
+          "device": "CPU",
+          "count": 105,
+          "total_time_ms": 3.105,
+          "avg_time_ms": 0.02957142857142857,
+          "percentage": 0.11651954432414724
+        }
+      ],
+      "profile_file": "profiling_results/ort_profile_2026-03-20_06-57-46.json"
+    }
+  },
+  "bf16": {
+    "benchmark": {
+      "iterations": 100,
+      "mean_latency_ms": 22.314971312880516,
+      "std_latency_ms": 6.928047631000993,
+      "min_latency_ms": 18.86056095827371,
+      "max_latency_ms": 80.23825008422136,
+      "median_latency_ms": 20.14801645418629,
+      "p95_latency_ms": 29.644020996056497,
+      "p99_latency_ms": 41.702977223321994,
+      "throughput_infs_per_sec": 44.81296372641025
+    },
+    "profiling": {
+      "device_breakdown": {
+        "gpu_time_ms": 0.0,
+        "cpu_time_ms": 2192.797,
+        "total_time_ms": 2192.797,
+        "gpu_percentage": 0.0,
+        "cpu_percentage": 100.0
+      },
+      "operator_breakdown": [
+        {
+          "operator": "/sam",
+          "device": "CPU",
+          "count": 21525,
+          "total_time_ms": 1982.004,
+          "avg_time_ms": 0.0920791637630662,
+          "percentage": 90.38702625003592
+        },
+        {
+          "operator": "SkipLayerNormalization",
+          "device": "CPU",
+          "count": 840,
+          "total_time_ms": 56.989,
+          "avg_time_ms": 0.06784404761904761,
+          "percentage": 2.5989181853130954
+        },
+        {
+          "operator": "Gelu",
+          "device": "CPU",
+          "count": 420,
+          "total_time_ms": 53.042,
+          "avg_time_ms": 0.1262904761904762,
+          "percentage": 2.4189197632065347
+        },
+        {
+          "operator": "gemm",
+          "device": "CPU",
+          "count": 5985,
+          "total_time_ms": 41.694,
+          "avg_time_ms": 0.006966416040100251,
+          "percentage": 1.9014071982039378
+        },
+        {
+          "operator": "ReorderOutput",
+          "device": "CPU",
+          "count": 315,
+          "total_time_ms": 34.802,
+          "avg_time_ms": 0.11048253968253968,
+          "percentage": 1.5871054183310176
+        },
+        {
+          "operator": "fused /sam",
+          "device": "CPU",
+          "count": 1050,
+          "total_time_ms": 17.903,
+          "avg_time_ms": 0.01705047619047619,
+          "percentage": 0.8164458451922362
+        },
+        {
+          "operator": "Squeeze",
+          "device": "CPU",
+          "count": 420,
+          "total_time_ms": 3.217,
+          "avg_time_ms": 0.00765952380952381,
+          "percentage": 0.14670760676888925
+        },
+        {
+          "operator": "ReorderInput",
+          "device": "CPU",
+          "count": 105,
+          "total_time_ms": 3.146,
+          "avg_time_ms": 0.029961904761904763,
+          "percentage": 0.14346973294837598
+        }
+      ],
+      "profile_file": "profiling_results/ort_profile_2026-03-20_06-57-50.json"
+    }
+  },
+  "int8": {
+    "benchmark": {
+      "iterations": 100,
+      "mean_latency_ms": 22.06920432858169,
+      "std_latency_ms": 8.244640963321483,
+      "min_latency_ms": 18.874348024837673,
+      "max_latency_ms": 87.9184789955616,
+      "median_latency_ms": 19.832484482321888,
+      "p95_latency_ms": 27.26675659068859,
+      "p99_latency_ms": 53.53854403016175,
+      "throughput_infs_per_sec": 45.3120096724514
+    },
+    "profiling": {
+      "device_breakdown": {
+        "gpu_time_ms": 0.0,
+        "cpu_time_ms": 2180.431,
+        "total_time_ms": 2180.431,
+        "gpu_percentage": 0.0,
+        "cpu_percentage": 100.0
+      },
+      "operator_breakdown": [
+        {
+          "operator": "/sam",
+          "device": "CPU",
+          "count": 21525,
+          "total_time_ms": 1976.865,
+          "avg_time_ms": 0.0918404181184669,
+          "percentage": 90.66395588762039
+        },
+        {
+          "operator": "Gelu",
+          "device": "CPU",
+          "count": 420,
+          "total_time_ms": 59.727,
+          "avg_time_ms": 0.14220714285714284,
+          "percentage": 2.7392290790215332
+        },
+        {
+          "operator": "ReorderOutput",
+          "device": "CPU",
+          "count": 315,
+          "total_time_ms": 40.994,
+          "avg_time_ms": 0.13013968253968253,
+          "percentage": 1.8800870103204366
+        },
+        {
+          "operator": "gemm",
+          "device": "CPU",
+          "count": 5985,
+          "total_time_ms": 40.993,
+          "avg_time_ms": 0.006849289891395155,
+          "percentage": 1.880041147828113
+        },
+        {
+          "operator": "SkipLayerNormalization",
+          "device": "CPU",
+          "count": 840,
+          "total_time_ms": 37.281,
+          "avg_time_ms": 0.044382142857142856,
+          "percentage": 1.7097995763222957
+        },
+        {
+          "operator": "fused /sam",
+          "device": "CPU",
+          "count": 1050,
+          "total_time_ms": 17.86,
+          "avg_time_ms": 0.017009523809523808,
+          "percentage": 0.819104112902449
+        },
+        {
+          "operator": "ReorderInput",
+          "device": "CPU",
+          "count": 105,
+          "total_time_ms": 3.409,
+          "avg_time_ms": 0.032466666666666665,
+          "percentage": 0.15634523633171607
+        },
+        {
+          "operator": "Squeeze",
+          "device": "CPU",
+          "count": 420,
+          "total_time_ms": 3.302,
+          "avg_time_ms": 0.007861904761904763,
+          "percentage": 0.1514379496530732
+        }
+      ],
+      "profile_file": "profiling_results/ort_profile_2026-03-20_06-57-53.json"
+    }
+  }
+}

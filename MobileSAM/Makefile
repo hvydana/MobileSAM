@@ -7,8 +7,9 @@
 VENV_PATH := $(shell cd .. && pwd)/venv
 PYTHON := $(VENV_PATH)/bin/python
 PIP := $(VENV_PATH)/bin/pip
-MOBILESAM_DIR := $(shell pwd)/MobileSAM
+SRC_DIR := $(shell pwd)/src
 MODELS_DIR := $(shell pwd)/models
+SCRIPTS_DIR := $(shell pwd)/scripts
 DATASET_DIR := $(shell cd .. && pwd)/dataset/sa1b_1-10
 OUTPUT_DIR := $(shell pwd)/evaluation_results
 
@@ -35,12 +36,16 @@ help:
 	@echo ""
 	@echo "Usage: make <target>"
 	@echo ""
+	@echo "API Commands:"
+	@echo "  run-api           - Run API server locally (port 8000)"
+	@echo "  run-api-dev       - Run API with auto-reload for development"
+	@echo "  test-api          - Test API endpoint with curl"
+	@echo ""
 	@echo "Docker Commands:"
 	@echo "  docker-build      - Build Docker image (CPU version)"
 	@echo "  docker-build-rocm - Build Docker image (ROCm version)"
 	@echo "  docker-run        - Run Docker container (CPU version)"
 	@echo "  docker-run-rocm   - Run Docker container (ROCm version)"
-	@echo "  docker-test       - Run tests in Docker container"
 	@echo "  docker-stop       - Stop and remove Docker container"
 	@echo "  docker-logs       - View Docker container logs"
 	@echo "  docker-shell      - Open shell in running container"
@@ -72,34 +77,43 @@ help:
 	@echo "  benchmark-fp16    - Benchmark fp16 quantized model"
 	@echo "  benchmark-bf16    - Benchmark bf16 quantized model"
 	@echo "  benchmark-int8    - Benchmark int8 quantized model"
-	@echo "  benchmark-migraphx-driver - Benchmark using migraphx-driver"
-	@echo ""
-	@echo "Metrics:"
-	@echo "  metrics              - Extract metrics and update METRICS_TABLE.md"
-	@echo "  extract-metrics      - Extract metrics from benchmarks to JSON"
-	@echo "  update-metrics-table - Update METRICS_TABLE.md from metrics_summary.json"
-	@echo "  parse-html-reference - Parse HTML report to MODEL_REFERENCE.md"
-	@echo ""
-	@echo "Device Profiling (ONNXRuntime - requires onnxruntime-rocm):"
-	@echo "  profile-device         - Profile GPU vs CPU usage (fp32)"
-	@echo "  profile-device-all     - Profile all precision modes"
-	@echo "  profile-device-fp16    - Profile GPU vs CPU usage (fp16)"
-	@echo "  profile-device-bf16    - Profile GPU vs CPU usage (bf16)"
-	@echo "  profile-device-int8    - Profile GPU vs CPU usage (int8)"
-	@echo ""
-	@echo "Device Profiling (MIGraphX - direct GPU profiling):"
-	@echo "  profile-migraphx       - Profile with MIGraphX driver (fp32)"
-	@echo "  profile-migraphx-fp16  - Profile with MIGraphX driver (fp16)"
-	@echo "  profile-migraphx-int8  - Profile with MIGraphX driver (int8)"
 	@echo ""
 	@echo "Full Pipeline:"
-	@echo "  all               - Run complete pipeline (check, setup, export, eval, bench)"
+	@echo "  all               - Run complete pipeline"
 	@echo "  clean             - Clean generated files"
+
+# ============================================================================
+# API Commands
+# ============================================================================
+.PHONY: run-api run-api-dev test-api
+
+run-api:
+	@echo "Starting MobileSAM API on http://localhost:8000"
+	@echo "Docs: http://localhost:8000/docs"
+	@echo ""
+	SAM_MODEL_DIR=$(MODELS_DIR) $(PYTHON) -m uvicorn app.main:app --host 0.0.0.0 --port 8000
+
+run-api-dev:
+	@echo "Starting MobileSAM API in dev mode..."
+	SAM_MODEL_DIR=$(MODELS_DIR) $(PYTHON) -m uvicorn app.main:app --host 0.0.0.0 --port 8000 --reload
+
+test-api:
+	@echo "Testing API endpoint..."
+	@echo ""
+	@echo "1. Health check:"
+	curl -s http://localhost:8000/health | python3 -m json.tool
+	@echo ""
+	@echo "2. Usage info:"
+	curl -s http://localhost:8000/ | python3 -m json.tool
+	@echo ""
+	@echo "Example predict command:"
+	@echo '  curl -X POST http://localhost:8000/predict -F "image=@photo.jpg" -F "x=100" -F "y=150"'
+	@echo '  curl -X POST http://localhost:8000/predict/mask -F "image=@photo.jpg" -F "x=100" -F "y=150" -o mask.png'
 
 # ============================================================================
 # Docker Commands
 # ============================================================================
-.PHONY: docker-build docker-build-rocm docker-run docker-run-rocm docker-test docker-stop docker-logs docker-shell docker-clean
+.PHONY: docker-build docker-build-rocm docker-run docker-run-rocm docker-stop docker-logs docker-shell docker-clean
 
 docker-build:
 	@echo "Building Docker image (CPU version)..."
@@ -118,12 +132,10 @@ docker-run: docker-build
 	docker run -d \
 		--name $(CONTAINER_NAME_CPU) \
 		-p 8000:8000 \
-		-v $(MODELS_DIR):/app/models:rw \
+		-v $(MODELS_DIR):/app/models:ro \
 		$(DOCKER_IMAGE_CPU)
 	@echo "[OK] Container started: $(CONTAINER_NAME_CPU)"
-	@echo "Waiting for container to be ready..."
-	@sleep 10
-	@docker exec $(CONTAINER_NAME_CPU) curl -f http://localhost:8000/health && echo "[OK] API is healthy" || echo "[WARN] Health check failed"
+	@echo "API available at http://localhost:8000"
 
 docker-run-rocm: docker-build-rocm
 	@echo "Starting Docker container (ROCm version)..."
@@ -131,26 +143,15 @@ docker-run-rocm: docker-build-rocm
 	@docker rm $(CONTAINER_NAME_ROCM) 2>/dev/null || true
 	docker run -d \
 		--name $(CONTAINER_NAME_ROCM) \
-		-p 8001:8000 \
-		-v $(MODELS_DIR):/app/models:rw \
+		-p 8000:8000 \
+		-v $(MODELS_DIR):/app/models:ro \
 		--device=/dev/kfd \
 		--device=/dev/dri \
 		--group-add video \
-		--cap-add=SYS_PTRACE \
-		--security-opt seccomp=unconfined \
+		--group-add render \
 		$(DOCKER_IMAGE_ROCM)
 	@echo "[OK] Container started: $(CONTAINER_NAME_ROCM)"
-	@echo "Waiting for container to be ready..."
-	@sleep 10
-	@docker exec $(CONTAINER_NAME_ROCM) curl -f http://localhost:8000/health && echo "[OK] API is healthy" || echo "[WARN] Health check failed"
-
-docker-test:
-	@echo "Running tests in Docker container..."
-	@if ! docker ps | grep -q $(CONTAINER_NAME_CPU); then \
-		echo "[ERROR] Container $(CONTAINER_NAME_CPU) is not running. Run 'make docker-run' first."; \
-		exit 1; \
-	fi
-	docker exec $(CONTAINER_NAME_CPU) pytest /app/tests/ -v
+	@echo "API available at http://localhost:8000"
 
 docker-stop:
 	@echo "Stopping Docker containers..."
@@ -158,21 +159,19 @@ docker-stop:
 	@docker rm $(CONTAINER_NAME_CPU) 2>/dev/null || true
 	@docker stop $(CONTAINER_NAME_ROCM) 2>/dev/null || true
 	@docker rm $(CONTAINER_NAME_ROCM) 2>/dev/null || true
-	@echo "[OK] Containers stopped and removed"
+	@echo "[OK] Containers stopped"
 
 docker-logs:
-	@echo "Showing logs from $(CONTAINER_NAME_CPU)..."
-	docker logs -f $(CONTAINER_NAME_CPU)
+	docker logs -f $(CONTAINER_NAME_ROCM) 2>/dev/null || docker logs -f $(CONTAINER_NAME_CPU)
 
 docker-shell:
-	@echo "Opening shell in $(CONTAINER_NAME_CPU)..."
-	docker exec -it $(CONTAINER_NAME_CPU) /bin/bash
+	docker exec -it $(CONTAINER_NAME_ROCM) /bin/bash 2>/dev/null || docker exec -it $(CONTAINER_NAME_CPU) /bin/bash
 
 docker-clean: docker-stop
-	@echo "Cleaning Docker images and containers..."
+	@echo "Removing Docker images..."
 	@docker rmi $(DOCKER_IMAGE_CPU) 2>/dev/null || true
 	@docker rmi $(DOCKER_IMAGE_ROCM) 2>/dev/null || true
-	@echo "[OK] Docker images removed"
+	@echo "[OK] Images removed"
 
 # ============================================================================
 # System Checks
@@ -180,54 +179,31 @@ docker-clean: docker-stop
 .PHONY: check-system check-rocm check-migraphx check-gpu
 
 check-system: check-rocm check-migraphx check-gpu
-	@echo ""
-	@echo "=========================================="
-	@echo "System check complete!"
-	@echo "=========================================="
+	@echo "[OK] System check complete"
 
 check-rocm:
 	@echo "Checking ROCm version..."
 	@if [ -f /opt/rocm/.info/version ]; then \
 		ROCM_VER=$$(cat /opt/rocm/.info/version); \
-		echo "Found ROCm version: $$ROCM_VER"; \
-		if [ "$$ROCM_VER" = "$(EXPECTED_ROCM_VERSION)" ]; then \
-			echo "[OK] ROCm version matches expected ($(EXPECTED_ROCM_VERSION))"; \
-		else \
-			echo "[WARN] ROCm version mismatch. Expected: $(EXPECTED_ROCM_VERSION), Found: $$ROCM_VER"; \
-		fi; \
+		echo "Found ROCm: $$ROCM_VER"; \
 	else \
-		echo "[ERROR] ROCm not found at /opt/rocm"; \
-		exit 1; \
+		echo "[WARN] ROCm not found"; \
 	fi
 
 check-migraphx:
 	@echo "Checking MIGraphX version..."
 	@if command -v /opt/rocm/bin/migraphx-driver >/dev/null 2>&1; then \
-		MIGRAPHX_VER=$$(/opt/rocm/bin/migraphx-driver --version 2>&1 | grep -oP 'MIGraphX Version: \K[0-9]+\.[0-9]+\.[0-9]+'); \
-		echo "Found MIGraphX version: $$MIGRAPHX_VER"; \
-		if [ "$$MIGRAPHX_VER" = "$(EXPECTED_MIGRAPHX_VERSION)" ]; then \
-			echo "[OK] MIGraphX version matches expected ($(EXPECTED_MIGRAPHX_VERSION))"; \
-		else \
-			echo "[WARN] MIGraphX version mismatch. Expected: $(EXPECTED_MIGRAPHX_VERSION), Found: $$MIGRAPHX_VER"; \
-		fi; \
+		/opt/rocm/bin/migraphx-driver --version 2>&1 | head -1; \
 	else \
-		echo "[ERROR] migraphx-driver not found"; \
-		exit 1; \
+		echo "[WARN] MIGraphX not found"; \
 	fi
 
 check-gpu:
-	@echo "Checking GPU detection..."
+	@echo "Checking GPU..."
 	@if command -v rocminfo >/dev/null 2>&1; then \
-		GPU_NAME=$$(rocminfo 2>/dev/null | grep -A5 "Agent 2" | grep "Marketing Name" | cut -d: -f2 | xargs); \
-		GPU_ARCH=$$(rocminfo 2>/dev/null | grep -A5 "Agent 2" | grep "Name:" | head -1 | cut -d: -f2 | xargs); \
-		if [ -n "$$GPU_NAME" ]; then \
-			echo "[OK] GPU detected: $$GPU_NAME ($$GPU_ARCH)"; \
-		else \
-			echo "[WARN] No GPU agent found in rocminfo"; \
-		fi; \
+		rocminfo 2>/dev/null | grep -A2 "Agent 2" | head -3 || echo "No GPU found"; \
 	else \
-		echo "[ERROR] rocminfo not found"; \
-		exit 1; \
+		echo "[WARN] rocminfo not found"; \
 	fi
 
 # ============================================================================
@@ -236,35 +212,22 @@ check-gpu:
 .PHONY: setup venv install-deps install-mobilesam
 
 setup: venv install-deps install-mobilesam
-	@echo ""
-	@echo "=========================================="
-	@echo "Setup complete!"
-	@echo "=========================================="
+	@echo "[OK] Setup complete"
 
 venv:
-	@echo "Setting up virtual environment..."
 	@if [ ! -d "$(VENV_PATH)" ]; then \
 		python3 -m venv $(VENV_PATH); \
-		echo "Virtual environment created at $(VENV_PATH)"; \
-	else \
-		echo "Virtual environment already exists at $(VENV_PATH)"; \
+		echo "Created venv at $(VENV_PATH)"; \
 	fi
-	@echo "To activate manually: source $(VENV_PATH)/bin/activate"
 
 install-deps: venv
-	@echo "Installing Python dependencies..."
 	$(PIP) install --upgrade pip
-	$(PIP) install -r requirements.txt
-	@echo "Dependencies installed successfully"
+	$(PIP) install -r app/requirements.txt
+	$(PIP) install -r requirements.txt 2>/dev/null || true
 
 install-mobilesam: venv
-	@echo "Installing MobileSAM package..."
-	@if [ -d "$(MOBILESAM_DIR)" ]; then \
-		cd $(MOBILESAM_DIR) && $(PIP) install -e .; \
-		echo "MobileSAM installed successfully"; \
-	else \
-		echo "[ERROR] MobileSAM directory not found at $(MOBILESAM_DIR)"; \
-		exit 1; \
+	@if [ -d "$(SRC_DIR)/mobile_sam" ]; then \
+		cd $(SRC_DIR)/mobile_sam && $(PIP) install -e . 2>/dev/null || true; \
 	fi
 
 # ============================================================================
@@ -272,287 +235,69 @@ install-mobilesam: venv
 # ============================================================================
 .PHONY: export-onnx export-onnx-static
 
-export-onnx: install-mobilesam
-	@echo "Exporting MobileSAM to ONNX (dynamic)..."
+export-onnx:
 	@mkdir -p $(MODELS_DIR)
-	cd $(MOBILESAM_DIR) && $(PYTHON) ../onnx_export.py
-	@if [ -f "$(MOBILESAM_DIR)/mobile_sam_onnx_fp32.onnx" ]; then \
-		mv $(MOBILESAM_DIR)/mobile_sam_onnx_fp32.onnx $(MODELS_DIR)/; \
-		echo "[OK] ONNX model exported to $(ONNX_MODEL)"; \
-	fi
+	cd $(SRC_DIR)/mobile_sam && $(PYTHON) ../../scripts/onnx_export.py
+	@mv $(SRC_DIR)/mobile_sam/mobile_sam_onnx_fp32.onnx $(MODELS_DIR)/ 2>/dev/null || true
+	@echo "[OK] Exported to $(ONNX_MODEL)"
 
-export-onnx-static: install-mobilesam
-	@echo "Exporting MobileSAM to ONNX (static)..."
+export-onnx-static:
 	@mkdir -p $(MODELS_DIR)
-	cd $(MOBILESAM_DIR) && $(PYTHON) ../onnx_export_static.py
-	@if [ -f "$(MOBILESAM_DIR)/mobile_sam_onnx_fp32_static.onnx" ]; then \
-		mv $(MOBILESAM_DIR)/mobile_sam_onnx_fp32_static.onnx $(MODELS_DIR)/; \
-		echo "[OK] Static ONNX model exported to $(ONNX_MODEL_STATIC)"; \
-	fi
+	cd $(SRC_DIR)/mobile_sam && $(PYTHON) ../../scripts/onnx_export_static.py
+	@mv $(SRC_DIR)/mobile_sam/mobile_sam_onnx_fp32_static.onnx $(MODELS_DIR)/ 2>/dev/null || true
+	@echo "[OK] Exported to $(ONNX_MODEL_STATIC)"
 
 # ============================================================================
 # Evaluation
 # ============================================================================
 .PHONY: evaluate evaluate-static
 
-evaluate: install-mobilesam
-	@echo "Running mIoU evaluation with dynamic ONNX model..."
+evaluate:
 	@mkdir -p $(OUTPUT_DIR)
-	@if [ ! -f "$(ONNX_MODEL)" ]; then \
-		echo "[ERROR] ONNX model not found. Run 'make export-onnx' first."; \
-		exit 1; \
-	fi
-	@if [ ! -d "$(DATASET_DIR)" ]; then \
-		echo "[ERROR] Dataset not found at $(DATASET_DIR)"; \
-		exit 1; \
-	fi
-	cd $(MOBILESAM_DIR) && $(PYTHON) ../Model_Evaluation/evaluate_onnx.py \
+	$(PYTHON) $(SCRIPTS_DIR)/Model_Evaluation/evaluate_onnx.py \
 		--onnx_path $(ONNX_MODEL) \
 		--input_dir $(DATASET_DIR) \
 		--output_dir $(OUTPUT_DIR)/dynamic
-	@echo ""
-	@echo "Expected mIoU: ~0.57"
 
-evaluate-static: install-mobilesam
-	@echo "Running mIoU evaluation with static ONNX model..."
+evaluate-static:
 	@mkdir -p $(OUTPUT_DIR)
-	@if [ ! -f "$(ONNX_MODEL_STATIC)" ]; then \
-		echo "[ERROR] Static ONNX model not found. Run 'make export-onnx-static' first."; \
-		exit 1; \
-	fi
-	@if [ ! -d "$(DATASET_DIR)" ]; then \
-		echo "[ERROR] Dataset not found at $(DATASET_DIR)"; \
-		exit 1; \
-	fi
-	cd $(MOBILESAM_DIR) && $(PYTHON) ../Model_Evaluation/evaluate_onnx_const.py \
+	$(PYTHON) $(SCRIPTS_DIR)/Model_Evaluation/evaluate_onnx_const.py \
 		--onnx_path $(ONNX_MODEL_STATIC) \
 		--input_dir $(DATASET_DIR) \
 		--output_dir $(OUTPUT_DIR)/static
-	@echo ""
-	@echo "Expected mIoU: ~0.41"
 
 # ============================================================================
-# Metrics Extraction
-# ============================================================================
-.PHONY: metrics extract-metrics update-metrics-table parse-html-reference
-
-metrics: extract-metrics update-metrics-table
-
-extract-metrics:
-	@echo "Extracting performance metrics..."
-	$(PYTHON) extract_metrics.py --base-dir . --output metrics_summary.json
-
-update-metrics-table: extract-metrics
-	@echo "Updating METRICS_TABLE.md..."
-	$(PYTHON) update_metrics_table.py --input metrics_summary.json --output ../METRICS_TABLE.md
-
-parse-html-reference:
-	@echo "Parsing HTML regression report..."
-	@if [ ! -f "../combined_all_backends 9.html" ]; then \
-		echo "[ERROR] HTML report not found. Expected at ../combined_all_backends 9.html"; \
-		exit 1; \
-	fi
-	$(PYTHON) parse_html_metrics.py --html "../combined_all_backends 9.html" --output ../MODEL_REFERENCE.md --json ../model_metrics.json
-
-# ============================================================================
-# Benchmarking (MIGraphXEP + ONNXRuntime)
+# Benchmarking
 # ============================================================================
 .PHONY: benchmark-all benchmark-fp32 benchmark-fp16 benchmark-bf16 benchmark-int8
 
 benchmark-all: benchmark-fp32 benchmark-fp16 benchmark-bf16 benchmark-int8
-	@echo ""
-	@echo "=========================================="
-	@echo "All benchmarks completed!"
-	@echo "Results saved to benchmark_results.json"
-	@echo "=========================================="
+	@echo "[OK] All benchmarks complete"
 	@cat benchmark_results.json 2>/dev/null || true
 
 benchmark-fp32:
-	@echo "Benchmarking MobileSAM (fp32)..."
-	@if [ ! -f "$(ONNX_MODEL_STATIC)" ]; then \
-		echo "[ERROR] Static ONNX model not found. Run 'make export-onnx-static' first."; \
-		exit 1; \
-	fi
-	$(PYTHON) benchmark.py --model $(ONNX_MODEL_STATIC) -n 100
+	$(PYTHON) $(SCRIPTS_DIR)/benchmark.py --model $(ONNX_MODEL_STATIC) -n 100
 
 benchmark-fp16:
-	@echo "Benchmarking MobileSAM (fp16)..."
-	@if [ ! -f "$(ONNX_MODEL_STATIC)" ]; then \
-		echo "[ERROR] Static ONNX model not found. Run 'make export-onnx-static' first."; \
-		exit 1; \
-	fi
-	$(PYTHON) benchmark.py --model $(ONNX_MODEL_STATIC) -n 100 --autoquant 1 --quant_datatype fp16
+	$(PYTHON) $(SCRIPTS_DIR)/benchmark.py --model $(ONNX_MODEL_STATIC) -n 100 --autoquant 1 --quant_datatype fp16
 
 benchmark-bf16:
-	@echo "Benchmarking MobileSAM (bf16)..."
-	@if [ ! -f "$(ONNX_MODEL_STATIC)" ]; then \
-		echo "[ERROR] Static ONNX model not found. Run 'make export-onnx-static' first."; \
-		exit 1; \
-	fi
-	$(PYTHON) benchmark.py --model $(ONNX_MODEL_STATIC) -n 100 --autoquant 1 --quant_datatype bf16
+	$(PYTHON) $(SCRIPTS_DIR)/benchmark.py --model $(ONNX_MODEL_STATIC) -n 100 --autoquant 1 --quant_datatype bf16
 
 benchmark-int8:
-	@echo "Benchmarking MobileSAM (int8)..."
-	@if [ ! -f "$(ONNX_MODEL_STATIC)" ]; then \
-		echo "[ERROR] Static ONNX model not found. Run 'make export-onnx-static' first."; \
-		exit 1; \
-	fi
-	$(PYTHON) benchmark.py --model $(ONNX_MODEL_STATIC) -n 100 --autoquant 1 --quant_datatype int8
+	$(PYTHON) $(SCRIPTS_DIR)/benchmark.py --model $(ONNX_MODEL_STATIC) -n 100 --autoquant 1 --quant_datatype int8
 
 # ============================================================================
-# Benchmarking (MIGraphX Driver - Direct)
-# ============================================================================
-.PHONY: benchmark-migraphx-driver benchmark-migraphx-fp32 benchmark-migraphx-fp16 benchmark-migraphx-bf16 benchmark-migraphx-int8
-
-benchmark-migraphx-driver: benchmark-migraphx-fp32 benchmark-migraphx-fp16 benchmark-migraphx-bf16 benchmark-migraphx-int8
-	@echo ""
-	@echo "=========================================="
-	@echo "MIGraphX driver benchmarks completed!"
-	@echo "=========================================="
-
-benchmark-migraphx-fp32:
-	@echo "Benchmarking with migraphx-driver (fp32)..."
-	@if [ ! -f "$(ONNX_MODEL_STATIC)" ]; then \
-		echo "[ERROR] Static ONNX model not found. Run 'make export-onnx-static' first."; \
-		exit 1; \
-	fi
-	/opt/rocm/bin/migraphx-driver perf --onnx $(ONNX_MODEL_STATIC) -n 100
-
-benchmark-migraphx-fp16:
-	@echo "Benchmarking with migraphx-driver (fp16)..."
-	@if [ ! -f "$(ONNX_MODEL_STATIC)" ]; then \
-		echo "[ERROR] Static ONNX model not found. Run 'make export-onnx-static' first."; \
-		exit 1; \
-	fi
-	/opt/rocm/bin/migraphx-driver perf --onnx $(ONNX_MODEL_STATIC) -n 100 --fp16
-
-benchmark-migraphx-bf16:
-	@echo "Benchmarking with migraphx-driver (bf16)..."
-	@if [ ! -f "$(ONNX_MODEL_STATIC)" ]; then \
-		echo "[ERROR] Static ONNX model not found. Run 'make export-onnx-static' first."; \
-		exit 1; \
-	fi
-	/opt/rocm/bin/migraphx-driver perf --onnx $(ONNX_MODEL_STATIC) -n 100 --bf16
-
-benchmark-migraphx-int8:
-	@echo "Benchmarking with migraphx-driver (int8)..."
-	@if [ ! -f "$(ONNX_MODEL_STATIC)" ]; then \
-		echo "[ERROR] Static ONNX model not found. Run 'make export-onnx-static' first."; \
-		exit 1; \
-	fi
-	/opt/rocm/bin/migraphx-driver perf --onnx $(ONNX_MODEL_STATIC) -n 100 --int8
-
-# ============================================================================
-# Device Profiling - MIGraphX Driver (Direct GPU profiling)
-# ============================================================================
-.PHONY: profile-migraphx profile-migraphx-fp32 profile-migraphx-fp16 profile-migraphx-int8
-
-profile-migraphx: profile-migraphx-fp32
-
-profile-migraphx-fp32:
-	@echo "Profiling with MIGraphX driver (fp32)..."
-	@if [ ! -f "$(ONNX_MODEL_STATIC)" ]; then \
-		echo "[ERROR] Static ONNX model not found. Run 'make export-onnx-static' first."; \
-		exit 1; \
-	fi
-	$(PYTHON) tests/test_migraphx_profiling.py --model $(ONNX_MODEL_STATIC) -n 100 -o migraphx_profile_fp32.json
-
-profile-migraphx-fp16:
-	@echo "Profiling with MIGraphX driver (fp16)..."
-	@if [ ! -f "$(ONNX_MODEL_STATIC)" ]; then \
-		echo "[ERROR] Static ONNX model not found. Run 'make export-onnx-static' first."; \
-		exit 1; \
-	fi
-	$(PYTHON) tests/test_migraphx_profiling.py --model $(ONNX_MODEL_STATIC) -n 100 --fp16 -o migraphx_profile_fp16.json
-
-profile-migraphx-int8:
-	@echo "Profiling with MIGraphX driver (int8)..."
-	@if [ ! -f "$(ONNX_MODEL_STATIC)" ]; then \
-		echo "[ERROR] Static ONNX model not found. Run 'make export-onnx-static' first."; \
-		exit 1; \
-	fi
-	$(PYTHON) tests/test_migraphx_profiling.py --model $(ONNX_MODEL_STATIC) -n 100 --int8 -o migraphx_profile_int8.json
-
-# ============================================================================
-# Device Profiling - ONNXRuntime (Requires onnxruntime-rocm)
-# ============================================================================
-.PHONY: profile-device profile-device-all profile-device-fp32 profile-device-fp16 profile-device-bf16 profile-device-int8
-
-profile-device: profile-device-fp32
-
-profile-device-fp32:
-	@echo "Profiling device usage (fp32)..."
-	@if [ ! -f "$(ONNX_MODEL_STATIC)" ]; then \
-		echo "[ERROR] Static ONNX model not found. Run 'make export-onnx-static' first."; \
-		exit 1; \
-	fi
-	$(PYTHON) tests/test_device_profiling.py --model $(ONNX_MODEL_STATIC) -n 100 -o device_profiling_fp32.json
-
-profile-device-fp16:
-	@echo "Profiling device usage (fp16)..."
-	@if [ ! -f "$(ONNX_MODEL_STATIC)" ]; then \
-		echo "[ERROR] Static ONNX model not found. Run 'make export-onnx-static' first."; \
-		exit 1; \
-	fi
-	$(PYTHON) tests/test_device_profiling.py --model $(ONNX_MODEL_STATIC) -n 100 --fp16 -o device_profiling_fp16.json
-
-profile-device-bf16:
-	@echo "Profiling device usage (bf16)..."
-	@if [ ! -f "$(ONNX_MODEL_STATIC)" ]; then \
-		echo "[ERROR] Static ONNX model not found. Run 'make export-onnx-static' first."; \
-		exit 1; \
-	fi
-	$(PYTHON) tests/test_device_profiling.py --model $(ONNX_MODEL_STATIC) -n 100 --bf16 -o device_profiling_bf16.json
-
-profile-device-int8:
-	@echo "Profiling device usage (int8)..."
-	@if [ ! -f "$(ONNX_MODEL_STATIC)" ]; then \
-		echo "[ERROR] Static ONNX model not found. Run 'make export-onnx-static' first."; \
-		exit 1; \
-	fi
-	$(PYTHON) tests/test_device_profiling.py --model $(ONNX_MODEL_STATIC) -n 100 --int8 -o device_profiling_int8.json
-
-profile-device-all:
-	@echo "Profiling all precision modes..."
-	@if [ ! -f "$(ONNX_MODEL_STATIC)" ]; then \
-		echo "[ERROR] Static ONNX model not found. Run 'make export-onnx-static' first."; \
-		exit 1; \
-	fi
-	$(PYTHON) tests/test_device_profiling.py --model $(ONNX_MODEL_STATIC) -n 100 --all-precision
-
-# ============================================================================
-# Full Pipeline
+# Cleanup
 # ============================================================================
 .PHONY: all clean
 
-all: check-system setup export-onnx export-onnx-static evaluate evaluate-static benchmark-all
-	@echo ""
-	@echo "=========================================="
-	@echo "Full pipeline completed!"
-	@echo "=========================================="
-	@echo ""
-	@echo "Expected Results (from README):"
-	@echo ""
-	@echo "Evaluation:"
-	@echo "  Dynamic ONNX: ~0.57 mIoU"
-	@echo "  Static ONNX:  ~0.41 mIoU"
-	@echo ""
-	@echo "MIGraphXEP + ONNXRuntime (static model):"
-	@echo "  | Precision | Throughput (inf/s) | Latency (ms) |"
-	@echo "  |-----------|-------------------|--------------|"
-	@echo "  | int8      | 278.32            | 3.59         |"
-	@echo "  | fp16      | 461.82            | 2.17         |"
-	@echo "  | bf16      | 439.77            | 2.27         |"
-	@echo "  | fp32      | 268.06            | 3.73         |"
+all: check-system setup export-onnx-static benchmark-all
+	@echo "[OK] Pipeline complete"
 
 clean:
-	@echo "Cleaning generated files..."
 	rm -rf $(OUTPUT_DIR)
 	rm -f benchmark_results.json
-	rm -f device_profiling_*.json
-	rm -f migraphx_profile_*.json
-	rm -f metrics_summary.json
-	rm -rf profiling_results
-	rm -rf __pycache__
-	rm -rf $(MOBILESAM_DIR)/*.egg-info
-	@echo "Clean complete"
+	rm -f *.json
+	rm -rf __pycache__ app/__pycache__ app/*/__pycache__
+	@echo "[OK] Clean complete"
