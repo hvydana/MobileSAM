@@ -74,6 +74,12 @@ help:
 	@echo "  benchmark-int8    - Benchmark int8 quantized model"
 	@echo "  benchmark-migraphx-driver - Benchmark using migraphx-driver"
 	@echo ""
+	@echo "Metrics:"
+	@echo "  metrics              - Extract metrics and update METRICS_TABLE.md"
+	@echo "  extract-metrics      - Extract metrics from benchmarks to JSON"
+	@echo "  update-metrics-table - Update METRICS_TABLE.md from metrics_summary.json"
+	@echo "  parse-html-reference - Parse HTML report to MODEL_REFERENCE.md"
+	@echo ""
 	@echo "Device Profiling (ONNXRuntime - requires onnxruntime-rocm):"
 	@echo "  profile-device         - Profile GPU vs CPU usage (fp32)"
 	@echo "  profile-device-all     - Profile all precision modes"
@@ -326,6 +332,29 @@ evaluate-static: install-mobilesam
 	@echo "Expected mIoU: ~0.41"
 
 # ============================================================================
+# Metrics Extraction
+# ============================================================================
+.PHONY: metrics extract-metrics update-metrics-table parse-html-reference
+
+metrics: extract-metrics update-metrics-table
+
+extract-metrics:
+	@echo "Extracting performance metrics..."
+	$(PYTHON) extract_metrics.py --base-dir . --output metrics_summary.json
+
+update-metrics-table: extract-metrics
+	@echo "Updating METRICS_TABLE.md..."
+	$(PYTHON) update_metrics_table.py --input metrics_summary.json --output ../METRICS_TABLE.md
+
+parse-html-reference:
+	@echo "Parsing HTML regression report..."
+	@if [ ! -f "../combined_all_backends 9.html" ]; then \
+		echo "[ERROR] HTML report not found. Expected at ../combined_all_backends 9.html"; \
+		exit 1; \
+	fi
+	$(PYTHON) parse_html_metrics.py --html "../combined_all_backends 9.html" --output ../MODEL_REFERENCE.md --json ../model_metrics.json
+
+# ============================================================================
 # Benchmarking (MIGraphXEP + ONNXRuntime)
 # ============================================================================
 .PHONY: benchmark-all benchmark-fp32 benchmark-fp16 benchmark-bf16 benchmark-int8
@@ -522,6 +551,7 @@ clean:
 	rm -f benchmark_results.json
 	rm -f device_profiling_*.json
 	rm -f migraphx_profile_*.json
+	rm -f metrics_summary.json
 	rm -rf profiling_results
 	rm -rf __pycache__
 	rm -rf $(MOBILESAM_DIR)/*.egg-info

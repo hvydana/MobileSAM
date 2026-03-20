@@ -1,0 +1,86 @@
+{
+  "model": "MobileSAM",
+  "architecture": "ViT",
+  "status": "PASS",
+  "benchmarks": {
+    "onnxruntime_fp32": {
+      "throughput_infs": 56.37590243293985,
+      "latency_ms": 17.738075256347656,
+      "total_time_s": 1.7738075256347656,
+      "iterations": 100,
+      "provider": [
+        [
+          "MIGraphXExecutionProvider",
+          {}
+        ]
+      ]
+    },
+    "onnxruntime_fp16": {
+      "throughput_infs": 58.71359083316862,
+      "latency_ms": 17.031831741333008,
+      "total_time_s": 1.7031831741333008,
+      "iterations": 100,
+      "provider": [
+        [
+          "MIGraphXExecutionProvider",
+          {
+            "migraphx_fp16_enable": 1
+          }
+        ]
+      ]
+    },
+    "onnxruntime_bf16": {
+      "throughput_infs": 58.73294466536551,
+      "latency_ms": 17.026219367980957,
+      "total_time_s": 1.7026219367980957,
+      "iterations": 100,
+      "provider": [
+        [
+          "MIGraphXExecutionProvider",
+          {
+            "migraphx_bf16_enable": 1
+          }
+        ]
+      ]
+    },
+    "onnxruntime_int8": {
+      "throughput_infs": 58.842070855084195,
+      "latency_ms": 16.994643211364746,
+      "total_time_s": 1.6994643211364746,
+      "iterations": 100,
+      "provider": [
+        [
+          "MIGraphXExecutionProvider",
+          {
+            "migraphx_int8_enable": 1,
+            "migraphx_int8_use_native_calibration_table": 1
+          }
+        ]
+      ]
+    }
+  },
+  "profiling": {
+    "migraphx_fp32": {
+      "throughput_infs": 257.192,
+      "latency_ms": 3.87311,
+      "gpu_time_ms": 4.5721825,
+      "cpu_time_ms": 0.05945558,
+      "gpu_percentage": 98.71631636641177,
+      "cpu_percentage": 1.2836836335882273
+    }
+  },
+  "evaluation": {},
+  "system": {
+    "gpu": "AMD RYZEN AI MAX PRO 385 w/ Radeon 8050S",
+    "gpu_arch": "Unknown",
+    "rocm_version": "7.2.0"
+  },
+  "primary_kpi": {
+    "fps": 257.192,
+    "latency_ms": 3.87311,
+    "gpu_utilization_pct": 98.71631636641177,
+    "source": "MIGraphX Direct FP32"
+  },
+  "target_fps": 240.0,
+  "generated_at": "2026-03-20T10:41:22.108511"
+}
