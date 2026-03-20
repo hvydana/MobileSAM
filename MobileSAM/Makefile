@@ -12,6 +12,12 @@ MODELS_DIR := $(shell pwd)/models
 DATASET_DIR := $(shell cd .. && pwd)/dataset/sa1b_1-10
 OUTPUT_DIR := $(shell pwd)/evaluation_results
 
+# Docker configuration
+DOCKER_IMAGE_CPU := mobilesam-api:cpu
+DOCKER_IMAGE_ROCM := mobilesam-api:rocm
+CONTAINER_NAME_CPU := mobilesam-api-cpu
+CONTAINER_NAME_ROCM := mobilesam-api-rocm
+
 # Expected versions
 EXPECTED_ROCM_VERSION := 7.2.0
 EXPECTED_MIGRAPHX_VERSION := 2.15.0
@@ -28,6 +34,17 @@ help:
 	@echo "MobileSAM Makefile - Local Setup & Benchmarking"
 	@echo ""
 	@echo "Usage: make <target>"
+	@echo ""
+	@echo "Docker Commands:"
+	@echo "  docker-build      - Build Docker image (CPU version)"
+	@echo "  docker-build-rocm - Build Docker image (ROCm version)"
+	@echo "  docker-run        - Run Docker container (CPU version)"
+	@echo "  docker-run-rocm   - Run Docker container (ROCm version)"
+	@echo "  docker-test       - Run tests in Docker container"
+	@echo "  docker-stop       - Stop and remove Docker container"
+	@echo "  docker-logs       - View Docker container logs"
+	@echo "  docker-shell      - Open shell in running container"
+	@echo "  docker-clean      - Remove Docker images and containers"
 	@echo ""
 	@echo "System Check:"
 	@echo "  check-system      - Verify ROCm and MIGraphX versions"
@@ -57,9 +74,99 @@ help:
 	@echo "  benchmark-int8    - Benchmark int8 quantized model"
 	@echo "  benchmark-migraphx-driver - Benchmark using migraphx-driver"
 	@echo ""
+	@echo "Device Profiling (ONNXRuntime - requires onnxruntime-rocm):"
+	@echo "  profile-device         - Profile GPU vs CPU usage (fp32)"
+	@echo "  profile-device-all     - Profile all precision modes"
+	@echo "  profile-device-fp16    - Profile GPU vs CPU usage (fp16)"
+	@echo "  profile-device-bf16    - Profile GPU vs CPU usage (bf16)"
+	@echo "  profile-device-int8    - Profile GPU vs CPU usage (int8)"
+	@echo ""
+	@echo "Device Profiling (MIGraphX - direct GPU profiling):"
+	@echo "  profile-migraphx       - Profile with MIGraphX driver (fp32)"
+	@echo "  profile-migraphx-fp16  - Profile with MIGraphX driver (fp16)"
+	@echo "  profile-migraphx-int8  - Profile with MIGraphX driver (int8)"
+	@echo ""
 	@echo "Full Pipeline:"
 	@echo "  all               - Run complete pipeline (check, setup, export, eval, bench)"
 	@echo "  clean             - Clean generated files"
+
+# ============================================================================
+# Docker Commands
+# ============================================================================
+.PHONY: docker-build docker-build-rocm docker-run docker-run-rocm docker-test docker-stop docker-logs docker-shell docker-clean
+
+docker-build:
+	@echo "Building Docker image (CPU version)..."
+	docker build -f Dockerfile.cpu -t $(DOCKER_IMAGE_CPU) .
+	@echo "[OK] Docker image built: $(DOCKER_IMAGE_CPU)"
+
+docker-build-rocm:
+	@echo "Building Docker image (ROCm version)..."
+	docker build -f Dockerfile -t $(DOCKER_IMAGE_ROCM) .
+	@echo "[OK] Docker image built: $(DOCKER_IMAGE_ROCM)"
+
+docker-run: docker-build
+	@echo "Starting Docker container (CPU version)..."
+	@docker stop $(CONTAINER_NAME_CPU) 2>/dev/null || true
+	@docker rm $(CONTAINER_NAME_CPU) 2>/dev/null || true
+	docker run -d \
+		--name $(CONTAINER_NAME_CPU) \
+		-p 8000:8000 \
+		-v $(MODELS_DIR):/app/models:rw \
+		$(DOCKER_IMAGE_CPU)
+	@echo "[OK] Container started: $(CONTAINER_NAME_CPU)"
+	@echo "Waiting for container to be ready..."
+	@sleep 10
+	@docker exec $(CONTAINER_NAME_CPU) curl -f http://localhost:8000/health && echo "[OK] API is healthy" || echo "[WARN] Health check failed"
+
+docker-run-rocm: docker-build-rocm
+	@echo "Starting Docker container (ROCm version)..."
+	@docker stop $(CONTAINER_NAME_ROCM) 2>/dev/null || true
+	@docker rm $(CONTAINER_NAME_ROCM) 2>/dev/null || true
+	docker run -d \
+		--name $(CONTAINER_NAME_ROCM) \
+		-p 8001:8000 \
+		-v $(MODELS_DIR):/app/models:rw \
+		--device=/dev/kfd \
+		--device=/dev/dri \
+		--group-add video \
+		--cap-add=SYS_PTRACE \
+		--security-opt seccomp=unconfined \
+		$(DOCKER_IMAGE_ROCM)
+	@echo "[OK] Container started: $(CONTAINER_NAME_ROCM)"
+	@echo "Waiting for container to be ready..."
+	@sleep 10
+	@docker exec $(CONTAINER_NAME_ROCM) curl -f http://localhost:8000/health && echo "[OK] API is healthy" || echo "[WARN] Health check failed"
+
+docker-test:
+	@echo "Running tests in Docker container..."
+	@if ! docker ps | grep -q $(CONTAINER_NAME_CPU); then \
+		echo "[ERROR] Container $(CONTAINER_NAME_CPU) is not running. Run 'make docker-run' first."; \
+		exit 1; \
+	fi
+	docker exec $(CONTAINER_NAME_CPU) pytest /app/tests/ -v
+
+docker-stop:
+	@echo "Stopping Docker containers..."
+	@docker stop $(CONTAINER_NAME_CPU) 2>/dev/null || true
+	@docker rm $(CONTAINER_NAME_CPU) 2>/dev/null || true
+	@docker stop $(CONTAINER_NAME_ROCM) 2>/dev/null || true
+	@docker rm $(CONTAINER_NAME_ROCM) 2>/dev/null || true
+	@echo "[OK] Containers stopped and removed"
+
+docker-logs:
+	@echo "Showing logs from $(CONTAINER_NAME_CPU)..."
+	docker logs -f $(CONTAINER_NAME_CPU)
+
+docker-shell:
+	@echo "Opening shell in $(CONTAINER_NAME_CPU)..."
+	docker exec -it $(CONTAINER_NAME_CPU) /bin/bash
+
+docker-clean: docker-stop
+	@echo "Cleaning Docker images and containers..."
+	@docker rmi $(DOCKER_IMAGE_CPU) 2>/dev/null || true
+	@docker rmi $(DOCKER_IMAGE_ROCM) 2>/dev/null || true
+	@echo "[OK] Docker images removed"
 
 # ============================================================================
 # System Checks
@@ -307,6 +414,84 @@ benchmark-migraphx-int8:
 	/opt/rocm/bin/migraphx-driver perf --onnx $(ONNX_MODEL_STATIC) -n 100 --int8
 
 # ============================================================================
+# Device Profiling - MIGraphX Driver (Direct GPU profiling)
+# ============================================================================
+.PHONY: profile-migraphx profile-migraphx-fp32 profile-migraphx-fp16 profile-migraphx-int8
+
+profile-migraphx: profile-migraphx-fp32
+
+profile-migraphx-fp32:
+	@echo "Profiling with MIGraphX driver (fp32)..."
+	@if [ ! -f "$(ONNX_MODEL_STATIC)" ]; then \
+		echo "[ERROR] Static ONNX model not found. Run 'make export-onnx-static' first."; \
+		exit 1; \
+	fi
+	$(PYTHON) tests/test_migraphx_profiling.py --model $(ONNX_MODEL_STATIC) -n 100 -o migraphx_profile_fp32.json
+
+profile-migraphx-fp16:
+	@echo "Profiling with MIGraphX driver (fp16)..."
+	@if [ ! -f "$(ONNX_MODEL_STATIC)" ]; then \
+		echo "[ERROR] Static ONNX model not found. Run 'make export-onnx-static' first."; \
+		exit 1; \
+	fi
+	$(PYTHON) tests/test_migraphx_profiling.py --model $(ONNX_MODEL_STATIC) -n 100 --fp16 -o migraphx_profile_fp16.json
+
+profile-migraphx-int8:
+	@echo "Profiling with MIGraphX driver (int8)..."
+	@if [ ! -f "$(ONNX_MODEL_STATIC)" ]; then \
+		echo "[ERROR] Static ONNX model not found. Run 'make export-onnx-static' first."; \
+		exit 1; \
+	fi
+	$(PYTHON) tests/test_migraphx_profiling.py --model $(ONNX_MODEL_STATIC) -n 100 --int8 -o migraphx_profile_int8.json
+
+# ============================================================================
+# Device Profiling - ONNXRuntime (Requires onnxruntime-rocm)
+# ============================================================================
+.PHONY: profile-device profile-device-all profile-device-fp32 profile-device-fp16 profile-device-bf16 profile-device-int8
+
+profile-device: profile-device-fp32
+
+profile-device-fp32:
+	@echo "Profiling device usage (fp32)..."
+	@if [ ! -f "$(ONNX_MODEL_STATIC)" ]; then \
+		echo "[ERROR] Static ONNX model not found. Run 'make export-onnx-static' first."; \
+		exit 1; \
+	fi
+	$(PYTHON) tests/test_device_profiling.py --model $(ONNX_MODEL_STATIC) -n 100 -o device_profiling_fp32.json
+
+profile-device-fp16:
+	@echo "Profiling device usage (fp16)..."
+	@if [ ! -f "$(ONNX_MODEL_STATIC)" ]; then \
+		echo "[ERROR] Static ONNX model not found. Run 'make export-onnx-static' first."; \
+		exit 1; \
+	fi
+	$(PYTHON) tests/test_device_profiling.py --model $(ONNX_MODEL_STATIC) -n 100 --fp16 -o device_profiling_fp16.json
+
+profile-device-bf16:
+	@echo "Profiling device usage (bf16)..."
+	@if [ ! -f "$(ONNX_MODEL_STATIC)" ]; then \
+		echo "[ERROR] Static ONNX model not found. Run 'make export-onnx-static' first."; \
+		exit 1; \
+	fi
+	$(PYTHON) tests/test_device_profiling.py --model $(ONNX_MODEL_STATIC) -n 100 --bf16 -o device_profiling_bf16.json
+
+profile-device-int8:
+	@echo "Profiling device usage (int8)..."
+	@if [ ! -f "$(ONNX_MODEL_STATIC)" ]; then \
+		echo "[ERROR] Static ONNX model not found. Run 'make export-onnx-static' first."; \
+		exit 1; \
+	fi
+	$(PYTHON) tests/test_device_profiling.py --model $(ONNX_MODEL_STATIC) -n 100 --int8 -o device_profiling_int8.json
+
+profile-device-all:
+	@echo "Profiling all precision modes..."
+	@if [ ! -f "$(ONNX_MODEL_STATIC)" ]; then \
+		echo "[ERROR] Static ONNX model not found. Run 'make export-onnx-static' first."; \
+		exit 1; \
+	fi
+	$(PYTHON) tests/test_device_profiling.py --model $(ONNX_MODEL_STATIC) -n 100 --all-precision
+
+# ============================================================================
 # Full Pipeline
 # ============================================================================
 .PHONY: all clean
@@ -335,6 +520,9 @@ clean:
 	@echo "Cleaning generated files..."
 	rm -rf $(OUTPUT_DIR)
 	rm -f benchmark_results.json
+	rm -f device_profiling_*.json
+	rm -f migraphx_profile_*.json
+	rm -rf profiling_results
 	rm -rf __pycache__
 	rm -rf $(MOBILESAM_DIR)/*.egg-info
 	@echo "Clean complete"

@@ -13,6 +13,9 @@ evaluation_results/
 
 # Benchmark results (regenerated each run)
 benchmark_results.json
+device_profiling_*.json
+migraphx_profile_*.json
+profiling_results/
 
 # Python cache
 __pycache__/
@@ -27,5 +30,6 @@ __pycache__/
 .DS_Store
 Thumbs.db
 
-# Task file (internal)
-task.md
+# Documentation - ignore all .md files except README.md
+*.md
+!README.md

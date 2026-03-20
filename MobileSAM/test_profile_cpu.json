@@ -1,0 +1,92 @@
+{
+  "model_path": "/home/amd/Work/sprint-4/MobileSAM/MobileSAM/models/mobile_sam_onnx_fp32_static.onnx",
+  "execution_provider": "CPUExecutionProvider",
+  "provider_options": {},
+  "benchmark_statistics": {
+    "iterations": 10,
+    "mean_latency_ms": 20.759582798928022,
+    "std_latency_ms": 1.4308681941391568,
+    "min_latency_ms": 18.80464400164783,
+    "max_latency_ms": 23.19731004536152,
+    "median_latency_ms": 20.695028477348387,
+    "p95_latency_ms": 22.985577827785164,
+    "p99_latency_ms": 23.154963601846248,
+    "throughput_infs_per_sec": 48.17052489376799
+  },
+  "profiling_statistics": {
+    "device_breakdown": {
+      "gpu_time_ms": 0.0,
+      "cpu_time_ms": 298.649,
+      "total_time_ms": 298.649,
+      "gpu_percentage": 0.0,
+      "cpu_percentage": 100.0
+    },
+    "operator_breakdown": [
+      {
+        "operator": "/sam",
+        "device": "CPU",
+        "count": 3075,
+        "total_time_ms": 272.671,
+        "avg_time_ms": 0.08867349593495935,
+        "percentage": 91.30149439643193
+      },
+      {
+        "operator": "ReorderOutput",
+        "device": "CPU",
+        "count": 45,
+        "total_time_ms": 6.142,
+        "avg_time_ms": 0.1364888888888889,
+        "percentage": 2.0565948655445023
+      },
+      {
+        "operator": "Gelu",
+        "device": "CPU",
+        "count": 60,
+        "total_time_ms": 5.852,
+        "avg_time_ms": 0.09753333333333333,
+        "percentage": 1.9594909073862627
+      },
+      {
+        "operator": "gemm",
+        "device": "CPU",
+        "count": 855,
+        "total_time_ms": 5.627,
+        "avg_time_ms": 0.006581286549707602,
+        "percentage": 1.8841516295048704
+      },
+      {
+        "operator": "SkipLayerNormalization",
+        "device": "CPU",
+        "count": 120,
+        "total_time_ms": 5.043,
+        "avg_time_ms": 0.042025,
+        "percentage": 1.688604348248278
+      },
+      {
+        "operator": "fused /sam",
+        "device": "CPU",
+        "count": 150,
+        "total_time_ms": 2.456,
+        "avg_time_ms": 0.016373333333333333,
+        "percentage": 0.8223700732297781
+      },
+      {
+        "operator": "Squeeze",
+        "device": "CPU",
+        "count": 60,
+        "total_time_ms": 0.433,
+        "avg_time_ms": 0.007216666666666666,
+        "percentage": 0.14498625476730206
+      },
+      {
+        "operator": "ReorderInput",
+        "device": "CPU",
+        "count": 15,
+        "total_time_ms": 0.425,
+        "avg_time_ms": 0.028333333333333332,
+        "percentage": 0.1423075248870748
+      }
+    ],
+    "profile_file": "profiling_results/ort_profile_2026-03-20_06-48-46.json"
+  }
+}

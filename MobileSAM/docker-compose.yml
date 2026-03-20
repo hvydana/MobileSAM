@@ -1,0 +1,54 @@
+version: '3.8'
+
+services:
+  mobilesam-api:
+    build:
+      context: .
+      dockerfile: Dockerfile.cpu
+    container_name: mobilesam-api
+    ports:
+      - "8000:8000"
+    volumes:
+      # Mount dataset for evaluation
+      - ../dataset/sa1b_1-10:/app/dataset/sa1b_1-10:ro
+      # Mount models directory (optional - for pre-exported models)
+      - ./models:/app/models:rw
+    environment:
+      - MODEL_DIR=/app/models
+      - ONNX_MODEL_PATH=/app/models/mobile_sam_onnx_fp32.onnx
+      - SAM_CHECKPOINT=/app/MobileSAM/weights/mobile_sam.pt
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8000/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 60s
+    restart: unless-stopped
+
+  # ROCm version (use when GPU is available)
+  mobilesam-api-rocm:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: mobilesam-api-rocm
+    ports:
+      - "8001:8000"
+    volumes:
+      - ../dataset/sa1b_1-10:/app/dataset/sa1b_1-10:ro
+      - ./models:/app/models:rw
+    environment:
+      - MODEL_DIR=/app/models
+      - ONNX_MODEL_PATH=/app/models/mobile_sam_onnx_fp32.onnx
+      - SAM_CHECKPOINT=/app/MobileSAM/weights/mobile_sam.pt
+    devices:
+      - /dev/kfd
+      - /dev/dri
+    group_add:
+      - video
+    cap_add:
+      - SYS_PTRACE
+    security_opt:
+      - seccomp:unconfined
+    profiles:
+      - rocm
+    restart: unless-stopped
