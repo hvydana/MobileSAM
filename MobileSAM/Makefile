@@ -226,8 +226,8 @@ install-deps: venv
 	$(PIP) install -r requirements.txt 2>/dev/null || true
 
 install-mobilesam: venv
-	@if [ -d "$(SRC_DIR)/mobile_sam" ]; then \
-		cd $(SRC_DIR)/mobile_sam && $(PIP) install -e . 2>/dev/null || true; \
+	@if [ -d "$(SRC_DIR)/MobileSAM" ]; then \
+		cd $(SRC_DIR)/MobileSAM && $(PIP) install -e . 2>/dev/null || true; \
 	fi
 
 # ============================================================================

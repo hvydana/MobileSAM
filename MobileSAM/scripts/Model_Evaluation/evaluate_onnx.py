@@ -1,3 +1,7 @@
+import sys
+import os
+sys.path.insert(0, os.path.join(os.path.dirname(__file__), '..', '..', 'src', 'MobileSAM'))
+
 from mobile_sam.utils.onnx import SamOnnxModel
 import json
 import cv2
@@ -5,7 +9,6 @@ import numpy as np
 from pycocotools import mask as mask_utils
 from mobile_sam import sam_model_registry, SamPredictor
 import torch
-import os
 import onnxruntime
 import argparse
 

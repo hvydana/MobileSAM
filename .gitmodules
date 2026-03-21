@@ -1,0 +1,3 @@
+[submodule "MobileSAM/src/MobileSAM"]
+	path = MobileSAM/src/MobileSAM
+	url = https://github.com/hvydana/MobileSAM.git

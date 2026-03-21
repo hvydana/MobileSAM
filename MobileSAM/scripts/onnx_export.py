@@ -1,3 +1,7 @@
+import sys
+import os
+sys.path.insert(0, os.path.join(os.path.dirname(__file__), '..', 'src', 'MobileSAM'))
+
 from mobile_sam import sam_model_registry, SamPredictor
 from mobile_sam.utils.onnx import SamOnnxModel
 import torch
