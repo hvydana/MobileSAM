@@ -1,5 +1,5 @@
-# MobileSAM Makefile for local setup, evaluation, and benchmarking
-# Target: AMD ROCm with MIGraphX
+# MobileSAM Makefile
+# Target: AMD ROCm 7.2.0 with MIGraphX 2.15.0
 
 # ============================================================================
 # Configuration
@@ -7,21 +7,20 @@
 VENV_PATH := $(shell cd .. && pwd)/venv
 PYTHON := $(VENV_PATH)/bin/python
 PIP := $(VENV_PATH)/bin/pip
-SRC_DIR := $(shell pwd)/src
-MODELS_DIR := $(shell pwd)/models
-SCRIPTS_DIR := $(shell pwd)/scripts
+PYTEST := $(VENV_PATH)/bin/pytest
+
+PROJECT_DIR := $(shell pwd)
+MODELS_DIR := $(PROJECT_DIR)/models
+SCRIPTS_DIR := $(PROJECT_DIR)/scripts
+TESTS_DIR := $(PROJECT_DIR)/tests
 DATASET_DIR := $(shell cd .. && pwd)/dataset/sa1b_1-10
-OUTPUT_DIR := $(shell pwd)/evaluation_results
+OUTPUT_DIR := $(PROJECT_DIR)/evaluation_results
 
 # Docker configuration
 DOCKER_IMAGE_CPU := mobilesam-api:cpu
 DOCKER_IMAGE_ROCM := mobilesam-api:rocm
 CONTAINER_NAME_CPU := mobilesam-api-cpu
 CONTAINER_NAME_ROCM := mobilesam-api-rocm
-
-# Expected versions
-EXPECTED_ROCM_VERSION := 7.2.0
-EXPECTED_MIGRAPHX_VERSION := 2.15.0
 
 # Model paths
 ONNX_MODEL := $(MODELS_DIR)/mobile_sam_onnx_fp32.onnx
@@ -32,134 +31,155 @@ ONNX_MODEL_STATIC := $(MODELS_DIR)/mobile_sam_onnx_fp32_static.onnx
 # ============================================================================
 .PHONY: help
 help:
-	@echo "MobileSAM Makefile - Local Setup & Benchmarking"
+	@echo "MobileSAM Makefile"
 	@echo ""
-	@echo "Usage: make <target>"
+	@echo "Setup & Install:"
+	@echo "  setup             - Create venv and install all dependencies"
+	@echo "  install           - Install dependencies only"
+	@echo "  check-system      - Verify ROCm/MIGraphX/GPU"
 	@echo ""
-	@echo "API Commands:"
-	@echo "  run-api           - Run API server locally (port 8000)"
-	@echo "  run-api-dev       - Run API with auto-reload for development"
-	@echo "  test-api          - Test API endpoint with curl"
+	@echo "Testing:"
+	@echo "  test              - Run all tests"
+	@echo "  test-unit         - Run unit tests (no server required)"
+	@echo "  test-api          - Run API tests (requires running server)"
+	@echo "  test-quick        - Quick smoke test"
 	@echo ""
-	@echo "Docker Commands:"
-	@echo "  docker-build      - Build Docker image (CPU version)"
-	@echo "  docker-build-rocm - Build Docker image (ROCm version)"
-	@echo "  docker-run        - Run Docker container (CPU version)"
-	@echo "  docker-run-rocm   - Run Docker container (ROCm version)"
-	@echo "  docker-stop       - Stop and remove Docker container"
-	@echo "  docker-logs       - View Docker container logs"
-	@echo "  docker-shell      - Open shell in running container"
-	@echo "  docker-clean      - Remove Docker images and containers"
+	@echo "API Server:"
+	@echo "  run               - Run API server (port 8000)"
+	@echo "  run-dev           - Run with auto-reload"
+	@echo "  curl-test         - Test endpoints with curl"
 	@echo ""
-	@echo "System Check:"
-	@echo "  check-system      - Verify ROCm and MIGraphX versions"
-	@echo "  check-rocm        - Check ROCm version"
-	@echo "  check-migraphx    - Check MIGraphX version"
-	@echo "  check-gpu         - Check GPU detection"
+	@echo "Docker:"
+	@echo "  docker-build      - Build CPU image"
+	@echo "  docker-build-rocm - Build ROCm image"
+	@echo "  docker-run        - Run CPU container"
+	@echo "  docker-run-rocm   - Run ROCm container"
+	@echo "  docker-stop       - Stop containers"
+	@echo "  docker-logs       - View logs"
 	@echo ""
-	@echo "Setup:"
-	@echo "  setup             - Complete setup (venv + install deps)"
-	@echo "  venv              - Create/activate virtual environment"
-	@echo "  install-deps      - Install Python dependencies"
-	@echo "  install-mobilesam - Install MobileSAM package"
-	@echo ""
-	@echo "Export:"
-	@echo "  export-onnx       - Export MobileSAM to ONNX (dynamic)"
-	@echo "  export-onnx-static - Export MobileSAM to ONNX (static)"
-	@echo ""
-	@echo "Evaluation:"
-	@echo "  evaluate          - Run mIoU evaluation on SA-1B subset"
-	@echo "  evaluate-static   - Run mIoU evaluation with static model"
+	@echo "Models:"
+	@echo "  export-onnx       - Export to ONNX (dynamic)"
+	@echo "  export-onnx-static - Export to ONNX (static batch)"
 	@echo ""
 	@echo "Benchmarking:"
-	@echo "  benchmark-all     - Run all benchmarks (fp32, fp16, bf16, int8)"
-	@echo "  benchmark-fp32    - Benchmark fp32 model"
-	@echo "  benchmark-fp16    - Benchmark fp16 quantized model"
-	@echo "  benchmark-bf16    - Benchmark bf16 quantized model"
-	@echo "  benchmark-int8    - Benchmark int8 quantized model"
+	@echo "  benchmark         - Run fp32 benchmark"
+	@echo "  benchmark-all     - Run all precision benchmarks"
 	@echo ""
-	@echo "Full Pipeline:"
-	@echo "  all               - Run complete pipeline"
-	@echo "  clean             - Clean generated files"
+	@echo "Profiling:"
+	@echo "  profile           - Run device profiling"
+	@echo "  profile-migraphx  - Run MIGraphX profiling"
+	@echo ""
+	@echo "Cleanup:"
+	@echo "  clean             - Remove generated files"
+	@echo "  clean-all         - Remove all generated files and caches"
 
 # ============================================================================
-# API Commands
+# Setup
 # ============================================================================
-.PHONY: run-api run-api-dev test-api
+.PHONY: setup install check-system check-rocm check-migraphx check-gpu
 
-run-api:
-	@echo "Starting MobileSAM API on http://localhost:8000"
-	@echo "Docs: http://localhost:8000/docs"
-	@echo ""
-	SAM_MODEL_DIR=$(MODELS_DIR) $(PYTHON) -m uvicorn app.main:app --host 0.0.0.0 --port 8000
+setup: $(VENV_PATH) install
+	@echo "[OK] Setup complete"
 
-run-api-dev:
-	@echo "Starting MobileSAM API in dev mode..."
-	SAM_MODEL_DIR=$(MODELS_DIR) $(PYTHON) -m uvicorn app.main:app --host 0.0.0.0 --port 8000 --reload
+$(VENV_PATH):
+	python3 -m venv $(VENV_PATH)
+	$(PIP) install --upgrade pip
+
+install:
+	$(PIP) install -r requirements.txt
+	@if [ -d "$(PROJECT_DIR)/src/MobileSAM" ]; then \
+		cd $(PROJECT_DIR)/src/MobileSAM && $(PIP) install -e . 2>/dev/null || true; \
+	fi
+
+check-system: check-rocm check-migraphx check-gpu
+	@echo "[OK] System check complete"
+
+check-rocm:
+	@echo "ROCm version:"
+	@cat /opt/rocm/.info/version 2>/dev/null || echo "  Not found"
+
+check-migraphx:
+	@echo "MIGraphX version:"
+	@/opt/rocm/bin/migraphx-driver --version 2>&1 | head -1 || echo "  Not found"
+
+check-gpu:
+	@echo "GPU:"
+	@rocminfo 2>/dev/null | grep -E "Name:.*gfx" | head -1 || echo "  Not found"
+
+# ============================================================================
+# Testing
+# ============================================================================
+.PHONY: test test-unit test-api test-quick
+
+test: test-unit
+	@echo "[OK] All tests passed"
+
+test-unit:
+	@echo "Running unit tests..."
+	PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 $(PYTHON) -m pytest $(TESTS_DIR) -v --ignore=$(TESTS_DIR)/test_api.py -x
 
 test-api:
-	@echo "Testing API endpoint..."
-	@echo ""
-	@echo "1. Health check:"
-	curl -s http://localhost:8000/health | python3 -m json.tool
-	@echo ""
-	@echo "2. Usage info:"
-	curl -s http://localhost:8000/ | python3 -m json.tool
-	@echo ""
-	@echo "Example predict command:"
-	@echo '  curl -X POST http://localhost:8000/predict -F "image=@photo.jpg" -F "x=100" -F "y=150"'
-	@echo '  curl -X POST http://localhost:8000/predict/mask -F "image=@photo.jpg" -F "x=100" -F "y=150" -o mask.png'
+	@echo "Running API tests (server must be running)..."
+	PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 $(PYTHON) -m pytest $(TESTS_DIR)/test_api.py -v
+
+test-quick:
+	@echo "Quick smoke test..."
+	$(PYTHON) -c "import onnxruntime; print('onnxruntime:', onnxruntime.__version__)"
+	$(PYTHON) -c "import torch; print('torch:', torch.__version__)"
+	$(PYTHON) -c "import fastapi; print('fastapi:', fastapi.__version__)"
+	$(PYTHON) -c "import cv2; print('opencv:', cv2.__version__)"
+	@echo "[OK] All imports working"
 
 # ============================================================================
-# Docker Commands
+# API Server
+# ============================================================================
+.PHONY: run run-dev curl-test
+
+run:
+	@echo "Starting MobileSAM API on http://localhost:8000"
+	@echo "Docs: http://localhost:8000/docs"
+	SAM_MODEL_DIR=$(MODELS_DIR) $(PYTHON) -m uvicorn app.main:app --host 0.0.0.0 --port 8000
+
+run-dev:
+	SAM_MODEL_DIR=$(MODELS_DIR) $(PYTHON) -m uvicorn app.main:app --host 0.0.0.0 --port 8000 --reload
+
+curl-test:
+	@echo "Health check:"
+	@curl -s http://localhost:8000/health | $(PYTHON) -m json.tool
+	@echo ""
+	@echo "Root:"
+	@curl -s http://localhost:8000/ | $(PYTHON) -m json.tool
+
+# ============================================================================
+# Docker
 # ============================================================================
 .PHONY: docker-build docker-build-rocm docker-run docker-run-rocm docker-stop docker-logs docker-shell docker-clean
 
 docker-build:
-	@echo "Building Docker image (CPU version)..."
 	docker build -f Dockerfile.cpu -t $(DOCKER_IMAGE_CPU) .
-	@echo "[OK] Docker image built: $(DOCKER_IMAGE_CPU)"
 
 docker-build-rocm:
-	@echo "Building Docker image (ROCm version)..."
 	docker build -f Dockerfile -t $(DOCKER_IMAGE_ROCM) .
-	@echo "[OK] Docker image built: $(DOCKER_IMAGE_ROCM)"
 
 docker-run: docker-build
-	@echo "Starting Docker container (CPU version)..."
 	@docker stop $(CONTAINER_NAME_CPU) 2>/dev/null || true
 	@docker rm $(CONTAINER_NAME_CPU) 2>/dev/null || true
-	docker run -d \
-		--name $(CONTAINER_NAME_CPU) \
-		-p 8000:8000 \
-		-v $(MODELS_DIR):/app/models:ro \
-		$(DOCKER_IMAGE_CPU)
-	@echo "[OK] Container started: $(CONTAINER_NAME_CPU)"
-	@echo "API available at http://localhost:8000"
+	docker run -d --name $(CONTAINER_NAME_CPU) -p 8000:8000 -v $(MODELS_DIR):/app/models:ro $(DOCKER_IMAGE_CPU)
+	@echo "API: http://localhost:8000"
 
 docker-run-rocm: docker-build-rocm
-	@echo "Starting Docker container (ROCm version)..."
 	@docker stop $(CONTAINER_NAME_ROCM) 2>/dev/null || true
 	@docker rm $(CONTAINER_NAME_ROCM) 2>/dev/null || true
-	docker run -d \
-		--name $(CONTAINER_NAME_ROCM) \
-		-p 8000:8000 \
+	docker run -d --name $(CONTAINER_NAME_ROCM) -p 8000:8000 \
 		-v $(MODELS_DIR):/app/models:ro \
-		--device=/dev/kfd \
-		--device=/dev/dri \
-		--group-add video \
-		--group-add render \
+		--device=/dev/kfd --device=/dev/dri \
+		--group-add video --group-add render \
 		$(DOCKER_IMAGE_ROCM)
-	@echo "[OK] Container started: $(CONTAINER_NAME_ROCM)"
-	@echo "API available at http://localhost:8000"
+	@echo "API: http://localhost:8000"
 
 docker-stop:
-	@echo "Stopping Docker containers..."
-	@docker stop $(CONTAINER_NAME_CPU) 2>/dev/null || true
-	@docker rm $(CONTAINER_NAME_CPU) 2>/dev/null || true
-	@docker stop $(CONTAINER_NAME_ROCM) 2>/dev/null || true
-	@docker rm $(CONTAINER_NAME_ROCM) 2>/dev/null || true
-	@echo "[OK] Containers stopped"
+	@docker stop $(CONTAINER_NAME_CPU) $(CONTAINER_NAME_ROCM) 2>/dev/null || true
+	@docker rm $(CONTAINER_NAME_CPU) $(CONTAINER_NAME_ROCM) 2>/dev/null || true
 
 docker-logs:
 	docker logs -f $(CONTAINER_NAME_ROCM) 2>/dev/null || docker logs -f $(CONTAINER_NAME_CPU)
@@ -168,67 +188,7 @@ docker-shell:
 	docker exec -it $(CONTAINER_NAME_ROCM) /bin/bash 2>/dev/null || docker exec -it $(CONTAINER_NAME_CPU) /bin/bash
 
 docker-clean: docker-stop
-	@echo "Removing Docker images..."
-	@docker rmi $(DOCKER_IMAGE_CPU) 2>/dev/null || true
-	@docker rmi $(DOCKER_IMAGE_ROCM) 2>/dev/null || true
-	@echo "[OK] Images removed"
-
-# ============================================================================
-# System Checks
-# ============================================================================
-.PHONY: check-system check-rocm check-migraphx check-gpu
-
-check-system: check-rocm check-migraphx check-gpu
-	@echo "[OK] System check complete"
-
-check-rocm:
-	@echo "Checking ROCm version..."
-	@if [ -f /opt/rocm/.info/version ]; then \
-		ROCM_VER=$$(cat /opt/rocm/.info/version); \
-		echo "Found ROCm: $$ROCM_VER"; \
-	else \
-		echo "[WARN] ROCm not found"; \
-	fi
-
-check-migraphx:
-	@echo "Checking MIGraphX version..."
-	@if command -v /opt/rocm/bin/migraphx-driver >/dev/null 2>&1; then \
-		/opt/rocm/bin/migraphx-driver --version 2>&1 | head -1; \
-	else \
-		echo "[WARN] MIGraphX not found"; \
-	fi
-
-check-gpu:
-	@echo "Checking GPU..."
-	@if command -v rocminfo >/dev/null 2>&1; then \
-		rocminfo 2>/dev/null | grep -A2 "Agent 2" | head -3 || echo "No GPU found"; \
-	else \
-		echo "[WARN] rocminfo not found"; \
-	fi
-
-# ============================================================================
-# Setup
-# ============================================================================
-.PHONY: setup venv install-deps install-mobilesam
-
-setup: venv install-deps install-mobilesam
-	@echo "[OK] Setup complete"
-
-venv:
-	@if [ ! -d "$(VENV_PATH)" ]; then \
-		python3 -m venv $(VENV_PATH); \
-		echo "Created venv at $(VENV_PATH)"; \
-	fi
-
-install-deps: venv
-	$(PIP) install --upgrade pip
-	$(PIP) install -r app/requirements.txt
-	$(PIP) install -r requirements.txt 2>/dev/null || true
-
-install-mobilesam: venv
-	@if [ -d "$(SRC_DIR)/MobileSAM" ]; then \
-		cd $(SRC_DIR)/MobileSAM && $(PIP) install -e . 2>/dev/null || true; \
-	fi
+	@docker rmi $(DOCKER_IMAGE_CPU) $(DOCKER_IMAGE_ROCM) 2>/dev/null || true
 
 # ============================================================================
 # ONNX Export
@@ -237,15 +197,13 @@ install-mobilesam: venv
 
 export-onnx:
 	@mkdir -p $(MODELS_DIR)
-	cd $(SRC_DIR)/mobile_sam && $(PYTHON) ../../scripts/onnx_export.py
-	@mv $(SRC_DIR)/mobile_sam/mobile_sam_onnx_fp32.onnx $(MODELS_DIR)/ 2>/dev/null || true
-	@echo "[OK] Exported to $(ONNX_MODEL)"
+	$(PYTHON) $(SCRIPTS_DIR)/onnx_export.py
+	@echo "[OK] Exported $(ONNX_MODEL)"
 
 export-onnx-static:
 	@mkdir -p $(MODELS_DIR)
-	cd $(SRC_DIR)/mobile_sam && $(PYTHON) ../../scripts/onnx_export_static.py
-	@mv $(SRC_DIR)/mobile_sam/mobile_sam_onnx_fp32_static.onnx $(MODELS_DIR)/ 2>/dev/null || true
-	@echo "[OK] Exported to $(ONNX_MODEL_STATIC)"
+	$(PYTHON) $(SCRIPTS_DIR)/onnx_export_static.py
+	@echo "[OK] Exported $(ONNX_MODEL_STATIC)"
 
 # ============================================================================
 # Evaluation
@@ -269,11 +227,12 @@ evaluate-static:
 # ============================================================================
 # Benchmarking
 # ============================================================================
-.PHONY: benchmark-all benchmark-fp32 benchmark-fp16 benchmark-bf16 benchmark-int8
+.PHONY: benchmark benchmark-all benchmark-fp32 benchmark-fp16 benchmark-bf16 benchmark-int8
+
+benchmark: benchmark-fp32
 
 benchmark-all: benchmark-fp32 benchmark-fp16 benchmark-bf16 benchmark-int8
 	@echo "[OK] All benchmarks complete"
-	@cat benchmark_results.json 2>/dev/null || true
 
 benchmark-fp32:
 	$(PYTHON) $(SCRIPTS_DIR)/benchmark.py --model $(ONNX_MODEL_STATIC) -n 100
@@ -288,16 +247,28 @@ benchmark-int8:
 	$(PYTHON) $(SCRIPTS_DIR)/benchmark.py --model $(ONNX_MODEL_STATIC) -n 100 --autoquant 1 --quant_datatype int8
 
 # ============================================================================
+# Profiling
+# ============================================================================
+.PHONY: profile profile-migraphx
+
+profile:
+	$(PYTHON) $(SCRIPTS_DIR)/profiling/device_profiling.py $(ONNX_MODEL_STATIC)
+
+profile-migraphx:
+	$(PYTHON) $(SCRIPTS_DIR)/profiling/migraphx_profiling.py $(ONNX_MODEL_STATIC)
+
+# ============================================================================
 # Cleanup
 # ============================================================================
-.PHONY: all clean
-
-all: check-system setup export-onnx-static benchmark-all
-	@echo "[OK] Pipeline complete"
+.PHONY: clean clean-all
 
 clean:
 	rm -rf $(OUTPUT_DIR)
-	rm -f benchmark_results.json
-	rm -f *.json
-	rm -rf __pycache__ app/__pycache__ app/*/__pycache__
-	@echo "[OK] Clean complete"
+	rm -f benchmark_results.json *.json
+	find . -type d -name "__pycache__" -exec rm -rf {} + 2>/dev/null || true
+	find . -type d -name ".pytest_cache" -exec rm -rf {} + 2>/dev/null || true
+	@echo "[OK] Clean"
+
+clean-all: clean
+	rm -rf $(VENV_PATH)
+	@echo "[OK] Clean all"

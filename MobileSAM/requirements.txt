@@ -1,13 +1,39 @@
-# Core ML
-torch>=2.0.0
-timm>=1.0.0
-onnx>=1.14.0
-onnxruntime>=1.15.0
+# MobileSAM Requirements - Pinned from working venv
+# Target: AMD ROCm 7.2.0 with MIGraphX 2.15.0
 
-# Image processing
-opencv-python-headless>=4.8.0
-pycocotools
+# Core ML Framework
+torch==2.8.0
+torchvision==0.23.0
+timm==1.0.20
+
+# ONNX Runtime Stack (ROCm/MIGraphX)
+onnx==1.19.0
+onnxruntime==1.24.4
+onnxruntime-rocm==1.22.2.post1
+onnxruntime-migraphx==1.24.2
+
+# Image Processing
+numpy==2.4.3
+opencv-python-headless==4.13.0.92
+pycocotools==2.0.11
+pillow==12.1.1
+
+# FastAPI Server
+fastapi==0.115.0
+uvicorn[standard]==0.34.0
+pydantic==2.10.0
+pydantic-settings==2.7.0
+python-multipart==0.0.20
+anyio==4.12.1
+h11==0.16.0
+
+# HTTP Client
+requests==2.32.5
+httpx==0.28.1
 
 # Testing
-pytest>=7.0.0
-requests>=2.28.0
+pytest==9.0.2
+
+# Utilities
+tqdm==4.67.3
+PyYAML==6.0.3
