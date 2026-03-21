@@ -4,9 +4,9 @@
   "status": "PASS",
   "benchmarks": {
     "onnxruntime_fp32": {
-      "throughput_infs": 56.37590243293985,
-      "latency_ms": 17.738075256347656,
-      "total_time_s": 1.7738075256347656,
+      "throughput_infs": 56.63293151260538,
+      "latency_ms": 17.657570838928223,
+      "total_time_s": 1.7657570838928223,
       "iterations": 100,
       "provider": [
         [
@@ -16,9 +16,9 @@
       ]
     },
     "onnxruntime_fp16": {
-      "throughput_infs": 58.71359083316862,
-      "latency_ms": 17.031831741333008,
-      "total_time_s": 1.7031831741333008,
+      "throughput_infs": 58.17048903495024,
+      "latency_ms": 17.190847396850586,
+      "total_time_s": 1.7190847396850586,
       "iterations": 100,
       "provider": [
         [
@@ -30,9 +30,9 @@
       ]
     },
     "onnxruntime_bf16": {
-      "throughput_infs": 58.73294466536551,
-      "latency_ms": 17.026219367980957,
-      "total_time_s": 1.7026219367980957,
+      "throughput_infs": 56.88089618483514,
+      "latency_ms": 17.580595016479492,
+      "total_time_s": 1.7580595016479492,
       "iterations": 100,
       "provider": [
         [
@@ -44,9 +44,9 @@
       ]
     },
     "onnxruntime_int8": {
-      "throughput_infs": 58.842070855084195,
-      "latency_ms": 16.994643211364746,
-      "total_time_s": 1.6994643211364746,
+      "throughput_infs": 59.51342715170709,
+      "latency_ms": 16.80293083190918,
+      "total_time_s": 1.680293083190918,
       "iterations": 100,
       "provider": [
         [
@@ -61,12 +61,28 @@
   },
   "profiling": {
     "migraphx_fp32": {
-      "throughput_infs": 257.192,
-      "latency_ms": 3.87311,
-      "gpu_time_ms": 4.5721825,
-      "cpu_time_ms": 0.05945558,
-      "gpu_percentage": 98.71631636641177,
-      "cpu_percentage": 1.2836836335882273
+      "throughput_infs": 271.85,
+      "latency_ms": 3.67528,
+      "gpu_time_ms": 4.51469274,
+      "cpu_time_ms": 0.05967276,
+      "gpu_percentage": 98.69549645737754,
+      "cpu_percentage": 1.3045035426224685
+    },
+    "migraphx_fp16": {
+      "throughput_infs": 497.681,
+      "latency_ms": 2.01076,
+      "gpu_time_ms": 2.81098406,
+      "cpu_time_ms": 0.06094892,
+      "gpu_percentage": 97.87777359623483,
+      "cpu_percentage": 2.122226403765174
+    },
+    "migraphx_int8": {
+      "throughput_infs": 331.585,
+      "latency_ms": 3.0222,
+      "gpu_time_ms": 3.8490559799999997,
+      "cpu_time_ms": 0.06343094,
+      "gpu_percentage": 98.3787564969035,
+      "cpu_percentage": 1.6212435030964911
     }
   },
   "evaluation": {},
@@ -76,11 +92,11 @@
     "rocm_version": "7.2.0"
   },
   "primary_kpi": {
-    "fps": 257.192,
-    "latency_ms": 3.87311,
-    "gpu_utilization_pct": 98.71631636641177,
+    "fps": 271.85,
+    "latency_ms": 3.67528,
+    "gpu_utilization_pct": 98.69549645737754,
     "source": "MIGraphX Direct FP32"
   },
   "target_fps": 240.0,
-  "generated_at": "2026-03-20T10:41:22.108511"
+  "generated_at": "2026-03-21T19:47:14.020343"
 }

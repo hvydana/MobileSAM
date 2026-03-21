@@ -4,7 +4,7 @@
 
 | Model | Arch | Status | Primary KPI | Target | Secondary | Peak Mem | Dtype | Note |
 |-------|------|--------|-------------|--------|-----------|----------|-------|------|
-| MobileSAM | ViT | PASS | 257.2 fps | 240.0 fps | p50=3.87ms | 316 MB | float32 | mask decoder only - MIGraphX Direct FP32 |
+| MobileSAM | ViT | PASS | 271.9 fps | 240.0 fps | p50=3.68ms | 316 MB | float32 | mask decoder only - MIGraphX Direct FP32 |
 
 ---
 
@@ -14,8 +14,8 @@
 
 | Metric | Value | Unit | Target | Status | Notes |
 |--------|-------|------|--------|--------|-------|
-| **Throughput (FPS)** | 257.2 | fps | 240.0 | ✅ 107% of target | Mask decoder only |
-| **Latency (p50)** | 3.87 | ms | 4.17 ms | ✅ 7% below target | Median inference time |
+| **Throughput (FPS)** | 271.9 | fps | 240.0 | ✅ 113% of target | Mask decoder only |
+| **Latency (p50)** | 3.68 | ms | 4.17 ms | ✅ 12% below target | Median inference time |
 | **Peak Memory** | 316 | MB | - | ✅ | GPU memory usage |
 | **GPU Utilization** | 98.7 | % | >95 | ✅ | Hardware efficiency |
 | **Data Type** | float32 | - | - | ✅ | Full precision |
@@ -24,19 +24,19 @@
 
 | Precision | Throughput (inf/s) | Latency (ms) | GPU Utilization (%) | Status |
 |-----------|-------------------|--------------|---------------------|--------|
-| **FP32** | 257.19 | 3.87 | 98.7 | ✅ Excellent |
-| **FP16** | ~460 (expected) | ~2.2 (expected) | >95 (expected) | ⏳ To be measured |
+| **FP32** | 271.85 | 3.68 | 98.7 | ✅ Excellent |
+| **FP16** | 497.68 | 2.01 | 97.9 | ✅ Excellent |
 | **BF16** | ~440 (expected) | ~2.3 (expected) | >95 (expected) | ⏳ To be measured |
-| **INT8** | ~278 (expected) | ~3.6 (expected) | >95 (expected) | ⏳ To be measured |
+| **INT8** | 331.58 | 3.02 | 98.4 | ✅ Excellent |
 
 ### ONNXRuntime Benchmarks (Current - Not Optimal)
 
 | Precision | Throughput (inf/s) | Latency (ms) | Status |
 |-----------|-------------------|--------------|--------|
-| FP32 | 56.38 | 17.74 | ❌ 4.6x slower than direct MIGraphX |
-| FP16 | 58.71 | 17.03 | ⚠️ GPU acceleration unclear |
-| BF16 | 58.73 | 17.03 | ⚠️ GPU acceleration unclear |
-| INT8 | 58.84 | 16.99 | ⚠️ GPU acceleration unclear |
+| FP32 | 56.63 | 17.66 | ❌ 4.8x slower than direct MIGraphX |
+| FP16 | 58.17 | 17.19 | ❌ 8.6x slower than direct MIGraphX |
+| BF16 | 56.88 | 17.58 | ⚠️ GPU acceleration unclear |
+| INT8 | 59.51 | 16.80 | ❌ 5.6x slower than direct MIGraphX |
 
 > **Note:** ONNXRuntime results indicate GPU acceleration is not working properly. Use MIGraphX direct benchmarks for accurate performance.
 
@@ -48,7 +48,7 @@
 |-----------|-------|
 | **GPU** | AMD RYZEN AI MAX PRO 385 w/ Radeon 8050S |
 | **ROCm Version** | 7.2.0 |
-| **Date** | 2026-03-20 10:41 |
+| **Date** | 2026-03-21 19:47 |
 
 ---
 
@@ -56,8 +56,8 @@
 
 ### Strengths
 - ✅ **Excellent GPU utilization:** 98.7% when using MIGraphX directly
-- ✅ **Good FPS:** 257.2 fps for ViT-based segmentation
-- ✅ **Low latency:** 3.87ms enables real-time applications
+- ✅ **Good FPS:** 271.9 fps for ViT-based segmentation
+- ✅ **Low latency:** 3.68ms enables real-time applications
 - ✅ **Moderate memory:** Reasonable for segmentation model
 
 ### Areas for Improvement
@@ -79,7 +79,7 @@ Use this table to track performance across updates:
 
 | Date | Version | FPS | Latency (ms) | Peak Mem (MB) | GPU % | Precision | Notes |
 |------|---------|-----|--------------|---------------|-------|-----------|-------|
-| 2026-03-20 | latest | 257.2 | 3.87 | 316 | 98.7 | FP32 | MIGraphX Direct FP32 |
+| 2026-03-21 | latest | 271.9 | 3.68 | 316 | 98.7 | FP32 | MIGraphX Direct FP32 |
 
 ---
 
@@ -88,15 +88,15 @@ Use this table to track performance across updates:
 ```
 FPS to Latency (ms):
 Latency = 1000 / FPS
-Example: 1000 / 257.2 = 3.89 ms
+Example: 1000 / 271.9 = 3.68 ms
 
 Throughput (inf/s) to FPS:
 FPS = Throughput (assuming 1 inference = 1 frame)
-Example: 257.19 inf/s ≈ 257.19 fps
+Example: 271.85 inf/s ≈ 271.85 fps
 
 Latency (ms) to Throughput (inf/s):
 Throughput = 1000 / Latency
-Example: 1000 / 3.87 = 258.19 inf/s
+Example: 1000 / 3.68 = 272.09 inf/s
 ```
 
 ---
@@ -114,4 +114,4 @@ Example: 1000 / 3.87 = 258.19 inf/s
 ---
 
 *Auto-generated from metrics_summary.json*
-*Last Updated: 2026-03-20 10:41:22*
+*Last Updated: 2026-03-21 19:47:14*

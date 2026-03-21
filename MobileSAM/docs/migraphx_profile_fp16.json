@@ -1,0 +1,3521 @@
+{
+  "compilation": {},
+  "operators": [
+    {
+      "variable": "@0",
+      "operation": "check_context::migraphx::gpu::context -> float_type, {}, {}",
+      "full_operation": "check_context::migraphx::gpu::context -> float_type, {}, {}",
+      "time_ms": 0.00027602,
+      "percent": 1,
+      "device": "GPU"
+    },
+    {
+      "variable": "@1",
+      "operation": "hip::hip_allocate_memory",
+      "full_operation": "hip::hip_allocate_memory[shape=int8_type, {40500000}, {1},id=main:scratch] -> int8_type, {40500000}, {1}",
+      "time_ms": 0.00028348,
+      "percent": 1,
+      "device": "GPU"
+    },
+    {
+      "variable": "@2",
+      "operation": "hip::hip_copy_literal",
+      "full_operation": "hip::hip_copy_literal[id=main:@literal:21] -> half_type, {4}, {1}",
+      "time_ms": 0.00029418,
+      "percent": 1,
+      "device": "GPU"
+    },
+    {
+      "variable": "@3",
+      "operation": "hip::hip_copy_literal",
+      "full_operation": "hip::hip_copy_literal[id=main:@literal:19] -> half_type, {4, 1, 1}, {1, 1, 1}",
+      "time_ms": 0.00026516,
+      "percent": 1,
+      "device": "GPU"
+    },
+    {
+      "variable": "@4",
+      "operation": "hip::hip_copy_literal",
+      "full_operation": "hip::hip_copy_literal[id=main:@literal:22] -> half_type, {4, 1, 1}, {1, 1, 1}",
+      "time_ms": 0.00031162,
+      "percent": 1,
+      "device": "GPU"
+    },
+    {
+      "variable": "@5",
+      "operation": "hip::hip_copy_literal",
+      "full_operation": "hip::hip_copy_literal[id=main:@literal:20] -> half_type, {4, 1, 2, 2}, {4, 4, 2, 1}",
+      "time_ms": 0.00027284,
+      "percent": 1,
+      "device": "GPU"
+    },
+    {
+      "variable": "@7",
+      "operation": "load",
+      "full_operation": "load[offset=0,end=131072](@1) -> half_type, {1, 4, 128, 128}, {65536, 16384, 128, 1}",
+      "time_ms": 0.00028876,
+      "percent": 1,
+      "device": "CPU"
+    },
+    {
+      "variable": "@8",
+      "operation": "gpu::code_object",
+      "full_operation": "gpu::code_object[code_object=5616,symbol_name=mlir_convert_convolution,global=8192,local=128,output_arg=2,](mask_input,@5,@7) -> half_type, {1, 4, 128, 128}, {65536, 16384, 128, 1}",
+      "time_ms": 0.0134924,
+      "percent": 1,
+      "device": "GPU"
+    },
+    {
+      "variable": "@9",
+      "operation": "broadcast",
+      "full_operation": "broadcast[axis=1,out_lens={1, 4, 128, 128}](@2) -> half_type, {1, 4, 128, 128}, {0, 1, 0, 0}",
+      "time_ms": 0.00035402,
+      "percent": 1,
+      "device": "CPU"
+    },
+    {
+      "variable": "@10",
+      "operation": "multibroadcast",
+      "full_operation": "multibroadcast[out_lens={1, 4, 128, 128},out_dyn_dims={}](@4) -> half_type, {1, 4, 128, 128}, {0, 1, 0, 0}",
+      "time_ms": 0.0003672,
+      "percent": 1,
+      "device": "CPU"
+    },
+    {
+      "variable": "@11",
+      "operation": "multibroadcast",
+      "full_operation": "multibroadcast[out_lens={1, 4, 128, 128},out_dyn_dims={}](@3) -> half_type, {1, 4, 128, 128}, {0, 1, 0, 0}",
+      "time_ms": 0.00033082,
+      "percent": 1,
+      "device": "CPU"
+    },
+    {
+      "variable": "@12",
+      "operation": "load",
+      "full_operation": "load[offset=263168,end=394240](@1) -> half_type, {1, 4, 128, 128}, {65536, 16384, 128, 1}",
+      "time_ms": 0.00028048,
+      "percent": 1,
+      "device": "CPU"
+    },
+    {
+      "variable": "@13",
+      "operation": "gpu::code_object",
+      "full_operation": "gpu::code_object[code_object=6760,symbol_name=add_mul_reduce_sum_mul_reduce_sum_mul_sub_add_sqrt_sub_div_mul_add_mul_mul_add_mul_exp_add_div_kernel,global=131072,local=32,](@8,@9,@11,@10,@12) -> half_type, {1, 4, 128, 128}, {65536, 16384, 128, 1}",
+      "time_ms": 0.0160974,
+      "percent": 1,
+      "device": "GPU"
+    },
+    {
+      "variable": "@14",
+      "operation": "hip::hip_copy_literal",
+      "full_operation": "hip::hip_copy_literal[id=main:@literal:26] -> half_type, {256, 16, 1, 1}, {16, 1, 1, 1}",
+      "time_ms": 0.0002692,
+      "percent": 1,
+      "device": "GPU"
+    },
+    {
+      "variable": "@15",
+      "operation": "hip::hip_copy_literal",
+      "full_operation": "hip::hip_copy_literal[id=main:@literal:6] -> half_type, {1, 1, 256}, {0, 256, 1}",
+      "time_ms": 0.00026052,
+      "percent": 1,
+      "device": "GPU"
+    },
+    {
+      "variable": "@16",
+      "operation": "hip::hip_copy_literal",
+      "full_operation": "hip::hip_copy_literal[id=main:@literal:4] -> half_type, {1, 2, 128}, {0, 128, 1}",
+      "time_ms": 0.00024998,
+      "percent": 1,
+      "device": "GPU"
+    },
+    {
+      "variable": "@17",
+      "operation": "hip::hip_copy_literal",
+      "full_operation": "hip::hip_copy_literal[id=main:@literal:7] -> half_type, {1, 1, 256}, {0, 256, 1}",
+      "time_ms": 0.0002407,
+      "percent": 1,
+      "device": "GPU"
+    },
+    {
+      "variable": "@18",
+      "operation": "hip::hip_copy_literal",
+      "full_operation": "hip::hip_copy_literal[id=main:@literal:8] -> half_type, {1, 1, 256}, {0, 256, 1}",
+      "time_ms": 0.00023986,
+      "percent": 1,
+      "device": "GPU"
+    },
+    {
+      "variable": "@19",
+      "operation": "hip::hip_copy_literal",
+      "full_operation": "hip::hip_copy_literal[id=main:@literal:5] -> half_type, {1, 1, 128}, {0, 128, 1}",
+      "time_ms": 0.00024024,
+      "percent": 1,
+      "device": "GPU"
+    },
+    {
+      "variable": "@21",
+      "operation": "load",
+      "full_operation": "load[offset=768,end=1024](@1) -> half_type, {1, 1, 128}, {128, 128, 1}",
+      "time_ms": 0.0003107,
+      "percent": 1,
+      "device": "CPU"
+    },
+    {
+      "variable": "@22",
+      "operation": "gpu::code_object",
+      "full_operation": "gpu::code_object[code_object=4624,symbol_name=mlir_convert_dot,global=512,local=128,output_arg=2,](point_coords,@16,@21) -> half_type, {1, 1, 128}, {128, 128, 1}",
+      "time_ms": 0.0109641,
+      "percent": 1,
+      "device": "GPU"
+    },
+    {
+      "variable": "@23",
+      "operation": "load",
+      "full_operation": "load[offset=256,end=768](@1) -> [half_type, {1, 1, 128}, {128, 128, 1}, half_type, {1, 1, 128}, {128, 128, 1}]",
+      "time_ms": 0.00064686,
+      "percent": 1,
+      "device": "CPU"
+    },
+    {
+      "variable": "@24",
+      "operation": "gpu::code_object",
+      "full_operation": "gpu::code_object[code_object=5536,symbol_name=add_sin_cos_kernel,global=64,local=1024,](@22,@19,@23) -> [half_type, {1, 1, 128}, {128, 128, 1}, half_type, {1, 1, 128}, {128, 128, 1}]",
+      "time_ms": 0.0116004,
+      "percent": 1,
+      "device": "GPU"
+    },
+    {
+      "variable": "@25",
+      "operation": "load",
+      "full_operation": "load[offset=1024,end=1536](@1) -> half_type, {1, 1, 256}, {256, 256, 1}",
+      "time_ms": 0.00030826,
+      "percent": 1,
+      "device": "CPU"
+    },
+    {
+      "variable": "@26",
+      "operation": "get_tuple_elem",
+      "full_operation": "get_tuple_elem[index=0](@24) -> half_type, {1, 1, 128}, {128, 128, 1}",
+      "time_ms": 0.00051422,
+      "percent": 1,
+      "device": "CPU"
+    },
+    {
+      "variable": "@27",
+      "operation": "get_tuple_elem",
+      "full_operation": "get_tuple_elem[index=1](@24) -> half_type, {1, 1, 128}, {128, 128, 1}",
+      "time_ms": 0.00047898,
+      "percent": 1,
+      "device": "CPU"
+    },
+    {
+      "variable": "@28",
+      "operation": "gpu::code_object",
+      "full_operation": "gpu::code_object[code_object=4992,symbol_name=concat_kernel,global=128,local=1024,](@27,@26,@25) -> half_type, {1, 1, 256}, {256, 256, 1}",
+      "time_ms": 0.0106817,
+      "percent": 1,
+      "device": "GPU"
+    },
+    {
+      "variable": "@30",
+      "operation": "load",
+      "full_operation": "load[offset=0,end=2](@1) -> half_type, {1, 1}, {1, 1}",
+      "time_ms": 0.00029236,
+      "percent": 1,
+      "device": "CPU"
+    },
+    {
+      "variable": "@31",
+      "operation": "gpu::code_object",
+      "full_operation": "gpu::code_object[code_object=5000,symbol_name=convert_kernel,global=1,local=1024,](point_labels,@30) -> half_type, {1, 1}, {1, 1}",
+      "time_ms": 0.0108474,
+      "percent": 1,
+      "device": "GPU"
+    },
+    {
+      "variable": "@32",
+      "operation": "hip::hip_copy_literal",
+      "full_operation": "hip::hip_copy_literal[id=main:@literal:9] -> half_type, {1, 1, 256}, {0, 256, 1}",
+      "time_ms": 0.00026702,
+      "percent": 1,
+      "device": "GPU"
+    },
+    {
+      "variable": "@33",
+      "operation": "hip::hip_copy_literal",
+      "full_operation": "hip::hip_copy_literal[id=main:@literal:10] -> half_type, {1, 1, 256}, {0, 256, 1}",
+      "time_ms": 0.000272,
+      "percent": 1,
+      "device": "GPU"
+    },
+    {
+      "variable": "@34",
+      "operation": "broadcast",
+      "full_operation": "broadcast[axis=0,out_lens={1, 1, 256}](@31) -> half_type, {1, 1, 256}, {1, 1, 0}",
+      "time_ms": 0.0003029,
+      "percent": 1,
+      "device": "CPU"
+    },
+    {
+      "variable": "@35",
+      "operation": "load",
+      "full_operation": "load[offset=262656,end=263168](@1) -> half_type, {1, 1, 256}, {256, 256, 1}",
+      "time_ms": 0.00028348,
+      "percent": 1,
+      "device": "CPU"
+    },
+    {
+      "variable": "@36",
+      "operation": "gpu::code_object",
+      "full_operation": "gpu::code_object[code_object=6752,symbol_name=equal_mul_equal_mul_equal_mul_equal_mul_equal_mul_convert_not_convert_mul_add_add_add_add_add_kernel,global=128,local=1024,](@34,@33,@32,@18,@17,@15,@28,@35) -> half_type, {1, 1, 256}, {256, 256, 1}",
+      "time_ms": 0.0113059,
+      "percent": 1,
+      "device": "GPU"
+    },
+    {
+      "variable": "@37",
+      "operation": "hip::hip_copy_literal",
+      "full_operation": "hip::hip_copy_literal[id=main:@literal:24] -> half_type, {16}, {1}",
+      "time_ms": 0.00026378,
+      "percent": 1,
+      "device": "GPU"
+    },
+    {
+      "variable": "@38",
+      "operation": "hip::hip_copy_literal",
+      "full_operation": "hip::hip_copy_literal[id=main:@literal:28] -> half_type, {1, 256, 1, 1}, {256, 1, 1, 1}",
+      "time_ms": 0.00027172,
+      "percent": 1,
+      "device": "GPU"
+    },
+    {
+      "variable": "@39",
+      "operation": "hip::hip_copy_literal",
+      "full_operation": "hip::hip_copy_literal[id=main:@literal:18] -> half_type, {16, 1, 1}, {1, 1, 1}",
+      "time_ms": 0.0002704,
+      "percent": 1,
+      "device": "GPU"
+    },
+    {
+      "variable": "@40",
+      "operation": "hip::hip_copy_literal",
+      "full_operation": "hip::hip_copy_literal[id=main:@literal:27] -> half_type, {256}, {1}",
+      "time_ms": 0.00027064,
+      "percent": 1,
+      "device": "GPU"
+    },
+    {
+      "variable": "@41",
+      "operation": "hip::hip_copy_literal",
+      "full_operation": "hip::hip_copy_literal[id=main:@literal:25] -> half_type, {16, 1, 1}, {1, 1, 1}",
+      "time_ms": 0.00030648,
+      "percent": 1,
+      "device": "GPU"
+    },
+    {
+      "variable": "@42",
+      "operation": "hip::hip_copy_literal",
+      "full_operation": "hip::hip_copy_literal[id=main:@literal:23] -> half_type, {16, 4, 2, 2}, {16, 4, 2, 1}",
+      "time_ms": 0.00026732,
+      "percent": 1,
+      "device": "GPU"
+    },
+    {
+      "variable": "@43",
+      "operation": "load",
+      "full_operation": "load[offset=394240,end=525312](@1) -> half_type, {1, 16, 64, 64}, {65536, 4096, 64, 1}",
+      "time_ms": 0.00028058,
+      "percent": 1,
+      "device": "CPU"
+    },
+    {
+      "variable": "@44",
+      "operation": "gpu::code_object",
+      "full_operation": "gpu::code_object[code_object=5520,symbol_name=mlir_convolution,global=8192,local=128,output_arg=2,](@13,@42,@43) -> half_type, {1, 16, 64, 64}, {65536, 4096, 64, 1}",
+      "time_ms": 0.0115844,
+      "percent": 1,
+      "device": "GPU"
+    },
+    {
+      "variable": "@45",
+      "operation": "multibroadcast",
+      "full_operation": "multibroadcast[out_lens={1, 16, 64, 64},out_dyn_dims={}](@41) -> half_type, {1, 16, 64, 64}, {0, 1, 0, 0}",
+      "time_ms": 0.00035082,
+      "percent": 1,
+      "device": "CPU"
+    },
+    {
+      "variable": "@46",
+      "operation": "multibroadcast",
+      "full_operation": "multibroadcast[out_lens={1, 16, 64, 64},out_dyn_dims={}](@39) -> half_type, {1, 16, 64, 64}, {0, 1, 0, 0}",
+      "time_ms": 0.00033224,
+      "percent": 1,
+      "device": "CPU"
+    },
+    {
+      "variable": "@47",
+      "operation": "broadcast",
+      "full_operation": "broadcast[axis=1,out_lens={1, 16, 64, 64}](@37) -> half_type, {1, 16, 64, 64}, {0, 1, 0, 0}",
+      "time_ms": 0.00035418,
+      "percent": 1,
+      "device": "CPU"
+    },
+    {
+      "variable": "@48",
+      "operation": "load",
+      "full_operation": "load[offset=131072,end=262144](@1) -> half_type, {1, 16, 64, 64}, {65536, 4096, 64, 1}",
+      "time_ms": 0.00028048,
+      "percent": 1,
+      "device": "CPU"
+    },
+    {
+      "variable": "@49",
+      "operation": "gpu::code_object",
+      "full_operation": "gpu::code_object[code_object=6760,symbol_name=add_mul_reduce_sum_mul_reduce_sum_mul_sub_add_sqrt_sub_div_mul_add_mul_mul_add_mul_exp_add_div_kernel,global=131072,local=32,](@44,@47,@46,@45,@48) -> half_type, {1, 16, 64, 64}, {65536, 4096, 64, 1}",
+      "time_ms": 0.0182193,
+      "percent": 1,
+      "device": "GPU"
+    },
+    {
+      "variable": "@50",
+      "operation": "hip::hip_copy_literal",
+      "full_operation": "hip::hip_copy_literal[id=main:@literal:3] -> half_type, {1, 5, 256}, {1280, 256, 1}",
+      "time_ms": 0.0002647,
+      "percent": 1,
+      "device": "GPU"
+    },
+    {
+      "variable": "@51",
+      "operation": "load",
+      "full_operation": "load[offset=7347712,end=7350784](@1) -> half_type, {1, 6, 256}, {1536, 256, 1}",
+      "time_ms": 0.0002812,
+      "percent": 1,
+      "device": "CPU"
+    },
+    {
+      "variable": "@52",
+      "operation": "gpu::code_object",
+      "full_operation": "gpu::code_object[code_object=5248,symbol_name=concat_kernel,global=384,local=1024,](@50,@36,@51) -> half_type, {1, 6, 256}, {1536, 256, 1}",
+      "time_ms": 0.0118602,
+      "percent": 1,
+      "device": "GPU"
+    },
+    {
+      "variable": "@53",
+      "operation": "load",
+      "full_operation": "load[offset=0,end=512](@1) -> half_type, {1, 256, 1, 1}, {256, 1, 1, 1}",
+      "time_ms": 0.00029994,
+      "percent": 1,
+      "device": "CPU"
+    },
+    {
+      "variable": "@55",
+      "operation": "multibroadcast",
+      "full_operation": "multibroadcast[out_lens={1, 256, 1, 1},out_dyn_dims={}](has_mask_input) -> float_type, {1, 256, 1, 1}, {0, 0, 0, 1}",
+      "time_ms": 0.00033034,
+      "percent": 1,
+      "device": "CPU"
+    },
+    {
+      "variable": "@56",
+      "operation": "gpu::code_object",
+      "full_operation": "gpu::code_object[code_object=5056,symbol_name=sub_convert_mul_kernel,global=128,local=1024,](@55,@38,@53) -> half_type, {1, 256, 1, 1}, {256, 1, 1, 1}",
+      "time_ms": 0.0108464,
+      "percent": 1,
+      "device": "GPU"
+    },
+    {
+      "variable": "@58",
+      "operation": "load",
+      "full_operation": "load[offset=11284480,end=13381632](@1) -> half_type, {1, 64, 64, 256}, {1048576, 64, 1, 4096}",
+      "time_ms": 0.00028408,
+      "percent": 1,
+      "device": "CPU"
+    },
+    {
+      "variable": "@59",
+      "operation": "gpu::code_object",
+      "full_operation": "gpu::code_object[code_object=8560,symbol_name=mlir_convolution_transpose_broadcast_transpose_transpose_add_convert_mul_add_convert_add,global=65536,local=32,output_arg=6,](@49,@14,@40,has_mask_input,@56,image_embeddings,@58) -> half_type, {1, 64, 64, 256}, {1048576, 64, 1, 4096}",
+      "time_ms": 0.0632278,
+      "percent": 3,
+      "device": "GPU"
+    },
+    {
+      "variable": "@60",
+      "operation": "hip::hip_copy_literal",
+      "full_operation": "hip::hip_copy_literal[id=main:@literal:2] -> half_type, {768}, {1}",
+      "time_ms": 0.0002654,
+      "percent": 1,
+      "device": "GPU"
+    },
+    {
+      "variable": "@61",
+      "operation": "hip::hip_copy_literal",
+      "full_operation": "hip::hip_copy_literal[id=main:@literal:11] -> half_type, {1, 256, 768}, {0, 768, 1}",
+      "time_ms": 0.00027088,
+      "percent": 1,
+      "device": "GPU"
+    },
+    {
+      "variable": "@62",
+      "operation": "load",
+      "full_operation": "load[offset=3145728,end=3154944](@1) -> half_type, {1, 6, 768}, {4608, 768, 1}",
+      "time_ms": 0.00028066,
+      "percent": 1,
+      "device": "CPU"
+    },
+    {
+      "variable": "@63",
+      "operation": "gpu::code_object",
+      "full_operation": "gpu::code_object[code_object=7776,symbol_name=mlir_dot_add,global=1536,local=32,output_arg=3,](@52,@61,@60,@62) -> half_type, {1, 6, 768}, {4608, 768, 1}",
+      "time_ms": 0.0142375,
+      "percent": 1,
+      "device": "GPU"
+    },
+    {
+      "variable": "@64",
+      "operation": "hip::hip_copy_literal",
+      "full_operation": "hip::hip_copy_literal[id=main:@literal:29] -> half_type, {256, 384}, {384, 1}",
+      "time_ms": 0.00028656,
+      "percent": 1,
+      "device": "GPU"
+    },
+    {
+      "variable": "@65",
+      "operation": "load",
+      "full_operation": "load[offset=0,end=3145728](@1) -> half_type, {1, 64, 64, 384}, {1572864, 24576, 384, 1}",
+      "time_ms": 0.00028076,
+      "percent": 1,
+      "device": "CPU"
+    },
+    {
+      "variable": "@66",
+      "operation": "gpu::code_object",
+      "full_operation": "gpu::code_object[code_object=10672,symbol_name=mlir_dot,global=12288,local=128,output_arg=2,](@59,@64,@65) -> half_type, {1, 64, 64, 384}, {1572864, 24576, 384, 1}",
+      "time_ms": 0.0408407,
+      "percent": 2,
+      "device": "GPU"
+    },
+    {
+      "variable": "@67",
+      "operation": "hip::hip_copy_literal",
+      "full_operation": "hip::hip_copy_literal[id=main:@literal:1] -> half_type, {256}, {1}",
+      "time_ms": 0.00026348,
+      "percent": 1,
+      "device": "GPU"
+    },
+    {
+      "variable": "@68",
+      "operation": "hip::hip_copy_literal",
+      "full_operation": "hip::hip_copy_literal[id=main:@literal:30] -> half_type, {1, 64, 64, 256}, {1048576, 16384, 256, 1}",
+      "time_ms": 0.0002644,
+      "percent": 1,
+      "device": "GPU"
+    },
+    {
+      "variable": "@69",
+      "operation": "slice",
+      "full_operation": "slice[axes={3},starts={128},ends={384}](@66) -> half_type, {1, 64, 64, 256}, {1572864, 24576, 384, 1}",
+      "time_ms": 0.00044398,
+      "percent": 1,
+      "device": "CPU"
+    },
+    {
+      "variable": "@70",
+      "operation": "load",
+      "full_operation": "load[offset=9182720,end=11279872](@1) -> half_type, {1, 64, 64, 256}, {1048576, 16384, 256, 1}",
+      "time_ms": 0.0002906,
+      "percent": 1,
+      "device": "CPU"
+    },
+    {
+      "variable": "@71",
+      "operation": "gpu::code_object",
+      "full_operation": "gpu::code_object[code_object=4968,symbol_name=add_kernel,global=262144,local=1024,](@69,@68,@70) -> half_type, {1, 64, 64, 256}, {1048576, 16384, 256, 1}",
+      "time_ms": 0.0308707,
+      "percent": 2,
+      "device": "GPU"
+    },
+    {
+      "variable": "@72",
+      "operation": "hip::hip_copy_literal",
+      "full_operation": "hip::hip_copy_literal[id=main:@literal:13] -> half_type, {256}, {1}",
+      "time_ms": 0.00027642,
+      "percent": 1,
+      "device": "GPU"
+    },
+    {
+      "variable": "@73",
+      "operation": "hip::hip_copy_literal",
+      "full_operation": "hip::hip_copy_literal[id=main:@literal:12] -> half_type, {1, 256, 256}, {0, 256, 1}",
+      "time_ms": 0.00025042,
+      "percent": 1,
+      "device": "GPU"
+    },
+    {
+      "variable": "@74",
+      "operation": "load",
+      "full_operation": "load[offset=3154944,end=3155520](@1) -> half_type, {1, 8, 6, 6}, {288, 36, 6, 1}",
+      "time_ms": 0.00028538,
+      "percent": 1,
+      "device": "CPU"
+    },
+    {
+      "variable": "@75",
+      "operation": "gpu::code_object",
+      "full_operation": "gpu::code_object[code_object=5616,symbol_name=mlir_slice_reshape_transpose_slice_reshape_transpose_dot,global=1024,local=128,output_arg=2,](@63,@63,@74) -> half_type, {1, 8, 6, 6}, {288, 36, 6, 1}",
+      "time_ms": 0.0106387,
+      "percent": 1,
+      "device": "GPU"
+    },
+    {
+      "variable": "@76",
+      "operation": "load",
+      "full_operation": "load[offset=3158016,end=3158592](@1) -> half_type, {1, 8, 6, 6}, {288, 36, 6, 1}",
+      "time_ms": 0.00029066,
+      "percent": 1,
+      "device": "CPU"
+    },
+    {
+      "variable": "@77",
+      "operation": "gpu::code_object",
+      "full_operation": "gpu::code_object[code_object=6216,symbol_name=convert_mul_reduce_max_sub_exp_reduce_sum_div_convert_kernel,global=192,local=32,](@75,@76) -> half_type, {1, 8, 6, 6}, {288, 36, 6, 1}",
+      "time_ms": 0.0101269,
+      "percent": 1,
+      "device": "GPU"
+    },
+    {
+      "variable": "@78",
+      "operation": "load",
+      "full_operation": "load[offset=3154944,end=3158016](@1) -> half_type, {1, 8, 6, 32}, {1536, 192, 32, 1}",
+      "time_ms": 0.00029502,
+      "percent": 1,
+      "device": "CPU"
+    },
+    {
+      "variable": "@79",
+      "operation": "gpu::code_object",
+      "full_operation": "gpu::code_object[code_object=5456,symbol_name=mlir_slice_reshape_transpose_dot,global=1024,local=128,output_arg=2,](@77,@63,@78) -> half_type, {1, 8, 6, 32}, {1536, 192, 32, 1}",
+      "time_ms": 0.0102437,
+      "percent": 1,
+      "device": "GPU"
+    },
+    {
+      "variable": "@80",
+      "operation": "load",
+      "full_operation": "load[offset=3145728,end=3148800](@1) -> half_type, {1, 6, 256}, {1536, 256, 1}",
+      "time_ms": 0.0002972,
+      "percent": 1,
+      "device": "CPU"
+    },
+    {
+      "variable": "@81",
+      "operation": "gpu::code_object",
+      "full_operation": "gpu::code_object[code_object=7176,symbol_name=mlir_transpose_reshape_dot,global=1024,local=64,output_arg=2,](@79,@73,@80) -> half_type, {1, 6, 256}, {1536, 256, 1}",
+      "time_ms": 0.0119035,
+      "percent": 1,
+      "device": "GPU"
+    },
+    {
+      "variable": "@82",
+      "operation": "load",
+      "full_operation": "load[offset=6686208,end=6689280](@1) -> half_type, {1, 6, 256}, {1536, 256, 1}",
+      "time_ms": 0.00030052,
+      "percent": 1,
+      "device": "CPU"
+    },
+    {
+      "variable": "@83",
+      "operation": "broadcast",
+      "full_operation": "broadcast[axis=2,out_lens={1, 6, 256}](@72) -> half_type, {1, 6, 256}, {0, 0, 1}",
+      "time_ms": 0.000381,
+      "percent": 1,
+      "device": "CPU"
+    },
+    {
+      "variable": "@84",
+      "operation": "multibroadcast",
+      "full_operation": "multibroadcast[out_lens={1, 6, 256},out_dyn_dims={}](@67) -> half_type, {1, 6, 256}, {0, 0, 1}",
+      "time_ms": 0.00034394,
+      "percent": 1,
+      "device": "CPU"
+    },
+    {
+      "variable": "@85",
+      "operation": "gpu::code_object",
+      "full_operation": "gpu::code_object[code_object=6024,symbol_name=add_mul_reduce_sum_mul_reduce_sum_mul_sub_add_rsqrt_sub_mul_mul_kernel,global=768,local=128,](@84,@81,@83,@82) -> half_type, {1, 6, 256}, {1536, 256, 1}",
+      "time_ms": 0.0121467,
+      "percent": 1,
+      "device": "GPU"
+    },
+    {
+      "variable": "@86",
+      "operation": "hip::hip_copy_literal",
+      "full_operation": "hip::hip_copy_literal[id=main:@literal:17] -> half_type, {128}, {1}",
+      "time_ms": 0.00027072,
+      "percent": 1,
+      "device": "GPU"
+    },
+    {
+      "variable": "@87",
+      "operation": "hip::hip_copy_literal",
+      "full_operation": "hip::hip_copy_literal[id=main:@literal:14] -> half_type, {128}, {1}",
+      "time_ms": 0.00027938,
+      "percent": 1,
+      "device": "GPU"
+    },
+    {
+      "variable": "@88",
+      "operation": "hip::hip_copy_literal",
+      "full_operation": "hip::hip_copy_literal[id=main:@literal:15] -> half_type, {256}, {1}",
+      "time_ms": 0.00027432,
+      "percent": 1,
+      "device": "GPU"
+    },
+    {
+      "variable": "@89",
+      "operation": "hip::hip_copy_literal",
+      "full_operation": "hip::hip_copy_literal[id=main:@literal:16] -> half_type, {1, 256, 128}, {0, 128, 1}",
+      "time_ms": 0.00025742,
+      "percent": 1,
+      "device": "GPU"
+    },
+    {
+      "variable": "@90",
+      "operation": "broadcast",
+      "full_operation": "broadcast[axis=2,out_lens={1, 6, 256}](@88) -> half_type, {1, 6, 256}, {0, 0, 1}",
+      "time_ms": 0.00036974,
+      "percent": 1,
+      "device": "CPU"
+    },
+    {
+      "variable": "@91",
+      "operation": "load",
+      "full_operation": "load[offset=3145728,end=3148800](@1) -> half_type, {1, 6, 256}, {1536, 256, 1}",
+      "time_ms": 0.00028064,
+      "percent": 1,
+      "device": "CPU"
+    },
+    {
+      "variable": "@92",
+      "operation": "gpu::code_object",
+      "full_operation": "gpu::code_object[code_object=5000,symbol_name=add_add_kernel,global=768,local=1024,](@85,@90,@52,@91) -> half_type, {1, 6, 256}, {1536, 256, 1}",
+      "time_ms": 0.0109721,
+      "percent": 1,
+      "device": "GPU"
+    },
+    {
+      "variable": "@93",
+      "operation": "load",
+      "full_operation": "load[offset=3538944,end=3540480](@1) -> half_type, {1, 6, 128}, {768, 128, 1}",
+      "time_ms": 0.00029552,
+      "percent": 1,
+      "device": "CPU"
+    },
+    {
+      "variable": "@94",
+      "operation": "gpu::code_object",
+      "full_operation": "gpu::code_object[code_object=7264,symbol_name=mlir_dot_add,global=512,local=64,output_arg=3,](@92,@89,@87,@93) -> half_type, {1, 6, 128}, {768, 128, 1}",
+      "time_ms": 0.0124399,
+      "percent": 1,
+      "device": "GPU"
+    },
+    {
+      "variable": "@95",
+      "operation": "slice",
+      "full_operation": "slice[axes={3},starts={0},ends={128}](@71) -> half_type, {1, 64, 64, 128}, {1048576, 16384, 256, 1}",
+      "time_ms": 0.00038172,
+      "percent": 1,
+      "device": "CPU"
+    },
+    {
+      "variable": "@96",
+      "operation": "reshape_lazy",
+      "full_operation": "reshape_lazy[dims={1, 4096, 128}](@95) -> half_type, {1, 4096, 128}, {1048576, 256, 1}",
+      "time_ms": 0.00039048,
+      "percent": 1,
+      "device": "CPU"
+    },
+    {
+      "variable": "@97",
+      "operation": "load",
+      "full_operation": "load[offset=3540480,end=4589056](@1) -> half_type, {1, 4096, 128}, {524288, 128, 1}",
+      "time_ms": 0.00028632,
+      "percent": 1,
+      "device": "CPU"
+    },
+    {
+      "variable": "@98",
+      "operation": "multibroadcast",
+      "full_operation": "multibroadcast[out_lens={1, 4096, 128},out_dyn_dims={}](@86) -> half_type, {1, 4096, 128}, {0, 0, 1}",
+      "time_ms": 0.00037096,
+      "percent": 1,
+      "device": "CPU"
+    },
+    {
+      "variable": "@99",
+      "operation": "gpu::code_object",
+      "full_operation": "gpu::code_object[code_object=4968,symbol_name=add_kernel,global=65536,local=1024,](@98,@96,@97) -> half_type, {1, 4096, 128}, {524288, 128, 1}",
+      "time_ms": 0.0165115,
+      "percent": 1,
+      "device": "GPU"
+    },
+    {
+      "variable": "@100",
+      "operation": "load",
+      "full_operation": "load[offset=3145728,end=3538944](@1) -> half_type, {1, 8, 6, 4096}, {196608, 24576, 4096, 1}",
+      "time_ms": 0.00029084,
+      "percent": 1,
+      "device": "CPU"
+    },
+    {
+      "variable": "@101",
+      "operation": "gpu::code_object",
+      "full_operation": "gpu::code_object[code_object=5216,symbol_name=mlir_reshape_transpose_reshape_transpose_dot,global=32768,local=128,output_arg=2,](@94,@99,@100) -> half_type, {1, 8, 6, 4096}, {196608, 24576, 4096, 1}",
+      "time_ms": 0.0130175,
+      "percent": 1,
+      "device": "GPU"
+    },
+    {
+      "variable": "@102",
+      "operation": "hip::hip_copy_literal",
+      "full_operation": "hip::hip_copy_literal[id=main:@literal:32] -> half_type, {1, 128, 256}, {0, 256, 1}",
+      "time_ms": 0.00026188,
+      "percent": 1,
+      "device": "GPU"
+    },
+    {
+      "variable": "@103",
+      "operation": "hip::hip_copy_literal",
+      "full_operation": "hip::hip_copy_literal[id=main:@literal:31] -> half_type, {128}, {1}",
+      "time_ms": 0.00027368,
+      "percent": 1,
+      "device": "GPU"
+    },
+    {
+      "variable": "@104",
+      "operation": "hip::hip_copy_literal",
+      "full_operation": "hip::hip_copy_literal[id=main:@literal:34] -> half_type, {256}, {1}",
+      "time_ms": 0.00026674,
+      "percent": 1,
+      "device": "GPU"
+    },
+    {
+      "variable": "@105",
+      "operation": "hip::hip_copy_literal",
+      "full_operation": "hip::hip_copy_literal[id=main:@literal:33] -> half_type, {256}, {1}",
+      "time_ms": 0.00028954,
+      "percent": 1,
+      "device": "GPU"
+    },
+    {
+      "variable": "@106",
+      "operation": "load",
+      "full_operation": "load[offset=5636096,end=6029312](@1) -> half_type, {1, 8, 6, 4096}, {196608, 24576, 4096, 1}",
+      "time_ms": 0.00028068,
+      "percent": 1,
+      "device": "CPU"
+    },
+    {
+      "variable": "@107",
+      "operation": "gpu::code_object",
+      "full_operation": "gpu::code_object[code_object=10312,symbol_name=convert_mul_reduce_max_sub_exp_reduce_sum_div_convert_kernel,global=12288,local=256,](@101,@106) -> half_type, {1, 8, 6, 4096}, {196608, 24576, 4096, 1}",
+      "time_ms": 0.0135475,
+      "percent": 1,
+      "device": "GPU"
+    },
+    {
+      "variable": "@108",
+      "operation": "slice",
+      "full_operation": "slice[axes={3},starts={0},ends={128}](@66) -> half_type, {1, 64, 64, 128}, {1572864, 24576, 384, 1}",
+      "time_ms": 0.00045854,
+      "percent": 1,
+      "device": "CPU"
+    },
+    {
+      "variable": "@109",
+      "operation": "reshape_lazy",
+      "full_operation": "reshape_lazy[dims={1, 4096, 128}](@108) -> half_type, {1, 4096, 128}, {1572864, 384, 1}",
+      "time_ms": 0.00039018,
+      "percent": 1,
+      "device": "CPU"
+    },
+    {
+      "variable": "@110",
+      "operation": "multibroadcast",
+      "full_operation": "multibroadcast[out_lens={1, 4096, 128},out_dyn_dims={}](@103) -> half_type, {1, 4096, 128}, {0, 0, 1}",
+      "time_ms": 0.0003846,
+      "percent": 1,
+      "device": "CPU"
+    },
+    {
+      "variable": "@111",
+      "operation": "load",
+      "full_operation": "load[offset=7350784,end=8399360](@1) -> half_type, {1, 4096, 128}, {524288, 128, 1}",
+      "time_ms": 0.00028086,
+      "percent": 1,
+      "device": "CPU"
+    },
+    {
+      "variable": "@112",
+      "operation": "gpu::code_object",
+      "full_operation": "gpu::code_object[code_object=4968,symbol_name=add_kernel,global=65536,local=1024,](@110,@109,@111) -> half_type, {1, 4096, 128}, {524288, 128, 1}",
+      "time_ms": 0.0153013,
+      "percent": 1,
+      "device": "GPU"
+    },
+    {
+      "variable": "@113",
+      "operation": "load",
+      "full_operation": "load[offset=0,end=1536](@1) -> half_type, {1, 8, 6, 16}, {768, 96, 16, 1}",
+      "time_ms": 0.0002907,
+      "percent": 1,
+      "device": "CPU"
+    },
+    {
+      "variable": "@114",
+      "operation": "gpu::code_object",
+      "full_operation": "gpu::code_object[code_object=7176,symbol_name=mlir_reshape_transpose_dot,global=512,local=64,output_arg=2,](@107,@112,@113) -> half_type, {1, 8, 6, 16}, {768, 96, 16, 1}",
+      "time_ms": 0.0226664,
+      "percent": 1,
+      "device": "GPU"
+    },
+    {
+      "variable": "@115",
+      "operation": "load",
+      "full_operation": "load[offset=3072,end=6144](@1) -> half_type, {1, 6, 256}, {1536, 256, 1}",
+      "time_ms": 0.0002989,
+      "percent": 1,
+      "device": "CPU"
+    },
+    {
+      "variable": "@116",
+      "operation": "gpu::code_object",
+      "full_operation": "gpu::code_object[code_object=6280,symbol_name=mlir_transpose_reshape_dot,global=512,local=32,output_arg=2,](@114,@102,@115) -> half_type, {1, 6, 256}, {1536, 256, 1}",
+      "time_ms": 0.0117486,
+      "percent": 1,
+      "device": "GPU"
+    },
+    {
+      "variable": "@117",
+      "operation": "broadcast",
+      "full_operation": "broadcast[axis=2,out_lens={1, 6, 256}](@105) -> half_type, {1, 6, 256}, {0, 0, 1}",
+      "time_ms": 0.00040118,
+      "percent": 1,
+      "device": "CPU"
+    },
+    {
+      "variable": "@118",
+      "operation": "broadcast",
+      "full_operation": "broadcast[axis=2,out_lens={1, 6, 256}](@104) -> half_type, {1, 6, 256}, {0, 0, 1}",
+      "time_ms": 0.0003327,
+      "percent": 1,
+      "device": "CPU"
+    },
+    {
+      "variable": "@119",
+      "operation": "load",
+      "full_operation": "load[offset=0,end=3072](@1) -> half_type, {1, 6, 256}, {1536, 256, 1}",
+      "time_ms": 0.00028074,
+      "percent": 1,
+      "device": "CPU"
+    },
+    {
+      "variable": "@120",
+      "operation": "gpu::code_object",
+      "full_operation": "gpu::code_object[code_object=6312,symbol_name=add_add_mul_reduce_sum_mul_reduce_sum_mul_sub_add_rsqrt_sub_mul_mul_kernel,global=768,local=128,](@85,@116,@117,@118,@119) -> half_type, {1, 6, 256}, {1536, 256, 1}",
+      "time_ms": 0.0118388,
+      "percent": 1,
+      "device": "GPU"
+    },
+    {
+      "variable": "@121",
+      "operation": "hip::hip_copy_literal",
+      "full_operation": "hip::hip_copy_literal[id=main:@literal:37] -> half_type, {1, 2048, 256}, {0, 256, 1}",
+      "time_ms": 0.00028468,
+      "percent": 1,
+      "device": "GPU"
+    },
+    {
+      "variable": "@122",
+      "operation": "hip::hip_copy_literal",
+      "full_operation": "hip::hip_copy_literal[id=main:@literal:35] -> half_type, {1, 256, 2048}, {0, 2048, 1}",
+      "time_ms": 0.00027034,
+      "percent": 1,
+      "device": "GPU"
+    },
+    {
+      "variable": "@123",
+      "operation": "hip::hip_copy_literal",
+      "full_operation": "hip::hip_copy_literal[id=main:@literal:36] -> half_type, {1, 6, 2048}, {0, 2048, 1}",
+      "time_ms": 0.00026036,
+      "percent": 1,
+      "device": "GPU"
+    },
+    {
+      "variable": "@124",
+      "operation": "load",
+      "full_operation": "load[offset=6144,end=30720](@1) -> half_type, {1, 6, 2048}, {12288, 2048, 1}",
+      "time_ms": 0.00028056,
+      "percent": 1,
+      "device": "CPU"
+    },
+    {
+      "variable": "@125",
+      "operation": "gpu::code_object",
+      "full_operation": "gpu::code_object[code_object=5912,symbol_name=mlir_dot_add_relu,global=4096,local=128,output_arg=3,](@120,@122,@123,@124) -> half_type, {1, 6, 2048}, {12288, 2048, 1}",
+      "time_ms": 0.0200346,
+      "percent": 1,
+      "device": "GPU"
+    },
+    {
+      "variable": "@126",
+      "operation": "load",
+      "full_operation": "load[offset=3072,end=6144](@1) -> half_type, {1, 6, 256}, {1536, 256, 1}",
+      "time_ms": 0.00029056,
+      "percent": 1,
+      "device": "CPU"
+    },
+    {
+      "variable": "@127",
+      "operation": "gpu::code_object",
+      "full_operation": "gpu::code_object[code_object=6704,symbol_name=mlir_dot,global=1024,local=64,output_arg=2,](@125,@121,@126) -> half_type, {1, 6, 256}, {1536, 256, 1}",
+      "time_ms": 0.0242731,
+      "percent": 1,
+      "device": "GPU"
+    },
+    {
+      "variable": "@128",
+      "operation": "hip::hip_copy_literal",
+      "full_operation": "hip::hip_copy_literal[id=main:@literal:39] -> half_type, {256}, {1}",
+      "time_ms": 0.00028332,
+      "percent": 1,
+      "device": "GPU"
+    },
+    {
+      "variable": "@129",
+      "operation": "hip::hip_copy_literal",
+      "full_operation": "hip::hip_copy_literal[id=main:@literal:38] -> half_type, {256}, {1}",
+      "time_ms": 0.00026044,
+      "percent": 1,
+      "device": "GPU"
+    },
+    {
+      "variable": "@130",
+      "operation": "load",
+      "full_operation": "load[offset=4205056,end=4208128](@1) -> half_type, {1, 6, 256}, {1536, 256, 1}",
+      "time_ms": 0.00028054,
+      "percent": 1,
+      "device": "CPU"
+    },
+    {
+      "variable": "@131",
+      "operation": "broadcast",
+      "full_operation": "broadcast[axis=2,out_lens={1, 6, 256}](@129) -> half_type, {1, 6, 256}, {0, 0, 1}",
+      "time_ms": 0.0003849,
+      "percent": 1,
+      "device": "CPU"
+    },
+    {
+      "variable": "@132",
+      "operation": "broadcast",
+      "full_operation": "broadcast[axis=2,out_lens={1, 6, 256}](@128) -> half_type, {1, 6, 256}, {0, 0, 1}",
+      "time_ms": 0.00032404,
+      "percent": 1,
+      "device": "CPU"
+    },
+    {
+      "variable": "@133",
+      "operation": "gpu::code_object",
+      "full_operation": "gpu::code_object[code_object=6312,symbol_name=add_add_mul_reduce_sum_mul_reduce_sum_mul_sub_add_rsqrt_sub_mul_mul_kernel,global=768,local=128,](@120,@127,@131,@132,@130) -> half_type, {1, 6, 256}, {1536, 256, 1}",
+      "time_ms": 0.0113736,
+      "percent": 1,
+      "device": "GPU"
+    },
+    {
+      "variable": "@134",
+      "operation": "hip::hip_copy_literal",
+      "full_operation": "hip::hip_copy_literal[id=main:@literal:41] -> half_type, {256}, {1}",
+      "time_ms": 0.00027188,
+      "percent": 1,
+      "device": "GPU"
+    },
+    {
+      "variable": "@135",
+      "operation": "load",
+      "full_operation": "load[offset=0,end=6144](@1) -> [half_type, {1, 6, 256}, {1536, 256, 1}, half_type, {1, 6, 256}, {1536, 256, 1}]",
+      "time_ms": 0.00060974,
+      "percent": 1,
+      "device": "CPU"
+    },
+    {
+      "variable": "@136",
+      "operation": "broadcast",
+      "full_operation": "broadcast[axis=2,out_lens={1, 6, 256}](@134) -> half_type, {1, 6, 256}, {0, 0, 1}",
+      "time_ms": 0.00038016,
+      "percent": 1,
+      "device": "CPU"
+    },
+    {
+      "variable": "@137",
+      "operation": "gpu::code_object",
+      "full_operation": "gpu::code_object[code_object=5000,symbol_name=add_add_kernel,global=768,local=1024,](@133,@136,@52,@135) -> [half_type, {1, 6, 256}, {1536, 256, 1}, half_type, {1, 6, 256}, {1536, 256, 1}]",
+      "time_ms": 0.0114763,
+      "percent": 1,
+      "device": "GPU"
+    },
+    {
+      "variable": "@138",
+      "operation": "hip::hip_copy_literal",
+      "full_operation": "hip::hip_copy_literal[id=main:@literal:44] -> half_type, {1, 256, 384}, {0, 384, 1}",
+      "time_ms": 0.00027132,
+      "percent": 1,
+      "device": "GPU"
+    },
+    {
+      "variable": "@139",
+      "operation": "hip::hip_copy_literal",
+      "full_operation": "hip::hip_copy_literal[id=main:@literal:43] -> half_type, {384}, {1}",
+      "time_ms": 0.0002518,
+      "percent": 1,
+      "device": "GPU"
+    },
+    {
+      "variable": "@140",
+      "operation": "load",
+      "full_operation": "load[offset=2103296,end=2107904](@1) -> half_type, {1, 6, 384}, {2304, 384, 1}",
+      "time_ms": 0.00028052,
+      "percent": 1,
+      "device": "CPU"
+    },
+    {
+      "variable": "@141",
+      "operation": "get_tuple_elem",
+      "full_operation": "get_tuple_elem[index=1](@137) -> half_type, {1, 6, 256}, {1536, 256, 1}",
+      "time_ms": 0.0005788,
+      "percent": 1,
+      "device": "CPU"
+    },
+    {
+      "variable": "@142",
+      "operation": "gpu::code_object",
+      "full_operation": "gpu::code_object[code_object=7008,symbol_name=mlir_dot_add,global=768,local=64,output_arg=3,](@141,@138,@139,@140) -> half_type, {1, 6, 384}, {2304, 384, 1}",
+      "time_ms": 0.0128522,
+      "percent": 1,
+      "device": "GPU"
+    },
+    {
+      "variable": "@143",
+      "operation": "hip::hip_copy_literal",
+      "full_operation": "hip::hip_copy_literal[id=main:@literal:40] -> half_type, {640}, {1}",
+      "time_ms": 0.00026968,
+      "percent": 1,
+      "device": "GPU"
+    },
+    {
+      "variable": "@144",
+      "operation": "hip::hip_copy_literal",
+      "full_operation": "hip::hip_copy_literal[id=main:@literal:42] -> half_type, {1, 256, 640}, {0, 640, 1}",
+      "time_ms": 0.0002605,
+      "percent": 1,
+      "device": "GPU"
+    },
+    {
+      "variable": "@145",
+      "operation": "get_tuple_elem",
+      "full_operation": "get_tuple_elem[index=0](@137) -> half_type, {1, 6, 256}, {1536, 256, 1}",
+      "time_ms": 0.00052362,
+      "percent": 1,
+      "device": "CPU"
+    },
+    {
+      "variable": "@146",
+      "operation": "load",
+      "full_operation": "load[offset=393216,end=400896](@1) -> half_type, {1, 6, 640}, {3840, 640, 1}",
+      "time_ms": 0.00029036,
+      "percent": 1,
+      "device": "CPU"
+    },
+    {
+      "variable": "@147",
+      "operation": "gpu::code_object",
+      "full_operation": "gpu::code_object[code_object=7392,symbol_name=mlir_dot_add,global=2560,local=64,output_arg=3,](@145,@144,@143,@146) -> half_type, {1, 6, 640}, {3840, 640, 1}",
+      "time_ms": 0.0145062,
+      "percent": 1,
+      "device": "GPU"
+    },
+    {
+      "variable": "@148",
+      "operation": "hip::hip_copy_literal",
+      "full_operation": "hip::hip_copy_literal[id=main:@literal:53] -> half_type, {128}, {1}",
+      "time_ms": 0.00027532,
+      "percent": 1,
+      "device": "GPU"
+    },
+    {
+      "variable": "@149",
+      "operation": "slice",
+      "full_operation": "slice[axes={3},starts={128},ends={256}](@71) -> half_type, {1, 64, 64, 128}, {1048576, 16384, 256, 1}",
+      "time_ms": 0.0003576,
+      "percent": 1,
+      "device": "CPU"
+    },
+    {
+      "variable": "@150",
+      "operation": "reshape_lazy",
+      "full_operation": "reshape_lazy[dims={1, 4096, 128}](@149) -> half_type, {1, 4096, 128}, {1048576, 256, 1}",
+      "time_ms": 0.00035056,
+      "percent": 1,
+      "device": "CPU"
+    },
+    {
+      "variable": "@151",
+      "operation": "load",
+      "full_operation": "load[offset=400896,end=1449472](@1) -> half_type, {1, 4096, 128}, {524288, 128, 1}",
+      "time_ms": 0.0002805,
+      "percent": 1,
+      "device": "CPU"
+    },
+    {
+      "variable": "@152",
+      "operation": "multibroadcast",
+      "full_operation": "multibroadcast[out_lens={1, 4096, 128},out_dyn_dims={}](@148) -> half_type, {1, 4096, 128}, {0, 0, 1}",
+      "time_ms": 0.0003708,
+      "percent": 1,
+      "device": "CPU"
+    },
+    {
+      "variable": "@153",
+      "operation": "gpu::code_object",
+      "full_operation": "gpu::code_object[code_object=4968,symbol_name=add_kernel,global=65536,local=1024,](@152,@150,@151) -> half_type, {1, 4096, 128}, {524288, 128, 1}",
+      "time_ms": 0.0140361,
+      "percent": 1,
+      "device": "GPU"
+    },
+    {
+      "variable": "@154",
+      "operation": "load",
+      "full_operation": "load[offset=1449472,end=1842688](@1) -> half_type, {1, 8, 4096, 6}, {196608, 24576, 6, 1}",
+      "time_ms": 0.0002912,
+      "percent": 1,
+      "device": "CPU"
+    },
+    {
+      "variable": "@155",
+      "operation": "gpu::code_object",
+      "full_operation": "gpu::code_object[code_object=5672,symbol_name=mlir_reshape_transpose_slice_reshape_transpose_dot,global=32768,local=128,output_arg=2,](@153,@147,@154) -> half_type, {1, 8, 4096, 6}, {196608, 24576, 6, 1}",
+      "time_ms": 0.0124672,
+      "percent": 1,
+      "device": "GPU"
+    },
+    {
+      "variable": "@156",
+      "operation": "load",
+      "full_operation": "load[offset=400896,end=794112](@1) -> half_type, {1, 8, 4096, 6}, {196608, 24576, 6, 1}",
+      "time_ms": 0.00030334,
+      "percent": 1,
+      "device": "CPU"
+    },
+    {
+      "variable": "@157",
+      "operation": "gpu::code_object",
+      "full_operation": "gpu::code_object[code_object=6216,symbol_name=convert_mul_reduce_max_sub_exp_reduce_sum_div_convert_kernel,global=131072,local=32,](@155,@156) -> half_type, {1, 8, 4096, 6}, {196608, 24576, 6, 1}",
+      "time_ms": 0.0150296,
+      "percent": 1,
+      "device": "GPU"
+    },
+    {
+      "variable": "@158",
+      "operation": "load",
+      "full_operation": "load[offset=4208128,end=5256704](@1) -> half_type, {1, 8, 4096, 16}, {524288, 65536, 16, 1}",
+      "time_ms": 0.00029552,
+      "percent": 1,
+      "device": "CPU"
+    },
+    {
+      "variable": "@159",
+      "operation": "gpu::code_object",
+      "full_operation": "gpu::code_object[code_object=5584,symbol_name=mlir_slice_reshape_transpose_dot,global=32768,local=128,output_arg=2,](@157,@142,@158) -> half_type, {1, 8, 4096, 16}, {524288, 65536, 16, 1}",
+      "time_ms": 0.0133531,
+      "percent": 1,
+      "device": "GPU"
+    },
+    {
+      "variable": "@160",
+      "operation": "hip::hip_copy_literal",
+      "full_operation": "hip::hip_copy_literal[id=main:@literal:54] -> half_type, {1, 128, 256}, {0, 256, 1}",
+      "time_ms": 0.00026104,
+      "percent": 1,
+      "device": "GPU"
+    },
+    {
+      "variable": "@161",
+      "operation": "hip::hip_copy_literal",
+      "full_operation": "hip::hip_copy_literal[id=main:@literal:47] -> half_type, {256}, {1}",
+      "time_ms": 0.0002705,
+      "percent": 1,
+      "device": "GPU"
+    },
+    {
+      "variable": "@162",
+      "operation": "hip::hip_copy_literal",
+      "full_operation": "hip::hip_copy_literal[id=main:@literal:45] -> half_type, {1, 256, 256}, {0, 256, 1}",
+      "time_ms": 0.00025266,
+      "percent": 1,
+      "device": "GPU"
+    },
+    {
+      "variable": "@163",
+      "operation": "hip::hip_copy_literal",
+      "full_operation": "hip::hip_copy_literal[id=main:@literal:52] -> half_type, {256}, {1}",
+      "time_ms": 0.0002986,
+      "percent": 1,
+      "device": "GPU"
+    },
+    {
+      "variable": "@164",
+      "operation": "hip::hip_copy_literal",
+      "full_operation": "hip::hip_copy_literal[id=main:@literal:46] -> half_type, {256}, {1}",
+      "time_ms": 0.00025858,
+      "percent": 1,
+      "device": "GPU"
+    },
+    {
+      "variable": "@165",
+      "operation": "hip::hip_copy_literal",
+      "full_operation": "hip::hip_copy_literal[id=main:@literal:55] -> half_type, {256}, {1}",
+      "time_ms": 0.0002504,
+      "percent": 1,
+      "device": "GPU"
+    },
+    {
+      "variable": "@166",
+      "operation": "load",
+      "full_operation": "load[offset=576,end=1152](@1) -> half_type, {1, 8, 6, 6}, {288, 36, 6, 1}",
+      "time_ms": 0.00028056,
+      "percent": 1,
+      "device": "CPU"
+    },
+    {
+      "variable": "@167",
+      "operation": "gpu::code_object",
+      "full_operation": "gpu::code_object[code_object=5616,symbol_name=mlir_slice_reshape_transpose_slice_reshape_transpose_dot,global=1024,local=128,output_arg=2,](@147,@147,@166) -> half_type, {1, 8, 6, 6}, {288, 36, 6, 1}",
+      "time_ms": 0.0106816,
+      "percent": 1,
+      "device": "GPU"
+    },
+    {
+      "variable": "@168",
+      "operation": "load",
+      "full_operation": "load[offset=0,end=576](@1) -> half_type, {1, 8, 6, 6}, {288, 36, 6, 1}",
+      "time_ms": 0.0002984,
+      "percent": 1,
+      "device": "CPU"
+    },
+    {
+      "variable": "@169",
+      "operation": "gpu::code_object",
+      "full_operation": "gpu::code_object[code_object=6216,symbol_name=convert_mul_reduce_max_sub_exp_reduce_sum_div_convert_kernel,global=192,local=32,](@167,@168) -> half_type, {1, 8, 6, 6}, {288, 36, 6, 1}",
+      "time_ms": 0.00997356,
+      "percent": 1,
+      "device": "GPU"
+    },
+    {
+      "variable": "@170",
+      "operation": "load",
+      "full_operation": "load[offset=3072,end=6144](@1) -> half_type, {1, 8, 6, 32}, {1536, 192, 32, 1}",
+      "time_ms": 0.00029062,
+      "percent": 1,
+      "device": "CPU"
+    },
+    {
+      "variable": "@171",
+      "operation": "gpu::code_object",
+      "full_operation": "gpu::code_object[code_object=5456,symbol_name=mlir_slice_reshape_transpose_dot,global=1024,local=128,output_arg=2,](@169,@142,@170) -> half_type, {1, 8, 6, 32}, {1536, 192, 32, 1}",
+      "time_ms": 0.0103322,
+      "percent": 1,
+      "device": "GPU"
+    },
+    {
+      "variable": "@172",
+      "operation": "load",
+      "full_operation": "load[offset=0,end=3072](@1) -> half_type, {1, 6, 256}, {1536, 256, 1}",
+      "time_ms": 0.00029436,
+      "percent": 1,
+      "device": "CPU"
+    },
+    {
+      "variable": "@173",
+      "operation": "gpu::code_object",
+      "full_operation": "gpu::code_object[code_object=7176,symbol_name=mlir_transpose_reshape_dot,global=1024,local=64,output_arg=2,](@171,@162,@172) -> half_type, {1, 6, 256}, {1536, 256, 1}",
+      "time_ms": 0.0119198,
+      "percent": 1,
+      "device": "GPU"
+    },
+    {
+      "variable": "@174",
+      "operation": "load",
+      "full_operation": "load[offset=3072,end=2100224](@1) -> half_type, {1, 64, 64, 256}, {1048576, 16384, 256, 1}",
+      "time_ms": 0.00029442,
+      "percent": 1,
+      "device": "CPU"
+    },
+    {
+      "variable": "@175",
+      "operation": "gpu::code_object",
+      "full_operation": "gpu::code_object[code_object=8168,symbol_name=mlir_transpose_reshape_dot_reshape,global=16384,local=128,output_arg=2,](@159,@160,@174) -> half_type, {1, 64, 64, 256}, {1048576, 16384, 256, 1}",
+      "time_ms": 0.0238735,
+      "percent": 1,
+      "device": "GPU"
+    },
+    {
+      "variable": "@176",
+      "operation": "load",
+      "full_operation": "load[offset=7350784,end=9447936](@1) -> half_type, {1, 64, 64, 256}, {1048576, 16384, 256, 1}",
+      "time_ms": 0.00029522,
+      "percent": 1,
+      "device": "CPU"
+    },
+    {
+      "variable": "@177",
+      "operation": "broadcast",
+      "full_operation": "broadcast[axis=3,out_lens={1, 64, 64, 256}](@165) -> half_type, {1, 64, 64, 256}, {0, 0, 0, 1}",
+      "time_ms": 0.00032692,
+      "percent": 1,
+      "device": "CPU"
+    },
+    {
+      "variable": "@178",
+      "operation": "broadcast",
+      "full_operation": "broadcast[axis=3,out_lens={1, 64, 64, 256}](@163) -> half_type, {1, 64, 64, 256}, {0, 0, 0, 1}",
+      "time_ms": 0.00033074,
+      "percent": 1,
+      "device": "CPU"
+    },
+    {
+      "variable": "@179",
+      "operation": "gpu::code_object",
+      "full_operation": "gpu::code_object[code_object=6312,symbol_name=add_add_mul_reduce_sum_mul_reduce_sum_mul_sub_add_rsqrt_sub_mul_mul_kernel,global=1048576,local=256,](@178,@175,@59,@177,@176) -> half_type, {1, 64, 64, 256}, {1048576, 16384, 256, 1}",
+      "time_ms": 0.057348,
+      "percent": 2,
+      "device": "GPU"
+    },
+    {
+      "variable": "@180",
+      "operation": "broadcast",
+      "full_operation": "broadcast[axis=2,out_lens={1, 6, 256}](@161) -> half_type, {1, 6, 256}, {0, 0, 1}",
+      "time_ms": 0.00034954,
+      "percent": 1,
+      "device": "CPU"
+    },
+    {
+      "variable": "@181",
+      "operation": "broadcast",
+      "full_operation": "broadcast[axis=2,out_lens={1, 6, 256}](@164) -> half_type, {1, 6, 256}, {0, 0, 1}",
+      "time_ms": 0.00036268,
+      "percent": 1,
+      "device": "CPU"
+    },
+    {
+      "variable": "@182",
+      "operation": "load",
+      "full_operation": "load[offset=3935232,end=3938304](@1) -> half_type, {1, 6, 256}, {1536, 256, 1}",
+      "time_ms": 0.00028078,
+      "percent": 1,
+      "device": "CPU"
+    },
+    {
+      "variable": "@183",
+      "operation": "gpu::code_object",
+      "full_operation": "gpu::code_object[code_object=6312,symbol_name=add_add_mul_reduce_sum_mul_reduce_sum_mul_sub_add_rsqrt_sub_mul_mul_kernel,global=768,local=128,](@133,@173,@181,@180,@182) -> half_type, {1, 6, 256}, {1536, 256, 1}",
+      "time_ms": 0.0119946,
+      "percent": 1,
+      "device": "GPU"
+    },
+    {
+      "variable": "@184",
+      "operation": "hip::hip_copy_literal",
+      "full_operation": "hip::hip_copy_literal[id=main:@literal:50] -> half_type, {1, 256, 128}, {0, 128, 1}",
+      "time_ms": 0.00025912,
+      "percent": 1,
+      "device": "GPU"
+    },
+    {
+      "variable": "@185",
+      "operation": "hip::hip_copy_literal",
+      "full_operation": "hip::hip_copy_literal[id=main:@literal:48] -> half_type, {128}, {1}",
+      "time_ms": 0.00026734,
+      "percent": 1,
+      "device": "GPU"
+    },
+    {
+      "variable": "@186",
+      "operation": "hip::hip_copy_literal",
+      "full_operation": "hip::hip_copy_literal[id=main:@literal:49] -> half_type, {256}, {1}",
+      "time_ms": 0.00024288,
+      "percent": 1,
+      "device": "GPU"
+    },
+    {
+      "variable": "@187",
+      "operation": "load",
+      "full_operation": "load[offset=0,end=3072](@1) -> half_type, {1, 6, 256}, {1536, 256, 1}",
+      "time_ms": 0.00028072,
+      "percent": 1,
+      "device": "CPU"
+    },
+    {
+      "variable": "@188",
+      "operation": "broadcast",
+      "full_operation": "broadcast[axis=2,out_lens={1, 6, 256}](@186) -> half_type, {1, 6, 256}, {0, 0, 1}",
+      "time_ms": 0.00035872,
+      "percent": 1,
+      "device": "CPU"
+    },
+    {
+      "variable": "@189",
+      "operation": "gpu::code_object",
+      "full_operation": "gpu::code_object[code_object=5000,symbol_name=add_add_kernel,global=768,local=1024,](@183,@188,@52,@187) -> half_type, {1, 6, 256}, {1536, 256, 1}",
+      "time_ms": 0.0109995,
+      "percent": 1,
+      "device": "GPU"
+    },
+    {
+      "variable": "@190",
+      "operation": "load",
+      "full_operation": "load[offset=4608,end=6144](@1) -> half_type, {1, 6, 128}, {768, 128, 1}",
+      "time_ms": 0.00029076,
+      "percent": 1,
+      "device": "CPU"
+    },
+    {
+      "variable": "@191",
+      "operation": "gpu::code_object",
+      "full_operation": "gpu::code_object[code_object=7264,symbol_name=mlir_dot_add,global=512,local=64,output_arg=3,](@189,@184,@185,@190) -> half_type, {1, 6, 128}, {768, 128, 1}",
+      "time_ms": 0.0124543,
+      "percent": 1,
+      "device": "GPU"
+    },
+    {
+      "variable": "@192",
+      "operation": "hip::hip_copy_literal",
+      "full_operation": "hip::hip_copy_literal[id=main:@literal:57] -> half_type, {1, 4096, 384}, {1572864, 384, 1}",
+      "time_ms": 0.00028076,
+      "percent": 1,
+      "device": "GPU"
+    },
+    {
+      "variable": "@193",
+      "operation": "hip::hip_copy_literal",
+      "full_operation": "hip::hip_copy_literal[id=main:@literal:56] -> half_type, {1, 256, 384}, {0, 384, 1}",
+      "time_ms": 0.00024784,
+      "percent": 1,
+      "device": "GPU"
+    },
+    {
+      "variable": "@194",
+      "operation": "load",
+      "full_operation": "load[offset=393216,end=3538944](@1) -> half_type, {1, 4096, 384}, {1572864, 384, 1}",
+      "time_ms": 0.00028902,
+      "percent": 1,
+      "device": "CPU"
+    },
+    {
+      "variable": "@195",
+      "operation": "gpu::code_object",
+      "full_operation": "gpu::code_object[code_object=9664,symbol_name=mlir_reshape_dot_add,global=24576,local=128,output_arg=3,](@179,@193,@192,@194) -> half_type, {1, 4096, 384}, {1572864, 384, 1}",
+      "time_ms": 0.0648897,
+      "percent": 3,
+      "device": "GPU"
+    },
+    {
+      "variable": "@196",
+      "operation": "hip::hip_copy_literal",
+      "full_operation": "hip::hip_copy_literal[id=main:@literal:60] -> half_type, {256}, {1}",
+      "time_ms": 0.00026316,
+      "percent": 1,
+      "device": "GPU"
+    },
+    {
+      "variable": "@197",
+      "operation": "hip::hip_copy_literal",
+      "full_operation": "hip::hip_copy_literal[id=main:@literal:51] -> half_type, {256}, {1}",
+      "time_ms": 0.0002503,
+      "percent": 1,
+      "device": "GPU"
+    },
+    {
+      "variable": "@198",
+      "operation": "hip::hip_copy_literal",
+      "full_operation": "hip::hip_copy_literal[id=main:@literal:59] -> half_type, {256}, {1}",
+      "time_ms": 0.00026226,
+      "percent": 1,
+      "device": "GPU"
+    },
+    {
+      "variable": "@199",
+      "operation": "hip::hip_copy_literal",
+      "full_operation": "hip::hip_copy_literal[id=main:@literal:58] -> half_type, {1, 128, 256}, {0, 256, 1}",
+      "time_ms": 0.0002435,
+      "percent": 1,
+      "device": "GPU"
+    },
+    {
+      "variable": "@200",
+      "operation": "slice",
+      "full_operation": "slice[axes={2},starts={0},ends={256}](@195) -> half_type, {1, 4096, 256}, {1572864, 384, 1}",
+      "time_ms": 0.00038888,
+      "percent": 1,
+      "device": "CPU"
+    },
+    {
+      "variable": "@201",
+      "operation": "multibroadcast",
+      "full_operation": "multibroadcast[out_lens={1, 4096, 256},out_dyn_dims={}](@197) -> half_type, {1, 4096, 256}, {0, 0, 1}",
+      "time_ms": 0.00036092,
+      "percent": 1,
+      "device": "CPU"
+    },
+    {
+      "variable": "@202",
+      "operation": "load",
+      "full_operation": "load[offset=4201984,end=6299136](@1) -> half_type, {1, 4096, 256}, {1048576, 256, 1}",
+      "time_ms": 0.00028348,
+      "percent": 1,
+      "device": "CPU"
+    },
+    {
+      "variable": "@203",
+      "operation": "gpu::code_object",
+      "full_operation": "gpu::code_object[code_object=4968,symbol_name=add_kernel,global=131072,local=1024,](@201,@200,@202) -> half_type, {1, 4096, 256}, {1048576, 256, 1}",
+      "time_ms": 0.0178303,
+      "percent": 1,
+      "device": "GPU"
+    },
+    {
+      "variable": "@204",
+      "operation": "load",
+      "full_operation": "load[offset=3538944,end=3932160](@1) -> half_type, {1, 8, 6, 4096}, {196608, 24576, 4096, 1}",
+      "time_ms": 0.00029082,
+      "percent": 1,
+      "device": "CPU"
+    },
+    {
+      "variable": "@205",
+      "operation": "gpu::code_object",
+      "full_operation": "gpu::code_object[code_object=5288,symbol_name=mlir_reshape_transpose_slice_reshape_transpose_dot,global=32768,local=128,output_arg=2,](@191,@203,@204) -> half_type, {1, 8, 6, 4096}, {196608, 24576, 4096, 1}",
+      "time_ms": 0.0138423,
+      "percent": 1,
+      "device": "GPU"
+    },
+    {
+      "variable": "@206",
+      "operation": "load",
+      "full_operation": "load[offset=6299136,end=6692352](@1) -> half_type, {1, 8, 6, 4096}, {196608, 24576, 4096, 1}",
+      "time_ms": 0.00029068,
+      "percent": 1,
+      "device": "CPU"
+    },
+    {
+      "variable": "@207",
+      "operation": "gpu::code_object",
+      "full_operation": "gpu::code_object[code_object=10312,symbol_name=convert_mul_reduce_max_sub_exp_reduce_sum_div_convert_kernel,global=12288,local=256,](@205,@206) -> half_type, {1, 8, 6, 4096}, {196608, 24576, 4096, 1}",
+      "time_ms": 0.0132812,
+      "percent": 1,
+      "device": "GPU"
+    },
+    {
+      "variable": "@208",
+      "operation": "load",
+      "full_operation": "load[offset=0,end=1536](@1) -> half_type, {1, 8, 6, 16}, {768, 96, 16, 1}",
+      "time_ms": 0.00029102,
+      "percent": 1,
+      "device": "CPU"
+    },
+    {
+      "variable": "@209",
+      "operation": "gpu::code_object",
+      "full_operation": "gpu::code_object[code_object=7376,symbol_name=mlir_slice_reshape_transpose_dot,global=512,local=64,output_arg=2,](@207,@195,@208) -> half_type, {1, 8, 6, 16}, {768, 96, 16, 1}",
+      "time_ms": 0.0225769,
+      "percent": 1,
+      "device": "GPU"
+    },
+    {
+      "variable": "@210",
+      "operation": "load",
+      "full_operation": "load[offset=3072,end=6144](@1) -> half_type, {1, 6, 256}, {1536, 256, 1}",
+      "time_ms": 0.00029082,
+      "percent": 1,
+      "device": "CPU"
+    },
+    {
+      "variable": "@211",
+      "operation": "gpu::code_object",
+      "full_operation": "gpu::code_object[code_object=6280,symbol_name=mlir_transpose_reshape_dot,global=512,local=32,output_arg=2,](@209,@199,@210) -> half_type, {1, 6, 256}, {1536, 256, 1}",
+      "time_ms": 0.0116915,
+      "percent": 1,
+      "device": "GPU"
+    },
+    {
+      "variable": "@212",
+      "operation": "broadcast",
+      "full_operation": "broadcast[axis=2,out_lens={1, 6, 256}](@198) -> half_type, {1, 6, 256}, {0, 0, 1}",
+      "time_ms": 0.00036934,
+      "percent": 1,
+      "device": "CPU"
+    },
+    {
+      "variable": "@213",
+      "operation": "broadcast",
+      "full_operation": "broadcast[axis=2,out_lens={1, 6, 256}](@196) -> half_type, {1, 6, 256}, {0, 0, 1}",
+      "time_ms": 0.00033922,
+      "percent": 1,
+      "device": "CPU"
+    },
+    {
+      "variable": "@214",
+      "operation": "load",
+      "full_operation": "load[offset=0,end=3072](@1) -> half_type, {1, 6, 256}, {1536, 256, 1}",
+      "time_ms": 0.00028048,
+      "percent": 1,
+      "device": "CPU"
+    },
+    {
+      "variable": "@215",
+      "operation": "gpu::code_object",
+      "full_operation": "gpu::code_object[code_object=6312,symbol_name=add_add_mul_reduce_sum_mul_reduce_sum_mul_sub_add_rsqrt_sub_mul_mul_kernel,global=768,local=128,](@183,@211,@212,@213,@214) -> half_type, {1, 6, 256}, {1536, 256, 1}",
+      "time_ms": 0.0118018,
+      "percent": 1,
+      "device": "GPU"
+    },
+    {
+      "variable": "@216",
+      "operation": "hip::hip_copy_literal",
+      "full_operation": "hip::hip_copy_literal[id=main:@literal:61] -> half_type, {1, 256, 2048}, {0, 2048, 1}",
+      "time_ms": 0.0002569,
+      "percent": 1,
+      "device": "GPU"
+    },
+    {
+      "variable": "@217",
+      "operation": "hip::hip_copy_literal",
+      "full_operation": "hip::hip_copy_literal[id=main:@literal:62] -> half_type, {1, 6, 2048}, {0, 2048, 1}",
+      "time_ms": 0.00026322,
+      "percent": 1,
+      "device": "GPU"
+    },
+    {
+      "variable": "@218",
+      "operation": "load",
+      "full_operation": "load[offset=6144,end=30720](@1) -> half_type, {1, 6, 2048}, {12288, 2048, 1}",
+      "time_ms": 0.00028434,
+      "percent": 1,
+      "device": "CPU"
+    },
+    {
+      "variable": "@219",
+      "operation": "gpu::code_object",
+      "full_operation": "gpu::code_object[code_object=5912,symbol_name=mlir_dot_add_relu,global=4096,local=128,output_arg=3,](@215,@216,@217,@218) -> half_type, {1, 6, 2048}, {12288, 2048, 1}",
+      "time_ms": 0.0195351,
+      "percent": 1,
+      "device": "GPU"
+    },
+    {
+      "variable": "@220",
+      "operation": "hip::hip_copy_literal",
+      "full_operation": "hip::hip_copy_literal[id=main:@literal:63] -> half_type, {1, 2048, 256}, {0, 256, 1}",
+      "time_ms": 0.00026252,
+      "percent": 1,
+      "device": "GPU"
+    },
+    {
+      "variable": "@221",
+      "operation": "load",
+      "full_operation": "load[offset=3072,end=6144](@1) -> half_type, {1, 6, 256}, {1536, 256, 1}",
+      "time_ms": 0.00028076,
+      "percent": 1,
+      "device": "CPU"
+    },
+    {
+      "variable": "@222",
+      "operation": "gpu::code_object",
+      "full_operation": "gpu::code_object[code_object=6704,symbol_name=mlir_dot,global=1024,local=64,output_arg=2,](@219,@220,@221) -> half_type, {1, 6, 256}, {1536, 256, 1}",
+      "time_ms": 0.024763,
+      "percent": 1,
+      "device": "GPU"
+    },
+    {
+      "variable": "@223",
+      "operation": "hip::hip_copy_literal",
+      "full_operation": "hip::hip_copy_literal[id=main:@literal:64] -> half_type, {256}, {1}",
+      "time_ms": 0.00028492,
+      "percent": 1,
+      "device": "GPU"
+    },
+    {
+      "variable": "@224",
+      "operation": "hip::hip_copy_literal",
+      "full_operation": "hip::hip_copy_literal[id=main:@literal:65] -> half_type, {256}, {1}",
+      "time_ms": 0.00026562,
+      "percent": 1,
+      "device": "GPU"
+    },
+    {
+      "variable": "@225",
+      "operation": "broadcast",
+      "full_operation": "broadcast[axis=2,out_lens={1, 6, 256}](@223) -> half_type, {1, 6, 256}, {0, 0, 1}",
+      "time_ms": 0.00037866,
+      "percent": 1,
+      "device": "CPU"
+    },
+    {
+      "variable": "@226",
+      "operation": "broadcast",
+      "full_operation": "broadcast[axis=2,out_lens={1, 6, 256}](@224) -> half_type, {1, 6, 256}, {0, 0, 1}",
+      "time_ms": 0.0003456,
+      "percent": 1,
+      "device": "CPU"
+    },
+    {
+      "variable": "@227",
+      "operation": "load",
+      "full_operation": "load[offset=6299136,end=6302208](@1) -> half_type, {1, 6, 256}, {1536, 256, 1}",
+      "time_ms": 0.00028054,
+      "percent": 1,
+      "device": "CPU"
+    },
+    {
+      "variable": "@228",
+      "operation": "gpu::code_object",
+      "full_operation": "gpu::code_object[code_object=6312,symbol_name=add_add_mul_reduce_sum_mul_reduce_sum_mul_sub_add_rsqrt_sub_mul_mul_kernel,global=768,local=128,](@215,@222,@225,@226,@227) -> half_type, {1, 6, 256}, {1536, 256, 1}",
+      "time_ms": 0.0120998,
+      "percent": 1,
+      "device": "GPU"
+    },
+    {
+      "variable": "@229",
+      "operation": "hip::hip_copy_literal",
+      "full_operation": "hip::hip_copy_literal[id=main:@literal:68] -> half_type, {1, 256, 256}, {0, 256, 1}",
+      "time_ms": 0.0002675,
+      "percent": 1,
+      "device": "GPU"
+    },
+    {
+      "variable": "@230",
+      "operation": "hip::hip_copy_literal",
+      "full_operation": "hip::hip_copy_literal[id=main:@literal:66] -> half_type, {256}, {1}",
+      "time_ms": 0.0002716,
+      "percent": 1,
+      "device": "GPU"
+    },
+    {
+      "variable": "@231",
+      "operation": "hip::hip_copy_literal",
+      "full_operation": "hip::hip_copy_literal[id=main:@literal:67] -> half_type, {256}, {1}",
+      "time_ms": 0.0002465,
+      "percent": 1,
+      "device": "GPU"
+    },
+    {
+      "variable": "@232",
+      "operation": "load",
+      "full_operation": "load[offset=1536,end=7680](@1) -> [half_type, {1, 6, 256}, {1536, 256, 1}, half_type, {1, 6, 256}, {1536, 256, 1}]",
+      "time_ms": 0.00069192,
+      "percent": 1,
+      "device": "CPU"
+    },
+    {
+      "variable": "@233",
+      "operation": "broadcast",
+      "full_operation": "broadcast[axis=2,out_lens={1, 6, 256}](@231) -> half_type, {1, 6, 256}, {0, 0, 1}",
+      "time_ms": 0.00035254,
+      "percent": 1,
+      "device": "CPU"
+    },
+    {
+      "variable": "@234",
+      "operation": "gpu::code_object",
+      "full_operation": "gpu::code_object[code_object=5000,symbol_name=add_add_kernel,global=768,local=1024,](@228,@233,@52,@232) -> [half_type, {1, 6, 256}, {1536, 256, 1}, half_type, {1, 6, 256}, {1536, 256, 1}]",
+      "time_ms": 0.0115512,
+      "percent": 1,
+      "device": "GPU"
+    },
+    {
+      "variable": "@235",
+      "operation": "load",
+      "full_operation": "load[offset=9447936,end=9451008](@1) -> half_type, {1, 6, 256}, {1536, 256, 1}",
+      "time_ms": 0.00028844,
+      "percent": 1,
+      "device": "CPU"
+    },
+    {
+      "variable": "@236",
+      "operation": "get_tuple_elem",
+      "full_operation": "get_tuple_elem[index=0](@234) -> half_type, {1, 6, 256}, {1536, 256, 1}",
+      "time_ms": 0.00054306,
+      "percent": 1,
+      "device": "CPU"
+    },
+    {
+      "variable": "@237",
+      "operation": "gpu::code_object",
+      "full_operation": "gpu::code_object[code_object=7264,symbol_name=mlir_dot_add,global=1024,local=64,output_arg=3,](@236,@229,@230,@235) -> half_type, {1, 6, 256}, {1536, 256, 1}",
+      "time_ms": 0.0132056,
+      "percent": 1,
+      "device": "GPU"
+    },
+    {
+      "variable": "@238",
+      "operation": "hip::hip_copy_literal",
+      "full_operation": "hip::hip_copy_literal[id=main:@literal:73] -> half_type, {256}, {1}",
+      "time_ms": 0.00028204,
+      "percent": 1,
+      "device": "GPU"
+    },
+    {
+      "variable": "@239",
+      "operation": "hip::hip_copy_literal",
+      "full_operation": "hip::hip_copy_literal[id=main:@literal:70] -> half_type, {1, 256, 128}, {0, 128, 1}",
+      "time_ms": 0.0002603,
+      "percent": 1,
+      "device": "GPU"
+    },
+    {
+      "variable": "@240",
+      "operation": "hip::hip_copy_literal",
+      "full_operation": "hip::hip_copy_literal[id=main:@literal:69] -> half_type, {128}, {1}",
+      "time_ms": 0.00026794,
+      "percent": 1,
+      "device": "GPU"
+    },
+    {
+      "variable": "@241",
+      "operation": "get_tuple_elem",
+      "full_operation": "get_tuple_elem[index=1](@234) -> half_type, {1, 6, 256}, {1536, 256, 1}",
+      "time_ms": 0.00052244,
+      "percent": 1,
+      "device": "CPU"
+    },
+    {
+      "variable": "@242",
+      "operation": "load",
+      "full_operation": "load[offset=0,end=1536](@1) -> half_type, {1, 6, 128}, {768, 128, 1}",
+      "time_ms": 0.0002874,
+      "percent": 1,
+      "device": "CPU"
+    },
+    {
+      "variable": "@243",
+      "operation": "gpu::code_object",
+      "full_operation": "gpu::code_object[code_object=7264,symbol_name=mlir_dot_add,global=512,local=64,output_arg=3,](@241,@239,@240,@242) -> half_type, {1, 6, 128}, {768, 128, 1}",
+      "time_ms": 0.0128499,
+      "percent": 1,
+      "device": "GPU"
+    },
+    {
+      "variable": "@244",
+      "operation": "load",
+      "full_operation": "load[offset=1536,end=394752](@1) -> half_type, {1, 8, 4096, 6}, {196608, 24576, 6, 1}",
+      "time_ms": 0.00029208,
+      "percent": 1,
+      "device": "CPU"
+    },
+    {
+      "variable": "@245",
+      "operation": "gpu::code_object",
+      "full_operation": "gpu::code_object[code_object=5744,symbol_name=mlir_slice_reshape_transpose_slice_reshape_transpose_dot,global=32768,local=128,output_arg=2,](@203,@237,@244) -> half_type, {1, 8, 4096, 6}, {196608, 24576, 6, 1}",
+      "time_ms": 0.0138571,
+      "percent": 1,
+      "device": "GPU"
+    },
+    {
+      "variable": "@246",
+      "operation": "load",
+      "full_operation": "load[offset=6302208,end=6695424](@1) -> half_type, {1, 8, 4096, 6}, {196608, 24576, 6, 1}",
+      "time_ms": 0.00029512,
+      "percent": 1,
+      "device": "CPU"
+    },
+    {
+      "variable": "@247",
+      "operation": "gpu::code_object",
+      "full_operation": "gpu::code_object[code_object=6216,symbol_name=convert_mul_reduce_max_sub_exp_reduce_sum_div_convert_kernel,global=131072,local=32,](@245,@246) -> half_type, {1, 8, 4096, 6}, {196608, 24576, 6, 1}",
+      "time_ms": 0.0147078,
+      "percent": 1,
+      "device": "GPU"
+    },
+    {
+      "variable": "@248",
+      "operation": "hip::hip_copy_literal",
+      "full_operation": "hip::hip_copy_literal[id=main:@literal:71] -> half_type, {1, 128, 256}, {0, 256, 1}",
+      "time_ms": 0.00027168,
+      "percent": 1,
+      "device": "GPU"
+    },
+    {
+      "variable": "@249",
+      "operation": "hip::hip_copy_literal",
+      "full_operation": "hip::hip_copy_literal[id=main:@literal:72] -> half_type, {256}, {1}",
+      "time_ms": 0.00026054,
+      "percent": 1,
+      "device": "GPU"
+    },
+    {
+      "variable": "@250",
+      "operation": "load",
+      "full_operation": "load[offset=1536,end=1050112](@1) -> half_type, {1, 8, 4096, 16}, {524288, 65536, 16, 1}",
+      "time_ms": 0.00028074,
+      "percent": 1,
+      "device": "CPU"
+    },
+    {
+      "variable": "@251",
+      "operation": "gpu::code_object",
+      "full_operation": "gpu::code_object[code_object=5512,symbol_name=mlir_reshape_transpose_dot,global=32768,local=128,output_arg=2,](@247,@243,@250) -> half_type, {1, 8, 4096, 16}, {524288, 65536, 16, 1}",
+      "time_ms": 0.013116,
+      "percent": 1,
+      "device": "GPU"
+    },
+    {
+      "variable": "@252",
+      "operation": "load",
+      "full_operation": "load[offset=1050112,end=3147264](@1) -> half_type, {1, 64, 64, 256}, {1048576, 16384, 256, 1}",
+      "time_ms": 0.00029082,
+      "percent": 1,
+      "device": "CPU"
+    },
+    {
+      "variable": "@253",
+      "operation": "gpu::code_object",
+      "full_operation": "gpu::code_object[code_object=8168,symbol_name=mlir_transpose_reshape_dot_reshape,global=16384,local=128,output_arg=2,](@251,@248,@252) -> half_type, {1, 64, 64, 256}, {1048576, 16384, 256, 1}",
+      "time_ms": 0.0237974,
+      "percent": 1,
+      "device": "GPU"
+    },
+    {
+      "variable": "@254",
+      "operation": "broadcast",
+      "full_operation": "broadcast[axis=3,out_lens={1, 64, 64, 256}](@249) -> half_type, {1, 64, 64, 256}, {0, 0, 0, 1}",
+      "time_ms": 0.0003388,
+      "percent": 1,
+      "device": "CPU"
+    },
+    {
+      "variable": "@255",
+      "operation": "broadcast",
+      "full_operation": "broadcast[axis=3,out_lens={1, 64, 64, 256}](@238) -> half_type, {1, 64, 64, 256}, {0, 0, 0, 1}",
+      "time_ms": 0.00034312,
+      "percent": 1,
+      "device": "CPU"
+    },
+    {
+      "variable": "@256",
+      "operation": "load",
+      "full_operation": "load[offset=3150336,end=5247488](@1) -> half_type, {1, 64, 64, 256}, {1048576, 16384, 256, 1}",
+      "time_ms": 0.00028082,
+      "percent": 1,
+      "device": "CPU"
+    },
+    {
+      "variable": "@257",
+      "operation": "gpu::code_object",
+      "full_operation": "gpu::code_object[code_object=6568,symbol_name=add_add_mul_reduce_sum_mul_reduce_sum_mul_sub_add_rsqrt_sub_mul_mul_kernel,global=131072,local=32,](@179,@253,@254,@255,@256) -> half_type, {1, 64, 64, 256}, {1048576, 16384, 256, 1}",
+      "time_ms": 0.0183773,
+      "percent": 1,
+      "device": "GPU"
+    },
+    {
+      "variable": "@258",
+      "operation": "hip::hip_copy_literal",
+      "full_operation": "hip::hip_copy_literal[id=main:@literal:75] -> half_type, {1, 4096, 128}, {524288, 128, 1}",
+      "time_ms": 0.0002693,
+      "percent": 1,
+      "device": "GPU"
+    },
+    {
+      "variable": "@259",
+      "operation": "hip::hip_copy_literal",
+      "full_operation": "hip::hip_copy_literal[id=main:@literal:79] -> half_type, {1, 128, 256}, {0, 256, 1}",
+      "time_ms": 0.00025368,
+      "percent": 1,
+      "device": "GPU"
+    },
+    {
+      "variable": "@260",
+      "operation": "hip::hip_copy_literal",
+      "full_operation": "hip::hip_copy_literal[id=main:@literal:81] -> half_type, {256}, {1}",
+      "time_ms": 0.00025044,
+      "percent": 1,
+      "device": "GPU"
+    },
+    {
+      "variable": "@261",
+      "operation": "hip::hip_copy_literal",
+      "full_operation": "hip::hip_copy_literal[id=main:@literal:82] -> half_type, {256}, {1}",
+      "time_ms": 0.00026002,
+      "percent": 1,
+      "device": "GPU"
+    },
+    {
+      "variable": "@262",
+      "operation": "hip::hip_copy_literal",
+      "full_operation": "hip::hip_copy_literal[id=main:@literal:77] -> half_type, {256}, {1}",
+      "time_ms": 0.00026528,
+      "percent": 1,
+      "device": "GPU"
+    },
+    {
+      "variable": "@263",
+      "operation": "hip::hip_copy_literal",
+      "full_operation": "hip::hip_copy_literal[id=main:@literal:74] -> half_type, {1, 256, 128}, {0, 128, 1}",
+      "time_ms": 0.00026584,
+      "percent": 1,
+      "device": "GPU"
+    },
+    {
+      "variable": "@264",
+      "operation": "hip::hip_copy_literal",
+      "full_operation": "hip::hip_copy_literal[id=main:@literal:80] -> half_type, {256}, {1}",
+      "time_ms": 0.00027996,
+      "percent": 1,
+      "device": "GPU"
+    },
+    {
+      "variable": "@265",
+      "operation": "hip::hip_copy_literal",
+      "full_operation": "hip::hip_copy_literal[id=main:@literal:76] -> half_type, {128}, {1}",
+      "time_ms": 0.00025842,
+      "percent": 1,
+      "device": "GPU"
+    },
+    {
+      "variable": "@266",
+      "operation": "hip::hip_copy_literal",
+      "full_operation": "hip::hip_copy_literal[id=main:@literal:78] -> half_type, {1, 256, 128}, {0, 128, 1}",
+      "time_ms": 0.0002627,
+      "percent": 1,
+      "device": "GPU"
+    },
+    {
+      "variable": "@267",
+      "operation": "load",
+      "full_operation": "load[offset=6302208,end=8399360](@1) -> half_type, {1, 64, 64, 256}, {1048576, 16384, 256, 1}",
+      "time_ms": 0.0002806,
+      "percent": 1,
+      "device": "CPU"
+    },
+    {
+      "variable": "@268",
+      "operation": "broadcast",
+      "full_operation": "broadcast[axis=3,out_lens={1, 64, 64, 256}](@262) -> half_type, {1, 64, 64, 256}, {0, 0, 0, 1}",
+      "time_ms": 0.00037276,
+      "percent": 1,
+      "device": "CPU"
+    },
+    {
+      "variable": "@269",
+      "operation": "gpu::code_object",
+      "full_operation": "gpu::code_object[code_object=4968,symbol_name=add_kernel,global=131072,local=1024,](@257,@268,@267) -> half_type, {1, 64, 64, 256}, {1048576, 16384, 256, 1}",
+      "time_ms": 0.0162248,
+      "percent": 1,
+      "device": "GPU"
+    },
+    {
+      "variable": "@270",
+      "operation": "load",
+      "full_operation": "load[offset=0,end=1048576](@1) -> half_type, {1, 4096, 128}, {524288, 128, 1}",
+      "time_ms": 0.00029116,
+      "percent": 1,
+      "device": "CPU"
+    },
+    {
+      "variable": "@271",
+      "operation": "gpu::code_object",
+      "full_operation": "gpu::code_object[code_object=8128,symbol_name=mlir_reshape_dot_add,global=8192,local=128,output_arg=3,](@269,@266,@265,@270) -> half_type, {1, 4096, 128}, {524288, 128, 1}",
+      "time_ms": 0.0225852,
+      "percent": 1,
+      "device": "GPU"
+    },
+    {
+      "variable": "@272",
+      "operation": "load",
+      "full_operation": "load[offset=1048576,end=2097152](@1) -> half_type, {1, 4096, 128}, {524288, 128, 1}",
+      "time_ms": 0.00029082,
+      "percent": 1,
+      "device": "CPU"
+    },
+    {
+      "variable": "@273",
+      "operation": "gpu::code_object",
+      "full_operation": "gpu::code_object[code_object=9024,symbol_name=mlir_reshape_dot_add,global=8192,local=128,output_arg=3,](@257,@263,@258,@272) -> half_type, {1, 4096, 128}, {524288, 128, 1}",
+      "time_ms": 0.0298108,
+      "percent": 2,
+      "device": "GPU"
+    },
+    {
+      "variable": "@274",
+      "operation": "load",
+      "full_operation": "load[offset=8399360,end=8792576](@1) -> half_type, {1, 8, 6, 4096}, {196608, 24576, 4096, 1}",
+      "time_ms": 0.00029066,
+      "percent": 1,
+      "device": "CPU"
+    },
+    {
+      "variable": "@275",
+      "operation": "gpu::code_object",
+      "full_operation": "gpu::code_object[code_object=5288,symbol_name=mlir_slice_reshape_transpose_reshape_transpose_dot,global=32768,local=128,output_arg=2,](@237,@273,@274) -> half_type, {1, 8, 6, 4096}, {196608, 24576, 4096, 1}",
+      "time_ms": 0.0126292,
+      "percent": 1,
+      "device": "GPU"
+    },
+    {
+      "variable": "@276",
+      "operation": "load",
+      "full_operation": "load[offset=1048576,end=1441792](@1) -> half_type, {1, 8, 6, 4096}, {196608, 24576, 4096, 1}",
+      "time_ms": 0.00029058,
+      "percent": 1,
+      "device": "CPU"
+    },
+    {
+      "variable": "@277",
+      "operation": "gpu::code_object",
+      "full_operation": "gpu::code_object[code_object=10312,symbol_name=convert_mul_reduce_max_sub_exp_reduce_sum_div_convert_kernel,global=12288,local=256,](@275,@276) -> half_type, {1, 8, 6, 4096}, {196608, 24576, 4096, 1}",
+      "time_ms": 0.0129307,
+      "percent": 1,
+      "device": "GPU"
+    },
+    {
+      "variable": "@278",
+      "operation": "load",
+      "full_operation": "load[offset=1441792,end=1443328](@1) -> half_type, {1, 8, 6, 16}, {768, 96, 16, 1}",
+      "time_ms": 0.00029486,
+      "percent": 1,
+      "device": "CPU"
+    },
+    {
+      "variable": "@279",
+      "operation": "gpu::code_object",
+      "full_operation": "gpu::code_object[code_object=7176,symbol_name=mlir_reshape_transpose_dot,global=512,local=64,output_arg=2,](@277,@271,@278) -> half_type, {1, 8, 6, 16}, {768, 96, 16, 1}",
+      "time_ms": 0.0221842,
+      "percent": 1,
+      "device": "GPU"
+    },
+    {
+      "variable": "@280",
+      "operation": "load",
+      "full_operation": "load[offset=0,end=3072](@1) -> half_type, {1, 6, 256}, {1536, 256, 1}",
+      "time_ms": 0.00029232,
+      "percent": 1,
+      "device": "CPU"
+    },
+    {
+      "variable": "@281",
+      "operation": "gpu::code_object",
+      "full_operation": "gpu::code_object[code_object=6280,symbol_name=mlir_transpose_reshape_dot,global=512,local=32,output_arg=2,](@279,@259,@280) -> half_type, {1, 6, 256}, {1536, 256, 1}",
+      "time_ms": 0.0112705,
+      "percent": 1,
+      "device": "GPU"
+    },
+    {
+      "variable": "@282",
+      "operation": "broadcast",
+      "full_operation": "broadcast[axis=2,out_lens={1, 6, 256}](@261) -> half_type, {1, 6, 256}, {0, 0, 1}",
+      "time_ms": 0.00035956,
+      "percent": 1,
+      "device": "CPU"
+    },
+    {
+      "variable": "@283",
+      "operation": "broadcast",
+      "full_operation": "broadcast[axis=2,out_lens={1, 6, 256}](@260) -> half_type, {1, 6, 256}, {0, 0, 1}",
+      "time_ms": 0.00032244,
+      "percent": 1,
+      "device": "CPU"
+    },
+    {
+      "variable": "@284",
+      "operation": "broadcast",
+      "full_operation": "broadcast[axis=2,out_lens={1, 6, 256}](@264) -> half_type, {1, 6, 256}, {0, 0, 1}",
+      "time_ms": 0.00034046,
+      "percent": 1,
+      "device": "CPU"
+    },
+    {
+      "variable": "@285",
+      "operation": "load",
+      "full_operation": "load[offset=4194320,end=4197392](@1) -> half_type, {1, 6, 256}, {1536, 256, 1}",
+      "time_ms": 0.0002804,
+      "percent": 1,
+      "device": "CPU"
+    },
+    {
+      "variable": "@286",
+      "operation": "gpu::code_object",
+      "full_operation": "gpu::code_object[code_object=6344,symbol_name=add_add_mul_reduce_sum_mul_reduce_sum_mul_sub_add_rsqrt_sub_mul_mul_add_kernel,global=768,local=128,](@228,@281,@284,@283,@282,@285) -> half_type, {1, 6, 256}, {1536, 256, 1}",
+      "time_ms": 0.011901,
+      "percent": 1,
+      "device": "GPU"
+    },
+    {
+      "variable": "@287",
+      "operation": "hip::hip_copy_literal",
+      "full_operation": "hip::hip_copy_literal[id=main:@literal:83] -> float_type, {1}, {0}",
+      "time_ms": 0.00027066,
+      "percent": 1,
+      "device": "GPU"
+    },
+    {
+      "variable": "@288",
+      "operation": "hip::hip_copy_literal",
+      "full_operation": "hip::hip_copy_literal[id=main:@literal:128] -> half_type, {1, 4}, {0, 1}",
+      "time_ms": 0.00025714,
+      "percent": 1,
+      "device": "GPU"
+    },
+    {
+      "variable": "@289",
+      "operation": "hip::hip_copy_literal",
+      "full_operation": "hip::hip_copy_literal[id=main:@literal:116] -> half_type, {256, 256}, {1, 256}",
+      "time_ms": 0.00026058,
+      "percent": 1,
+      "device": "GPU"
+    },
+    {
+      "variable": "@290",
+      "operation": "hip::hip_copy_literal",
+      "full_operation": "hip::hip_copy_literal[id=main:@literal:117] -> half_type, {1, 256}, {0, 1}",
+      "time_ms": 0.0002504,
+      "percent": 1,
+      "device": "GPU"
+    },
+    {
+      "variable": "@291",
+      "operation": "hip::hip_copy_literal",
+      "full_operation": "hip::hip_copy_literal[id=main:@literal:118] -> half_type, {256, 256}, {1, 256}",
+      "time_ms": 0.0002963,
+      "percent": 1,
+      "device": "GPU"
+    },
+    {
+      "variable": "@292",
+      "operation": "hip::hip_copy_literal",
+      "full_operation": "hip::hip_copy_literal[id=main:@literal:119] -> half_type, {1, 256}, {0, 1}",
+      "time_ms": 0.00026176,
+      "percent": 1,
+      "device": "GPU"
+    },
+    {
+      "variable": "@293",
+      "operation": "hip::hip_copy_literal",
+      "full_operation": "hip::hip_copy_literal[id=main:@literal:121] -> half_type, {1, 4}, {4, 1}",
+      "time_ms": 0.00026056,
+      "percent": 1,
+      "device": "GPU"
+    },
+    {
+      "variable": "@294",
+      "operation": "hip::hip_copy_literal",
+      "full_operation": "hip::hip_copy_literal[id=main:@literal:120] -> half_type, {256, 4}, {1, 256}",
+      "time_ms": 0.00026048,
+      "percent": 1,
+      "device": "GPU"
+    },
+    {
+      "variable": "@295",
+      "operation": "load",
+      "full_operation": "load[offset=0,end=512](@1) -> half_type, {1, 256}, {256, 1}",
+      "time_ms": 0.00028066,
+      "percent": 1,
+      "device": "CPU"
+    },
+    {
+      "variable": "@296",
+      "operation": "gpu::code_object",
+      "full_operation": "gpu::code_object[code_object=4992,symbol_name=gather_kernel,global=256,local=1024,](@286,@287,@295) -> half_type, {1, 256}, {256, 1}",
+      "time_ms": 0.0110705,
+      "percent": 1,
+      "device": "GPU"
+    },
+    {
+      "variable": "@297",
+      "operation": "load",
+      "full_operation": "load[offset=528,end=1040](@1) -> half_type, {1, 256}, {256, 1}",
+      "time_ms": 0.00029058,
+      "percent": 1,
+      "device": "CPU"
+    },
+    {
+      "variable": "@298",
+      "operation": "gpu::code_object",
+      "full_operation": "gpu::code_object[code_object=6552,symbol_name=mlir_dot_add_relu,global=512,local=32,output_arg=3,](@296,@289,@290,@297) -> half_type, {1, 256}, {256, 1}",
+      "time_ms": 0.0120592,
+      "percent": 1,
+      "device": "GPU"
+    },
+    {
+      "variable": "@299",
+      "operation": "load",
+      "full_operation": "load[offset=16,end=528](@1) -> half_type, {1, 256}, {256, 1}",
+      "time_ms": 0.00029066,
+      "percent": 1,
+      "device": "CPU"
+    },
+    {
+      "variable": "@300",
+      "operation": "gpu::code_object",
+      "full_operation": "gpu::code_object[code_object=6552,symbol_name=mlir_dot_add_relu,global=512,local=32,output_arg=3,](@298,@291,@292,@299) -> half_type, {1, 256}, {256, 1}",
+      "time_ms": 0.0120591,
+      "percent": 1,
+      "device": "GPU"
+    },
+    {
+      "variable": "@301",
+      "operation": "load",
+      "full_operation": "load[offset=528,end=536](@1) -> half_type, {1, 4}, {4, 1}",
+      "time_ms": 0.00029066,
+      "percent": 1,
+      "device": "CPU"
+    },
+    {
+      "variable": "@302",
+      "operation": "gpu::code_object",
+      "full_operation": "gpu::code_object[code_object=5936,symbol_name=mlir_dot,global=64,local=64,output_arg=2,](@300,@294,@301) -> half_type, {1, 4}, {4, 1}",
+      "time_ms": 0.0112777,
+      "percent": 1,
+      "device": "GPU"
+    },
+    {
+      "variable": "@303",
+      "operation": "load",
+      "full_operation": "load[offset=4194304,end=4194320](@1) -> [half_type, {1, 4}, {4, 1}, half_type, {1, 4}, {4, 1}]",
+      "time_ms": 0.00061616,
+      "percent": 1,
+      "device": "CPU"
+    },
+    {
+      "variable": "@304",
+      "operation": "gpu::code_object",
+      "full_operation": "gpu::code_object[code_object=5000,symbol_name=add_add_kernel,global=2,local=1024,](@302,@293,@288,@303) -> [half_type, {1, 4}, {4, 1}, half_type, {1, 4}, {4, 1}]",
+      "time_ms": 0.0113677,
+      "percent": 1,
+      "device": "GPU"
+    },
+    {
+      "variable": "@305",
+      "operation": "hip::hip_copy_literal",
+      "full_operation": "hip::hip_copy_literal[id=main:@literal:0] -> float_type, {1}, {0}",
+      "time_ms": 0.00026048,
+      "percent": 1,
+      "device": "GPU"
+    },
+    {
+      "variable": "@306",
+      "operation": "hip::hip_copy_literal",
+      "full_operation": "hip::hip_copy_literal[id=main:@literal:112] -> half_type, {64}, {1}",
+      "time_ms": 0.00024612,
+      "percent": 1,
+      "device": "GPU"
+    },
+    {
+      "variable": "@307",
+      "operation": "hip::hip_copy_literal",
+      "full_operation": "hip::hip_copy_literal[id=main:@literal:125] -> int32_type, {4, 1, 1500, 2250}, {3375000, 3375000, 2250, 1}",
+      "time_ms": 0.00027828,
+      "percent": 1,
+      "device": "GPU"
+    },
+    {
+      "variable": "@308",
+      "operation": "hip::hip_copy_literal",
+      "full_operation": "hip::hip_copy_literal[id=main:@literal:107] -> half_type, {1, 256}, {0, 1}",
+      "time_ms": 0.0002636,
+      "percent": 1,
+      "device": "GPU"
+    },
+    {
+      "variable": "@309",
+      "operation": "hip::hip_copy_literal",
+      "full_operation": "hip::hip_copy_literal[id=main:@literal:126] -> half_type, {2, 1, 1500, 2250}, {3375000, 3375000, 2250, 1}",
+      "time_ms": 0.00028054,
+      "percent": 1,
+      "device": "GPU"
+    },
+    {
+      "variable": "@310",
+      "operation": "hip::hip_copy_literal",
+      "full_operation": "hip::hip_copy_literal[id=main:@literal:122] -> int32_type, {4, 1, 1024, 1024}, {1048576, 1048576, 1024, 1}",
+      "time_ms": 0.00025056,
+      "percent": 1,
+      "device": "GPU"
+    },
+    {
+      "variable": "@311",
+      "operation": "hip::hip_copy_literal",
+      "full_operation": "hip::hip_copy_literal[id=main:@literal:84] -> half_type, {256, 256}, {1, 256}",
+      "time_ms": 0.0002829,
+      "percent": 1,
+      "device": "GPU"
+    },
+    {
+      "variable": "@312",
+      "operation": "hip::hip_copy_literal",
+      "full_operation": "hip::hip_copy_literal[id=main:@literal:100] -> half_type, {1, 256}, {0, 1}",
+      "time_ms": 0.0002655,
+      "percent": 1,
+      "device": "GPU"
+    },
+    {
+      "variable": "@313",
+      "operation": "hip::hip_copy_literal",
+      "full_operation": "hip::hip_copy_literal[id=main:@literal:113] -> half_type, {64, 1, 1}, {1, 1, 1}",
+      "time_ms": 0.00027536,
+      "percent": 1,
+      "device": "GPU"
+    },
+    {
+      "variable": "@314",
+      "operation": "hip::hip_copy_literal",
+      "full_operation": "hip::hip_copy_literal[id=main:@literal:124] -> half_type, {1, 1, 1024, 1024}, {1048576, 1048576, 1024, 1}",
+      "time_ms": 0.00025938,
+      "percent": 1,
+      "device": "GPU"
+    },
+    {
+      "variable": "@315",
+      "operation": "hip::hip_copy_literal",
+      "full_operation": "hip::hip_copy_literal[id=main:@literal:85] -> half_type, {1, 256}, {0, 1}",
+      "time_ms": 0.00027074,
+      "percent": 1,
+      "device": "GPU"
+    },
+    {
+      "variable": "@316",
+      "operation": "hip::hip_copy_literal",
+      "full_operation": "hip::hip_copy_literal[id=main:@literal:106] -> half_type, {256, 256}, {1, 256}",
+      "time_ms": 0.00025642,
+      "percent": 1,
+      "device": "GPU"
+    },
+    {
+      "variable": "@317",
+      "operation": "hip::hip_copy_literal",
+      "full_operation": "hip::hip_copy_literal[id=main:@literal:90] -> half_type, {256, 256}, {1, 256}",
+      "time_ms": 0.00026086,
+      "percent": 1,
+      "device": "GPU"
+    },
+    {
+      "variable": "@318",
+      "operation": "hip::hip_copy_literal",
+      "full_operation": "hip::hip_copy_literal[id=main:@literal:91] -> half_type, {1, 256}, {0, 1}",
+      "time_ms": 0.000283,
+      "percent": 1,
+      "device": "GPU"
+    },
+    {
+      "variable": "@319",
+      "operation": "hip::hip_copy_literal",
+      "full_operation": "hip::hip_copy_literal[id=main:@literal:94] -> half_type, {256, 32}, {1, 256}",
+      "time_ms": 0.0002616,
+      "percent": 1,
+      "device": "GPU"
+    },
+    {
+      "variable": "@320",
+      "operation": "hip::hip_copy_literal",
+      "full_operation": "hip::hip_copy_literal[id=main:@literal:98] -> half_type, {1, 256}, {0, 1}",
+      "time_ms": 0.0002615,
+      "percent": 1,
+      "device": "GPU"
+    },
+    {
+      "variable": "@321",
+      "operation": "hip::hip_copy_literal",
+      "full_operation": "hip::hip_copy_literal[id=main:@literal:103] -> float_type, {1}, {0}",
+      "time_ms": 0.00027386,
+      "percent": 1,
+      "device": "GPU"
+    },
+    {
+      "variable": "@322",
+      "operation": "hip::hip_copy_literal",
+      "full_operation": "hip::hip_copy_literal[id=main:@literal:97] -> half_type, {256, 256}, {1, 256}",
+      "time_ms": 0.00026254,
+      "percent": 1,
+      "device": "GPU"
+    },
+    {
+      "variable": "@323",
+      "operation": "hip::hip_copy_literal",
+      "full_operation": "hip::hip_copy_literal[id=main:@literal:93] -> half_type, {1, 256}, {0, 1}",
+      "time_ms": 0.00026974,
+      "percent": 1,
+      "device": "GPU"
+    },
+    {
+      "variable": "@324",
+      "operation": "hip::hip_copy_literal",
+      "full_operation": "hip::hip_copy_literal[id=main:@literal:127] -> half_type, {1, 1, 1500, 2250}, {3375000, 3375000, 2250, 1}",
+      "time_ms": 0.00027716,
+      "percent": 1,
+      "device": "GPU"
+    },
+    {
+      "variable": "@325",
+      "operation": "hip::hip_copy_literal",
+      "full_operation": "hip::hip_copy_literal[id=main:@literal:88] -> half_type, {256, 32}, {1, 256}",
+      "time_ms": 0.00026024,
+      "percent": 1,
+      "device": "GPU"
+    },
+    {
+      "variable": "@326",
+      "operation": "hip::hip_copy_literal",
+      "full_operation": "hip::hip_copy_literal[id=main:@literal:87] -> half_type, {1, 256}, {0, 1}",
+      "time_ms": 0.00026006,
+      "percent": 1,
+      "device": "GPU"
+    },
+    {
+      "variable": "@327",
+      "operation": "hip::hip_copy_literal",
+      "full_operation": "hip::hip_copy_literal[id=main:@literal:96] -> float_type, {1}, {0}",
+      "time_ms": 0.00028488,
+      "percent": 1,
+      "device": "GPU"
+    },
+    {
+      "variable": "@328",
+      "operation": "hip::hip_copy_literal",
+      "full_operation": "hip::hip_copy_literal[id=main:@literal:104] -> half_type, {256, 256}, {1, 256}",
+      "time_ms": 0.0002809,
+      "percent": 1,
+      "device": "GPU"
+    },
+    {
+      "variable": "@329",
+      "operation": "hip::hip_copy_literal",
+      "full_operation": "hip::hip_copy_literal[id=main:@literal:109] -> half_type, {1, 32}, {0, 1}",
+      "time_ms": 0.00026952,
+      "percent": 1,
+      "device": "GPU"
+    },
+    {
+      "variable": "@330",
+      "operation": "hip::hip_copy_literal",
+      "full_operation": "hip::hip_copy_literal[id=main:@literal:105] -> half_type, {1, 256}, {0, 1}",
+      "time_ms": 0.00028042,
+      "percent": 1,
+      "device": "GPU"
+    },
+    {
+      "variable": "@331",
+      "operation": "hip::hip_copy_literal",
+      "full_operation": "hip::hip_copy_literal[id=main:@literal:114] -> half_type, {64, 32, 2, 2}, {128, 4, 2, 1}",
+      "time_ms": 0.00027058,
+      "percent": 1,
+      "device": "GPU"
+    },
+    {
+      "variable": "@332",
+      "operation": "hip::hip_copy_literal",
+      "full_operation": "hip::hip_copy_literal[id=main:@literal:86] -> half_type, {256, 256}, {1, 256}",
+      "time_ms": 0.00026058,
+      "percent": 1,
+      "device": "GPU"
+    },
+    {
+      "variable": "@333",
+      "operation": "hip::hip_copy_literal",
+      "full_operation": "hip::hip_copy_literal[id=main:@literal:89] -> half_type, {1, 32}, {0, 1}",
+      "time_ms": 0.00025738,
+      "percent": 1,
+      "device": "GPU"
+    },
+    {
+      "variable": "@334",
+      "operation": "hip::hip_copy_literal",
+      "full_operation": "hip::hip_copy_literal[id=main:@literal:110] -> half_type, {64, 1, 1}, {1, 1, 1}",
+      "time_ms": 0.00027066,
+      "percent": 1,
+      "device": "GPU"
+    },
+    {
+      "variable": "@335",
+      "operation": "hip::hip_copy_literal",
+      "full_operation": "hip::hip_copy_literal[id=main:@literal:95] -> half_type, {1, 32}, {0, 1}",
+      "time_ms": 0.00026308,
+      "percent": 1,
+      "device": "GPU"
+    },
+    {
+      "variable": "@336",
+      "operation": "hip::hip_copy_literal",
+      "full_operation": "hip::hip_copy_literal[id=main:@literal:101] -> half_type, {256, 32}, {1, 256}",
+      "time_ms": 0.00025632,
+      "percent": 1,
+      "device": "GPU"
+    },
+    {
+      "variable": "@337",
+      "operation": "hip::hip_copy_literal",
+      "full_operation": "hip::hip_copy_literal[id=main:@literal:111] -> half_type, {256, 64, 2, 2}, {256, 4, 2, 1}",
+      "time_ms": 0.00026288,
+      "percent": 1,
+      "device": "GPU"
+    },
+    {
+      "variable": "@338",
+      "operation": "hip::hip_copy_literal",
+      "full_operation": "hip::hip_copy_literal[id=main:@literal:92] -> half_type, {256, 256}, {1, 256}",
+      "time_ms": 0.00025732,
+      "percent": 1,
+      "device": "GPU"
+    },
+    {
+      "variable": "@339",
+      "operation": "hip::hip_copy_literal",
+      "full_operation": "hip::hip_copy_literal[id=main:@literal:102] -> half_type, {1, 32}, {0, 1}",
+      "time_ms": 0.00026162,
+      "percent": 1,
+      "device": "GPU"
+    },
+    {
+      "variable": "@340",
+      "operation": "hip::hip_copy_literal",
+      "full_operation": "hip::hip_copy_literal[id=main:@literal:108] -> half_type, {256, 32}, {1, 256}",
+      "time_ms": 0.0002756,
+      "percent": 1,
+      "device": "GPU"
+    },
+    {
+      "variable": "@341",
+      "operation": "hip::hip_copy_literal",
+      "full_operation": "hip::hip_copy_literal[id=main:@literal:99] -> half_type, {256, 256}, {1, 256}",
+      "time_ms": 0.00026756,
+      "percent": 1,
+      "device": "GPU"
+    },
+    {
+      "variable": "@342",
+      "operation": "hip::hip_copy_literal",
+      "full_operation": "hip::hip_copy_literal[id=main:@literal:123] -> half_type, {2, 1, 1024, 1024}, {1048576, 1048576, 1024, 1}",
+      "time_ms": 0.00026638,
+      "percent": 1,
+      "device": "GPU"
+    },
+    {
+      "variable": "@343",
+      "operation": "hip::hip_copy_literal",
+      "full_operation": "hip::hip_copy_literal[id=main:@literal:115] -> half_type, {32}, {1}",
+      "time_ms": 0.00026322,
+      "percent": 1,
+      "device": "GPU"
+    },
+    {
+      "variable": "@344",
+      "operation": "load",
+      "full_operation": "load[offset=0,end=2097152](@1) -> half_type, {1, 64, 128, 128}, {1048576, 1, 8192, 64}",
+      "time_ms": 0.0002807,
+      "percent": 1,
+      "device": "CPU"
+    },
+    {
+      "variable": "@345",
+      "operation": "gpu::code_object",
+      "full_operation": "gpu::code_object[code_object=12800,symbol_name=mlir_transpose_convolution_backwards,global=8576,local=64,output_arg=2,](@269,@337,@344) -> half_type, {1, 64, 128, 128}, {1048576, 1, 8192, 64}",
+      "time_ms": 0.0483152,
+      "percent": 2,
+      "device": "GPU"
+    },
+    {
+      "variable": "@346",
+      "operation": "multibroadcast",
+      "full_operation": "multibroadcast[out_lens={1, 64, 128, 128},out_dyn_dims={}](@313) -> half_type, {1, 64, 128, 128}, {0, 1, 0, 0}",
+      "time_ms": 0.00038244,
+      "percent": 1,
+      "device": "CPU"
+    },
+    {
+      "variable": "@347",
+      "operation": "multibroadcast",
+      "full_operation": "multibroadcast[out_lens={1, 64, 128, 128},out_dyn_dims={}](@334) -> half_type, {1, 64, 128, 128}, {0, 1, 0, 0}",
+      "time_ms": 0.0003553,
+      "percent": 1,
+      "device": "CPU"
+    },
+    {
+      "variable": "@348",
+      "operation": "broadcast",
+      "full_operation": "broadcast[axis=1,out_lens={1, 64, 128, 128}](@306) -> half_type, {1, 64, 128, 128}, {0, 1, 0, 0}",
+      "time_ms": 0.00034414,
+      "percent": 1,
+      "device": "CPU"
+    },
+    {
+      "variable": "@349",
+      "operation": "load",
+      "full_operation": "load[offset=8391696,end=10488848](@1) -> half_type, {1, 64, 128, 128}, {1048576, 1, 8192, 64}",
+      "time_ms": 0.0002887,
+      "percent": 1,
+      "device": "CPU"
+    },
+    {
+      "variable": "@350",
+      "operation": "gpu::code_object",
+      "full_operation": "gpu::code_object[code_object=8296,symbol_name=add_mul_reduce_sum_mul_reduce_sum_mul_sub_add_sqrt_sub_div_mul_add_mul_mul_add_mul_exp_add_div_kernel,global=524288,local=32,](@345,@348,@347,@346,@349) -> half_type, {1, 64, 128, 128}, {1048576, 1, 8192, 64}",
+      "time_ms": 0.0773106,
+      "percent": 3,
+      "device": "GPU"
+    },
+    {
+      "variable": "@351",
+      "operation": "load",
+      "full_operation": "load[offset=4197392,end=8391696](@1) -> half_type, {1, 32, 256, 256}, {2097152, 1, 8192, 32}",
+      "time_ms": 0.00029286,
+      "percent": 1,
+      "device": "CPU"
+    },
+    {
+      "variable": "@352",
+      "operation": "gpu::code_object",
+      "full_operation": "gpu::code_object[code_object=7816,symbol_name=mlir_convolution_backwards,global=66624,local=32,output_arg=2,](@350,@331,@351) -> half_type, {1, 32, 256, 256}, {2097152, 1, 8192, 32}",
+      "time_ms": 0.0350176,
+      "percent": 2,
+      "device": "GPU"
+    },
+    {
+      "variable": "@353",
+      "operation": "broadcast",
+      "full_operation": "broadcast[axis=1,out_lens={1, 32, 256, 256}](@343) -> half_type, {1, 32, 256, 256}, {0, 1, 0, 0}",
+      "time_ms": 0.00034824,
+      "percent": 1,
+      "device": "CPU"
+    },
+    {
+      "variable": "@354",
+      "operation": "load",
+      "full_operation": "load[offset=8396448,end=12590752](@1) -> half_type, {1, 32, 256, 256}, {2097152, 1, 8192, 32}",
+      "time_ms": 0.0002806,
+      "percent": 1,
+      "device": "CPU"
+    },
+    {
+      "variable": "@355",
+      "operation": "gpu::code_object",
+      "full_operation": "gpu::code_object[code_object=6064,symbol_name=add_mul_mul_add_mul_exp_add_div_kernel,global=262144,local=1024,](@352,@353,@354) -> half_type, {1, 32, 256, 256}, {2097152, 1, 8192, 32}",
+      "time_ms": 0.0314069,
+      "percent": 2,
+      "device": "GPU"
+    },
+    {
+      "variable": "@356",
+      "operation": "slice",
+      "full_operation": "slice[axes={1},starts={1},ends={5}](@286) -> half_type, {1, 4, 256}, {1536, 256, 1}",
+      "time_ms": 0.00041708,
+      "percent": 1,
+      "device": "CPU"
+    },
+    {
+      "variable": "@357",
+      "operation": "load",
+      "full_operation": "load[offset=1024,end=1536](@1) -> half_type, {1, 256}, {256, 1}",
+      "time_ms": 0.00028072,
+      "percent": 1,
+      "device": "CPU"
+    },
+    {
+      "variable": "@358",
+      "operation": "gpu::code_object",
+      "full_operation": "gpu::code_object[code_object=4992,symbol_name=gather_kernel,global=256,local=1024,](@356,@327,@357) -> half_type, {1, 256}, {256, 1}",
+      "time_ms": 0.0105659,
+      "percent": 1,
+      "device": "GPU"
+    },
+    {
+      "variable": "@359",
+      "operation": "load",
+      "full_operation": "load[offset=512,end=1024](@1) -> half_type, {1, 256}, {256, 1}",
+      "time_ms": 0.0002974,
+      "percent": 1,
+      "device": "CPU"
+    },
+    {
+      "variable": "@360",
+      "operation": "gpu::code_object",
+      "full_operation": "gpu::code_object[code_object=6552,symbol_name=mlir_dot_add_relu,global=512,local=32,output_arg=3,](@358,@322,@320,@359) -> half_type, {1, 256}, {256, 1}",
+      "time_ms": 0.0120942,
+      "percent": 1,
+      "device": "GPU"
+    },
+    {
+      "variable": "@361",
+      "operation": "load",
+      "full_operation": "load[offset=0,end=512](@1) -> half_type, {1, 256}, {256, 1}",
+      "time_ms": 0.00029148,
+      "percent": 1,
+      "device": "CPU"
+    },
+    {
+      "variable": "@362",
+      "operation": "gpu::code_object",
+      "full_operation": "gpu::code_object[code_object=6552,symbol_name=mlir_dot_add_relu,global=512,local=32,output_arg=3,](@360,@341,@312,@361) -> half_type, {1, 256}, {256, 1}",
+      "time_ms": 0.0125106,
+      "percent": 1,
+      "device": "GPU"
+    },
+    {
+      "variable": "@363",
+      "operation": "load",
+      "full_operation": "load[offset=512,end=1024](@1) -> half_type, {1, 256}, {256, 1}",
+      "time_ms": 0.00029076,
+      "percent": 1,
+      "device": "CPU"
+    },
+    {
+      "variable": "@364",
+      "operation": "gpu::code_object",
+      "full_operation": "gpu::code_object[code_object=4992,symbol_name=gather_kernel,global=256,local=1024,](@356,@321,@363) -> half_type, {1, 256}, {256, 1}",
+      "time_ms": 0.0106706,
+      "percent": 1,
+      "device": "GPU"
+    },
+    {
+      "variable": "@365",
+      "operation": "load",
+      "full_operation": "load[offset=1088,end=1600](@1) -> half_type, {1, 256}, {256, 1}",
+      "time_ms": 0.00029302,
+      "percent": 1,
+      "device": "CPU"
+    },
+    {
+      "variable": "@366",
+      "operation": "gpu::code_object",
+      "full_operation": "gpu::code_object[code_object=6552,symbol_name=mlir_dot_add_relu,global=512,local=32,output_arg=3,](@364,@328,@330,@365) -> half_type, {1, 256}, {256, 1}",
+      "time_ms": 0.0119027,
+      "percent": 1,
+      "device": "GPU"
+    },
+    {
+      "variable": "@367",
+      "operation": "load",
+      "full_operation": "load[offset=512,end=1024](@1) -> half_type, {1, 256}, {256, 1}",
+      "time_ms": 0.0002937,
+      "percent": 1,
+      "device": "CPU"
+    },
+    {
+      "variable": "@368",
+      "operation": "gpu::code_object",
+      "full_operation": "gpu::code_object[code_object=6552,symbol_name=mlir_dot_add_relu,global=512,local=32,output_arg=3,](@366,@316,@308,@367) -> half_type, {1, 256}, {256, 1}",
+      "time_ms": 0.0118346,
+      "percent": 1,
+      "device": "GPU"
+    },
+    {
+      "variable": "@369",
+      "operation": "load",
+      "full_operation": "load[offset=2128,end=2192](@1) -> half_type, {1, 1, 32}, {32, 32, 1}",
+      "time_ms": 0.0002936,
+      "percent": 1,
+      "device": "CPU"
+    },
+    {
+      "variable": "@370",
+      "operation": "gpu::code_object",
+      "full_operation": "gpu::code_object[code_object=6488,symbol_name=mlir_dot_add_unsqueeze,global=64,local=32,output_arg=3,](@368,@340,@329,@369) -> half_type, {1, 1, 32}, {32, 32, 1}",
+      "time_ms": 0.0119981,
+      "percent": 1,
+      "device": "GPU"
+    },
+    {
+      "variable": "@371",
+      "operation": "load",
+      "full_operation": "load[offset=512,end=1024](@1) -> half_type, {1, 256}, {256, 1}",
+      "time_ms": 0.00029076,
+      "percent": 1,
+      "device": "CPU"
+    },
+    {
+      "variable": "@372",
+      "operation": "gpu::code_object",
+      "full_operation": "gpu::code_object[code_object=4992,symbol_name=gather_kernel,global=256,local=1024,](@356,@305,@371) -> half_type, {1, 256}, {256, 1}",
+      "time_ms": 0.0105998,
+      "percent": 1,
+      "device": "GPU"
+    },
+    {
+      "variable": "@373",
+      "operation": "load",
+      "full_operation": "load[offset=1088,end=1600](@1) -> half_type, {1, 256}, {256, 1}",
+      "time_ms": 0.00029106,
+      "percent": 1,
+      "device": "CPU"
+    },
+    {
+      "variable": "@374",
+      "operation": "gpu::code_object",
+      "full_operation": "gpu::code_object[code_object=6552,symbol_name=mlir_dot_add_relu,global=512,local=32,output_arg=3,](@372,@317,@318,@373) -> half_type, {1, 256}, {256, 1}",
+      "time_ms": 0.0118491,
+      "percent": 1,
+      "device": "GPU"
+    },
+    {
+      "variable": "@375",
+      "operation": "load",
+      "full_operation": "load[offset=2192,end=2704](@1) -> half_type, {1, 256}, {256, 1}",
+      "time_ms": 0.00029112,
+      "percent": 1,
+      "device": "CPU"
+    },
+    {
+      "variable": "@376",
+      "operation": "gpu::code_object",
+      "full_operation": "gpu::code_object[code_object=6552,symbol_name=mlir_dot_add_relu,global=512,local=32,output_arg=3,](@374,@338,@323,@375) -> half_type, {1, 256}, {256, 1}",
+      "time_ms": 0.012271,
+      "percent": 1,
+      "device": "GPU"
+    },
+    {
+      "variable": "@377",
+      "operation": "load",
+      "full_operation": "load[offset=1024,end=1536](@1) -> half_type, {1, 256}, {256, 1}",
+      "time_ms": 0.00029234,
+      "percent": 1,
+      "device": "CPU"
+    },
+    {
+      "variable": "@378",
+      "operation": "gpu::code_object",
+      "full_operation": "gpu::code_object[code_object=4992,symbol_name=gather_kernel,global=256,local=1024,](@356,@287,@377) -> half_type, {1, 256}, {256, 1}",
+      "time_ms": 0.0103775,
+      "percent": 1,
+      "device": "GPU"
+    },
+    {
+      "variable": "@379",
+      "operation": "load",
+      "full_operation": "load[offset=512,end=1024](@1) -> half_type, {1, 256}, {256, 1}",
+      "time_ms": 0.00029082,
+      "percent": 1,
+      "device": "CPU"
+    },
+    {
+      "variable": "@380",
+      "operation": "gpu::code_object",
+      "full_operation": "gpu::code_object[code_object=6552,symbol_name=mlir_dot_add_relu,global=512,local=32,output_arg=3,](@378,@311,@315,@379) -> half_type, {1, 256}, {256, 1}",
+      "time_ms": 0.0118149,
+      "percent": 1,
+      "device": "GPU"
+    },
+    {
+      "variable": "@381",
+      "operation": "load",
+      "full_operation": "load[offset=2704,end=3216](@1) -> half_type, {1, 256}, {256, 1}",
+      "time_ms": 0.00029174,
+      "percent": 1,
+      "device": "CPU"
+    },
+    {
+      "variable": "@382",
+      "operation": "gpu::code_object",
+      "full_operation": "gpu::code_object[code_object=6552,symbol_name=mlir_dot_add_relu,global=512,local=32,output_arg=3,](@380,@332,@326,@381) -> half_type, {1, 256}, {256, 1}",
+      "time_ms": 0.0121953,
+      "percent": 1,
+      "device": "GPU"
+    },
+    {
+      "variable": "@383",
+      "operation": "load",
+      "full_operation": "load[offset=512,end=520](@1) -> int64_type, {1, 1}, {1, 1}",
+      "time_ms": 0.0002959,
+      "percent": 1,
+      "device": "CPU"
+    },
+    {
+      "variable": "@384",
+      "operation": "get_tuple_elem",
+      "full_operation": "get_tuple_elem[index=1](@304) -> half_type, {1, 4}, {4, 1}",
+      "time_ms": 0.00056762,
+      "percent": 1,
+      "device": "CPU"
+    },
+    {
+      "variable": "@385",
+      "operation": "gpu::argmax",
+      "full_operation": "gpu::argmax[axis=1,select_last_index=0](@384,@383) -> int64_type, {1, 1}, {1, 1}",
+      "time_ms": 0.0114058,
+      "percent": 1,
+      "device": "GPU"
+    },
+    {
+      "variable": "@386",
+      "operation": "load",
+      "full_operation": "load[offset=4194320,end=4194324](@1) -> float_type, {1, 1}, {1, 1}",
+      "time_ms": 0.00028862,
+      "percent": 1,
+      "device": "CPU"
+    },
+    {
+      "variable": "@387",
+      "operation": "gpu::code_object",
+      "full_operation": "gpu::code_object[code_object=5000,symbol_name=convert_kernel,global=1,local=1024,](@385,@386) -> float_type, {1, 1}, {1, 1}",
+      "time_ms": 0.0102248,
+      "percent": 1,
+      "device": "GPU"
+    },
+    {
+      "variable": "@388",
+      "operation": "load",
+      "full_operation": "load[offset=3216,end=3280](@1) -> half_type, {1, 1, 32}, {32, 32, 1}",
+      "time_ms": 0.00028618,
+      "percent": 1,
+      "device": "CPU"
+    },
+    {
+      "variable": "@389",
+      "operation": "gpu::code_object",
+      "full_operation": "gpu::code_object[code_object=6488,symbol_name=mlir_dot_add_unsqueeze,global=64,local=32,output_arg=3,](@362,@336,@339,@388) -> half_type, {1, 1, 32}, {32, 32, 1}",
+      "time_ms": 0.0117312,
+      "percent": 1,
+      "device": "GPU"
+    },
+    {
+      "variable": "@390",
+      "operation": "load",
+      "full_operation": "load[offset=0,end=64](@1) -> half_type, {1, 1, 32}, {32, 32, 1}",
+      "time_ms": 0.00029418,
+      "percent": 1,
+      "device": "CPU"
+    },
+    {
+      "variable": "@391",
+      "operation": "gpu::code_object",
+      "full_operation": "gpu::code_object[code_object=6488,symbol_name=mlir_dot_add_unsqueeze,global=64,local=32,output_arg=3,](@376,@319,@335,@390) -> half_type, {1, 1, 32}, {32, 32, 1}",
+      "time_ms": 0.0119196,
+      "percent": 1,
+      "device": "GPU"
+    },
+    {
+      "variable": "@392",
+      "operation": "load",
+      "full_operation": "load[offset=64,end=128](@1) -> half_type, {1, 1, 32}, {32, 32, 1}",
+      "time_ms": 0.00029064,
+      "percent": 1,
+      "device": "CPU"
+    },
+    {
+      "variable": "@393",
+      "operation": "gpu::code_object",
+      "full_operation": "gpu::code_object[code_object=6488,symbol_name=mlir_dot_add_unsqueeze,global=64,local=32,output_arg=3,](@382,@325,@333,@392) -> half_type, {1, 1, 32}, {32, 32, 1}",
+      "time_ms": 0.0118655,
+      "percent": 1,
+      "device": "GPU"
+    },
+    {
+      "variable": "@394",
+      "operation": "load",
+      "full_operation": "load[offset=128,end=130](@1) -> half_type, {1, 1}, {1, 1}",
+      "time_ms": 0.00029076,
+      "percent": 1,
+      "device": "CPU"
+    },
+    {
+      "variable": "@395",
+      "operation": "squeeze",
+      "full_operation": "squeeze[axes={1}](@387) -> float_type, {1}, {1}",
+      "time_ms": 0.0003166,
+      "percent": 1,
+      "device": "CPU"
+    },
+    {
+      "variable": "@396",
+      "operation": "get_tuple_elem",
+      "full_operation": "get_tuple_elem[index=0](@304) -> half_type, {1, 4}, {4, 1}",
+      "time_ms": 0.00050702,
+      "percent": 1,
+      "device": "CPU"
+    },
+    {
+      "variable": "@397",
+      "operation": "reshape_lazy",
+      "full_operation": "reshape_lazy[dims={4, 1}](@396) -> half_type, {4, 1}, {1, 1}",
+      "time_ms": 0.0003973,
+      "percent": 1,
+      "device": "CPU"
+    },
+    {
+      "variable": "@398",
+      "operation": "gpu::code_object",
+      "full_operation": "gpu::code_object[code_object=4992,symbol_name=gather_kernel,global=1,local=1024,](@397,@395,@394) -> half_type, {1, 1}, {1, 1}",
+      "time_ms": 0.0105213,
+      "percent": 1,
+      "device": "GPU"
+    },
+    {
+      "variable": "main:#output_1",
+      "operation": "@param:main:#output_1 -> float_type, {1, 1}, {1, 1}",
+      "full_operation": "@param:main:#output_1 -> float_type, {1, 1}, {1, 1}",
+      "time_ms": 0.00021226,
+      "percent": 1,
+      "device": "CPU"
+    },
+    {
+      "variable": "@400",
+      "operation": "gpu::code_object",
+      "full_operation": "gpu::code_object[code_object=5000,symbol_name=convert_kernel,global=1,local=1024,](@398,main:#output_1) -> float_type, {1, 1}, {1, 1}",
+      "time_ms": 0.0103763,
+      "percent": 1,
+      "device": "GPU"
+    },
+    {
+      "variable": "@401",
+      "operation": "load",
+      "full_operation": "load[offset=128,end=384](@1) -> half_type, {1, 4, 32}, {128, 32, 1}",
+      "time_ms": 0.00029086,
+      "percent": 1,
+      "device": "CPU"
+    },
+    {
+      "variable": "@402",
+      "operation": "gpu::code_object",
+      "full_operation": "gpu::code_object[code_object=4992,symbol_name=concat_kernel,global=16,local=1024,](@393,@391,@389,@370,@401) -> half_type, {1, 4, 32}, {128, 32, 1}",
+      "time_ms": 0.0103513,
+      "percent": 1,
+      "device": "GPU"
+    },
+    {
+      "variable": "@403",
+      "operation": "load",
+      "full_operation": "load[offset=384,end=524672](@1) -> half_type, {4, 65536}, {65536, 1}",
+      "time_ms": 0.00029088,
+      "percent": 1,
+      "device": "CPU"
+    },
+    {
+      "variable": "@404",
+      "operation": "gpu::code_object",
+      "full_operation": "gpu::code_object[code_object=4848,symbol_name=mlir_reshape_dot_squeeze,global=131072,local=128,output_arg=2,](@402,@355,@403) -> half_type, {4, 65536}, {65536, 1}",
+      "time_ms": 0.0171223,
+      "percent": 1,
+      "device": "GPU"
+    },
+    {
+      "variable": "@405",
+      "operation": "load",
+      "full_operation": "load[offset=524672,end=655744](@1) -> half_type, {1, 65536}, {65536, 1}",
+      "time_ms": 0.0002915,
+      "percent": 1,
+      "device": "CPU"
+    },
+    {
+      "variable": "@406",
+      "operation": "gpu::code_object",
+      "full_operation": "gpu::code_object[code_object=5120,symbol_name=gather_kernel,global=32768,local=1024,](@404,@395,@405) -> half_type, {1, 65536}, {65536, 1}",
+      "time_ms": 0.0106917,
+      "percent": 1,
+      "device": "GPU"
+    },
+    {
+      "variable": "@407",
+      "operation": "load",
+      "full_operation": "load[offset=0,end=262144](@1) -> float_type, {1, 65536}, {65536, 1}",
+      "time_ms": 0.00028082,
+      "percent": 1,
+      "device": "CPU"
+    },
+    {
+      "variable": "@408",
+      "operation": "gpu::code_object",
+      "full_operation": "gpu::code_object[code_object=5000,symbol_name=convert_kernel,global=32768,local=1024,](@406,@407) -> float_type, {1, 65536}, {65536, 1}",
+      "time_ms": 0.00976058,
+      "percent": 1,
+      "device": "GPU"
+    },
+    {
+      "variable": "@409",
+      "operation": "reshape_lazy",
+      "full_operation": "reshape_lazy[dims={1, 1, 256, 256}](@408) -> float_type, {1, 1, 256, 256}, {65536, 65536, 256, 1}",
+      "time_ms": 0.00030372,
+      "percent": 1,
+      "device": "CPU"
+    },
+    {
+      "variable": "main:#output_2",
+      "operation": "@param:main:#output_2 -> float_type, {1, 1, 256, 256}, {65536, 65536, 256, 1}",
+      "full_operation": "@param:main:#output_2 -> float_type, {1, 1, 256, 256}, {65536, 65536, 256, 1}",
+      "time_ms": 0.00016562,
+      "percent": 1,
+      "device": "CPU"
+    },
+    {
+      "variable": "@411",
+      "operation": "gpu::code_object",
+      "full_operation": "gpu::code_object[code_object=4888,symbol_name=contiguous_kernel,global=32768,local=1024,](@409,main:#output_2) -> float_type, {1, 1, 256, 256}, {65536, 65536, 256, 1}",
+      "time_ms": 0.0104771,
+      "percent": 1,
+      "device": "GPU"
+    },
+    {
+      "variable": "@412",
+      "operation": "load",
+      "full_operation": "load[offset=4194304,end=12582912](@1) -> half_type, {4, 1, 1024, 1024}, {1048576, 1048576, 1024, 1}",
+      "time_ms": 0.00029126,
+      "percent": 1,
+      "device": "CPU"
+    },
+    {
+      "variable": "@413",
+      "operation": "squeeze",
+      "full_operation": "squeeze[axes={0}](@406) -> half_type, {65536}, {1}",
+      "time_ms": 0.00027792,
+      "percent": 1,
+      "device": "CPU"
+    },
+    {
+      "variable": "@414",
+      "operation": "gpu::code_object",
+      "full_operation": "gpu::code_object[code_object=5120,symbol_name=gather_kernel,global=32768,local=1024,](@413,@310,@412) -> half_type, {4, 1, 1024, 1024}, {1048576, 1048576, 1024, 1}",
+      "time_ms": 0.130918,
+      "percent": 5,
+      "device": "GPU"
+    },
+    {
+      "variable": "@415",
+      "operation": "slice",
+      "full_operation": "slice[axes={0},starts={2},ends={4}](@414) -> half_type, {2, 1, 1024, 1024}, {1048576, 1048576, 1024, 1}",
+      "time_ms": 0.00039366,
+      "percent": 1,
+      "device": "CPU"
+    },
+    {
+      "variable": "@416",
+      "operation": "slice",
+      "full_operation": "slice[axes={0},starts={0},ends={2}](@414) -> half_type, {2, 1, 1024, 1024}, {1048576, 1048576, 1024, 1}",
+      "time_ms": 0.00037392,
+      "percent": 1,
+      "device": "CPU"
+    },
+    {
+      "variable": "@417",
+      "operation": "load",
+      "full_operation": "load[offset=12582912,end=16777216](@1) -> half_type, {2, 1, 1024, 1024}, {1048576, 1048576, 1024, 1}",
+      "time_ms": 0.00028272,
+      "percent": 1,
+      "device": "CPU"
+    },
+    {
+      "variable": "@418",
+      "operation": "gpu::code_object",
+      "full_operation": "gpu::code_object[code_object=5024,symbol_name=sub_mul_add_kernel,global=524288,local=1024,](@415,@416,@342,@417) -> half_type, {2, 1, 1024, 1024}, {1048576, 1048576, 1024, 1}",
+      "time_ms": 0.035185,
+      "percent": 2,
+      "device": "GPU"
+    },
+    {
+      "variable": "@419",
+      "operation": "load",
+      "full_operation": "load[offset=27000000,end=29097152](@1) -> half_type, {1, 1, 1024, 1024}, {1048576, 1048576, 1024, 1}",
+      "time_ms": 0.00030134,
+      "percent": 1,
+      "device": "CPU"
+    },
+    {
+      "variable": "@420",
+      "operation": "slice",
+      "full_operation": "slice[axes={0},starts={1},ends={2}](@418) -> half_type, {1, 1, 1024, 1024}, {1048576, 1048576, 1024, 1}",
+      "time_ms": 0.00036982,
+      "percent": 1,
+      "device": "CPU"
+    },
+    {
+      "variable": "@421",
+      "operation": "slice",
+      "full_operation": "slice[axes={0},starts={0},ends={1}](@418) -> half_type, {1, 1, 1024, 1024}, {1048576, 1048576, 1024, 1}",
+      "time_ms": 0.00034852,
+      "percent": 1,
+      "device": "CPU"
+    },
+    {
+      "variable": "@422",
+      "operation": "gpu::code_object",
+      "full_operation": "gpu::code_object[code_object=5024,symbol_name=sub_mul_add_kernel,global=262144,local=1024,](@420,@421,@314,@419) -> half_type, {1, 1, 1024, 1024}, {1048576, 1048576, 1024, 1}",
+      "time_ms": 0.0239512,
+      "percent": 1,
+      "device": "GPU"
+    },
+    {
+      "variable": "@423",
+      "operation": "slice",
+      "full_operation": "slice[axes={2},starts={0},ends={683}](@422) -> half_type, {1, 1, 683, 1024}, {1048576, 1048576, 1024, 1}",
+      "time_ms": 0.00037358,
+      "percent": 1,
+      "device": "CPU"
+    },
+    {
+      "variable": "@424",
+      "operation": "reshape_lazy",
+      "full_operation": "reshape_lazy[dims={699392}](@423) -> half_type, {699392}, {1}",
+      "time_ms": 0.00036858,
+      "percent": 1,
+      "device": "CPU"
+    },
+    {
+      "variable": "@425",
+      "operation": "load",
+      "full_operation": "load[offset=0,end=27000000](@1) -> half_type, {4, 1, 1500, 2250}, {3375000, 3375000, 2250, 1}",
+      "time_ms": 0.00028358,
+      "percent": 1,
+      "device": "CPU"
+    },
+    {
+      "variable": "@426",
+      "operation": "gpu::code_object",
+      "full_operation": "gpu::code_object[code_object=5120,symbol_name=gather_kernel,global=32768,local=1024,](@424,@307,@425) -> half_type, {4, 1, 1500, 2250}, {3375000, 3375000, 2250, 1}",
+      "time_ms": 0.45147,
+      "percent": 16,
+      "device": "GPU"
+    },
+    {
+      "variable": "@427",
+      "operation": "slice",
+      "full_operation": "slice[axes={0},starts={2},ends={4}](@426) -> half_type, {2, 1, 1500, 2250}, {3375000, 3375000, 2250, 1}",
+      "time_ms": 0.00037076,
+      "percent": 1,
+      "device": "CPU"
+    },
+    {
+      "variable": "@428",
+      "operation": "slice",
+      "full_operation": "slice[axes={0},starts={0},ends={2}](@426) -> half_type, {2, 1, 1500, 2250}, {3375000, 3375000, 2250, 1}",
+      "time_ms": 0.00035082,
+      "percent": 1,
+      "device": "CPU"
+    },
+    {
+      "variable": "@429",
+      "operation": "load",
+      "full_operation": "load[offset=27000000,end=40500000](@1) -> half_type, {2, 1, 1500, 2250}, {3375000, 3375000, 2250, 1}",
+      "time_ms": 0.00028072,
+      "percent": 1,
+      "device": "CPU"
+    },
+    {
+      "variable": "@430",
+      "operation": "gpu::code_object",
+      "full_operation": "gpu::code_object[code_object=5024,symbol_name=sub_mul_add_kernel,global=1687500,local=1024,](@427,@428,@309,@429) -> half_type, {2, 1, 1500, 2250}, {3375000, 3375000, 2250, 1}",
+      "time_ms": 0.260148,
+      "percent": 10,
+      "device": "GPU"
+    },
+    {
+      "variable": "main:#output_0",
+      "operation": "@param:main:#output_0 -> float_type, {1, 1, 1500, 2250}, {3375000, 3375000, 2250, 1}",
+      "full_operation": "@param:main:#output_0 -> float_type, {1, 1, 1500, 2250}, {3375000, 3375000, 2250, 1}",
+      "time_ms": 0.00017854,
+      "percent": 1,
+      "device": "CPU"
+    },
+    {
+      "variable": "@432",
+      "operation": "slice",
+      "full_operation": "slice[axes={0},starts={1},ends={2}](@430) -> half_type, {1, 1, 1500, 2250}, {3375000, 3375000, 2250, 1}",
+      "time_ms": 0.0003608,
+      "percent": 1,
+      "device": "CPU"
+    },
+    {
+      "variable": "@433",
+      "operation": "slice",
+      "full_operation": "slice[axes={0},starts={0},ends={1}](@430) -> half_type, {1, 1, 1500, 2250}, {3375000, 3375000, 2250, 1}",
+      "time_ms": 0.00035042,
+      "percent": 1,
+      "device": "CPU"
+    },
+    {
+      "variable": "@434",
+      "operation": "gpu::code_object",
+      "full_operation": "gpu::code_object[code_object=5080,symbol_name=sub_mul_add_convert_kernel,global=843750,local=1024,](@432,@433,@324,main:#output_0) -> float_type, {1, 1, 1500, 2250}, {3375000, 3375000, 2250, 1}",
+      "time_ms": 0.085295,
+      "percent": 3,
+      "device": "GPU"
+    }
+  ],
+  "summary": {
+    "load": {
+      "total_time_ms": 0.0334726,
+      "count": 111,
+      "avg_time_ms": 0.000301555,
+      "percent": 2
+    },
+    "broadcast": {
+      "total_time_ms": 0.0098683,
+      "count": 28,
+      "avg_time_ms": 0.000352439,
+      "percent": 1
+    },
+    "slice": {
+      "total_time_ms": 0.0057401,
+      "count": 15,
+      "avg_time_ms": 0.000382673,
+      "percent": 1
+    },
+    "multibroadcast": {
+      "total_time_ms": 0.00428038,
+      "count": 12,
+      "avg_time_ms": 0.000356698,
+      "percent": 1
+    },
+    "get_tuple_elem": {
+      "total_time_ms": 0.00423576,
+      "count": 8,
+      "avg_time_ms": 0.00052947,
+      "percent": 1
+    },
+    "reshape_lazy": {
+      "total_time_ms": 0.00220082,
+      "count": 6,
+      "avg_time_ms": 0.000366803,
+      "percent": 1
+    },
+    "@param": {
+      "total_time_ms": 0.00150244,
+      "count": 8,
+      "avg_time_ms": 0.000187805,
+      "percent": 1
+    },
+    "squeeze": {
+      "total_time_ms": 0.00059452,
+      "count": 2,
+      "avg_time_ms": 0.00029726,
+      "percent": 1
+    }
+  },
+  "performance": {
+    "throughput": 497.681,
+    "total_time_ms": 2.00932,
+    "min_time_ms": 1.96441,
+    "max_time_ms": 2.06479,
+    "mean_time_ms": 2.01076,
+    "median_time_ms": 2.0086,
+    "p90_ms": 2.03366,
+    "p95_ms": 2.03931,
+    "p99_ms": 2.06207
+  },
+  "device_breakdown": {
+    "gpu_time_ms": 2.81098406,
+    "cpu_time_ms": 0.06094892,
+    "total_time_ms": 2.87193298,
+    "gpu_percentage": 97.87777359623483,
+    "cpu_percentage": 2.122226403765174,
+    "gpu_op_count": 245,
+    "cpu_op_count": 185,
+    "total_op_count": 430
+  },
+  "model_path": "/home/amd/Work/sprint-4/MobileSAM/MobileSAM/models/mobile_sam_onnx_fp32_static.onnx",
+  "iterations": 100,
+  "precision_flags": [
+    "--fp16"
+  ]
+}

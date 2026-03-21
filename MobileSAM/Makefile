@@ -267,19 +267,19 @@ benchmark-int8:
 .PHONY: profile profile-migraphx profile-migraphx-fp16 profile-migraphx-int8 profile-migraphx-all
 
 profile:
-	$(PYTHON) $(SCRIPTS_DIR)/profiling/device_profiling.py $(ONNX_MODEL_STATIC)
+	$(PYTHON) $(SCRIPTS_DIR)/profiling/device_profiling.py --model $(ONNX_MODEL_STATIC)
 
 profile-migraphx:
 	@mkdir -p $(DOCS_DIR)
-	$(PYTHON) $(SCRIPTS_DIR)/profiling/migraphx_profiling.py $(ONNX_MODEL_STATIC) -n 100 -o $(DOCS_DIR)/migraphx_profile_fp32.json
+	$(PYTHON) $(SCRIPTS_DIR)/profiling/migraphx_profiling.py --model $(ONNX_MODEL_STATIC) -n 100 -o $(DOCS_DIR)/migraphx_profile_fp32.json
 
 profile-migraphx-fp16:
 	@mkdir -p $(DOCS_DIR)
-	$(PYTHON) $(SCRIPTS_DIR)/profiling/migraphx_profiling.py $(ONNX_MODEL_STATIC) -n 100 --fp16 -o $(DOCS_DIR)/migraphx_profile_fp16.json
+	$(PYTHON) $(SCRIPTS_DIR)/profiling/migraphx_profiling.py --model $(ONNX_MODEL_STATIC) -n 100 --fp16 -o $(DOCS_DIR)/migraphx_profile_fp16.json
 
 profile-migraphx-int8:
 	@mkdir -p $(DOCS_DIR)
-	$(PYTHON) $(SCRIPTS_DIR)/profiling/migraphx_profiling.py $(ONNX_MODEL_STATIC) -n 100 --int8 -o $(DOCS_DIR)/migraphx_profile_int8.json
+	$(PYTHON) $(SCRIPTS_DIR)/profiling/migraphx_profiling.py --model $(ONNX_MODEL_STATIC) -n 100 --int8 -o $(DOCS_DIR)/migraphx_profile_int8.json
 
 profile-migraphx-all: profile-migraphx profile-migraphx-fp16 profile-migraphx-int8
 	@echo "[OK] MIGraphX profiles written under $(DOCS_DIR)/"
