@@ -26,6 +26,11 @@ CONTAINER_NAME_ROCM := mobilesam-api-rocm
 ONNX_MODEL := $(MODELS_DIR)/mobile_sam_onnx_fp32.onnx
 ONNX_MODEL_STATIC := $(MODELS_DIR)/mobile_sam_onnx_fp32_static.onnx
 
+# Docs / metrics (repo root = parent of this Makefile directory)
+DOCS_DIR := $(PROJECT_DIR)/docs
+REPO_ROOT := $(shell cd $(PROJECT_DIR)/.. && pwd)
+METRICS_TABLE_MD := $(REPO_ROOT)/METRICS_TABLE.md
+
 # ============================================================================
 # Help
 # ============================================================================
@@ -39,9 +44,9 @@ help:
 	@echo "  check-system      - Verify ROCm/MIGraphX/GPU"
 	@echo ""
 	@echo "Testing:"
-	@echo "  test              - Run all tests"
-	@echo "  test-unit         - Run unit tests (no server required)"
-	@echo "  test-api          - Run API tests (requires running server)"
+	@echo "  test              - Run all tests (imports + API via TestClient)"
+	@echo "  test-unit         - Same as test"
+	@echo "  test-api          - API tests only (TestClient; no server)"
 	@echo "  test-quick        - Quick smoke test"
 	@echo ""
 	@echo "API Server:"
@@ -66,8 +71,18 @@ help:
 	@echo "  benchmark-all     - Run all precision benchmarks"
 	@echo ""
 	@echo "Profiling:"
-	@echo "  profile           - Run device profiling"
-	@echo "  profile-migraphx  - Run MIGraphX profiling"
+	@echo "  profile           - Run device profiling (ONNXRuntime)"
+	@echo "  profile-migraphx  - MIGraphX FP32 profile -> docs/migraphx_profile_fp32.json"
+	@echo "  profile-migraphx-all - FP32 + FP16 + INT8 MIGraphX profiles -> docs/"
+	@echo ""
+	@echo "Metrics (METRICS_TABLE.md):"
+	@echo "  extract-metrics   - Build docs/metrics_summary.json from benchmarks + profiles"
+	@echo "  update-metrics-table - Regenerate ../METRICS_TABLE.md from JSON"
+	@echo "  metrics           - extract-metrics + update-metrics-table"
+	@echo ""
+	@echo "New hardware (full stack):"
+	@echo "  hardware-pipeline - check-system, benchmark-all, profile-migraphx-all, metrics"
+	@echo "                      (run export-onnx-static first if ONNX not built yet)"
 	@echo ""
 	@echo "Cleanup:"
 	@echo "  clean             - Remove generated files"
@@ -115,11 +130,11 @@ test: test-unit
 	@echo "[OK] All tests passed"
 
 test-unit:
-	@echo "Running unit tests..."
-	PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 $(PYTHON) -m pytest $(TESTS_DIR) -v --ignore=$(TESTS_DIR)/test_api.py -x
+	@echo "Running tests..."
+	PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 $(PYTHON) -m pytest $(TESTS_DIR) -v -x
 
 test-api:
-	@echo "Running API tests (server must be running)..."
+	@echo "Running API tests (in-process TestClient)..."
 	PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 $(PYTHON) -m pytest $(TESTS_DIR)/test_api.py -v
 
 test-quick:
@@ -249,13 +264,45 @@ benchmark-int8:
 # ============================================================================
 # Profiling
 # ============================================================================
-.PHONY: profile profile-migraphx
+.PHONY: profile profile-migraphx profile-migraphx-fp16 profile-migraphx-int8 profile-migraphx-all
 
 profile:
 	$(PYTHON) $(SCRIPTS_DIR)/profiling/device_profiling.py $(ONNX_MODEL_STATIC)
 
 profile-migraphx:
-	$(PYTHON) $(SCRIPTS_DIR)/profiling/migraphx_profiling.py $(ONNX_MODEL_STATIC)
+	@mkdir -p $(DOCS_DIR)
+	$(PYTHON) $(SCRIPTS_DIR)/profiling/migraphx_profiling.py $(ONNX_MODEL_STATIC) -n 100 -o $(DOCS_DIR)/migraphx_profile_fp32.json
+
+profile-migraphx-fp16:
+	@mkdir -p $(DOCS_DIR)
+	$(PYTHON) $(SCRIPTS_DIR)/profiling/migraphx_profiling.py $(ONNX_MODEL_STATIC) -n 100 --fp16 -o $(DOCS_DIR)/migraphx_profile_fp16.json
+
+profile-migraphx-int8:
+	@mkdir -p $(DOCS_DIR)
+	$(PYTHON) $(SCRIPTS_DIR)/profiling/migraphx_profiling.py $(ONNX_MODEL_STATIC) -n 100 --int8 -o $(DOCS_DIR)/migraphx_profile_int8.json
+
+profile-migraphx-all: profile-migraphx profile-migraphx-fp16 profile-migraphx-int8
+	@echo "[OK] MIGraphX profiles written under $(DOCS_DIR)/"
+
+# ============================================================================
+# Metrics (see docs/METRICS_README.md)
+# ============================================================================
+.PHONY: extract-metrics update-metrics-table metrics hardware-pipeline
+
+extract-metrics:
+	@mkdir -p $(DOCS_DIR)
+	cd $(PROJECT_DIR) && $(PYTHON) $(SCRIPTS_DIR)/extract_metrics.py --base-dir . --output docs/metrics_summary.json
+
+update-metrics-table:
+	$(PYTHON) $(SCRIPTS_DIR)/update_metrics_table.py \
+		--input $(PROJECT_DIR)/docs/metrics_summary.json \
+		--output $(METRICS_TABLE_MD)
+
+metrics: extract-metrics update-metrics-table
+	@echo "[OK] Metrics updated: $(METRICS_TABLE_MD) and $(DOCS_DIR)/metrics_summary.json"
+
+hardware-pipeline: check-system benchmark-all profile-migraphx-all metrics
+	@echo "[OK] Hardware pipeline complete — review $(METRICS_TABLE_MD) and $(DOCS_DIR)/"
 
 # ============================================================================
 # Cleanup

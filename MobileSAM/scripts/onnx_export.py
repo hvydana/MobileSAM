@@ -1,18 +1,33 @@
 import sys
 import os
-sys.path.insert(0, os.path.join(os.path.dirname(__file__), '..', 'src', 'MobileSAM'))
+from pathlib import Path
+
+_ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(_ROOT / "src" / "MobileSAM"))
 
 from mobile_sam import sam_model_registry, SamPredictor
 from mobile_sam.utils.onnx import SamOnnxModel
 import torch
 
-# Path to pretrained checkpoint
-checkpoint = "weights/mobile_sam.pt"
+checkpoint = Path(os.environ.get("MOBILESAM_CHECKPOINT", _ROOT / "weights" / "mobile_sam.pt"))
+onnx_model_path = Path(
+    os.environ.get("MOBILESAM_ONNX_OUT", _ROOT / "models" / "mobile_sam_onnx_fp32.onnx")
+)
 model_type = "vit_t"
 
+if not checkpoint.is_file():
+    sys.exit(
+        f"Missing weights file: {checkpoint}\n"
+        "Download mobile_sam.pt (see upstream MobileSAM README) and place it at:\n"
+        f"  {_ROOT / 'weights' / 'mobile_sam.pt'}\n"
+        "Or set MOBILESAM_CHECKPOINT=/path/to/mobile_sam.pt"
+    )
+
+onnx_model_path.parent.mkdir(parents=True, exist_ok=True)
+
 # Load MobileSAM model from registry using the pretrained weights
-sam = sam_model_registry[model_type](checkpoint=checkpoint)
-onnx_model_path = "mobile_sam_onnx_fp32.onnx"
+sam = sam_model_registry[model_type](checkpoint=str(checkpoint))
+onnx_model_path = str(onnx_model_path)
 onnx_model = SamOnnxModel(sam, return_single_mask=True)
 
 # Extract embeddings from MobileSAM encoder
@@ -43,4 +58,4 @@ torch.onnx.export(
             input_names=list(dummy_inputs.keys()),
             output_names=output_names,
         )
-print("MODEL EXPORTED SUCCESSFULLY")
+print(f"MODEL EXPORTED SUCCESSFULLY -> {onnx_model_path}")

@@ -115,17 +115,27 @@ class MetricsExtractor:
         except Exception as e:
             print(f"  ⚠️  Error reading benchmark_results.json: {e}")
 
+    def _migraphx_profile_path(self, precision: str) -> Optional[Path]:
+        """Prefer project root, then docs/ (Makefile writes profiles under docs/)."""
+        name = f"migraphx_profile_{precision}.json"
+        for rel in (name, Path("docs") / name):
+            p = self.base_dir / rel
+            if p.exists():
+                return p
+        return None
+
     def extract_migraphx_profiling(self):
         """Extract metrics from migraphx_profile_*.json (Direct MIGraphX)"""
         print("📊 Extracting MIGraphX profiling results...")
 
         for precision in ["fp32", "fp16", "bf16", "int8"]:
-            profile_file = self.base_dir / f"migraphx_profile_{precision}.json"
+            profile_file = self._migraphx_profile_path(precision)
 
-            if not profile_file.exists():
+            if profile_file is None:
                 continue
 
             try:
+                print(f"  Using {profile_file}")
                 with open(profile_file, "r") as f:
                     data = json.load(f)
 
